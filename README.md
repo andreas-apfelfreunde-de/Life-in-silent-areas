@@ -6,7 +6,7 @@ Ein kleines mathematisches Spiel für Papier und Stift. Du legst nur fest, wie b
 
 ## Zum Namen
 
-Der Titel war die Idee einer damaligen Studienkollegin. Die Kreise sind lebende Zellen, die sich mit anderen Zellen verbinden. Die »silent areas« sind das gesamte Spielfeld, auf dem dieses Leben entsteht. Und die Anfangsbuchstaben ergeben zusammen LISA.
+Der Titel war die Idee einer damaligen Studienkollegin. Die Kreise sind lebende Zellen, die sich mit anderen Zellen verbinden. Die »silent areas« sind das gesamte Spielfeld, auf dem dieses Leben entsteht. Und die Anfangsbuchstaben ergeben zusammen LISA. Lass uns also LISAs erstellen!
 
 ## Spielfeld
 
