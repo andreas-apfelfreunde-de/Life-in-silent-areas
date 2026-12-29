@@ -52,13 +52,24 @@ body.turm .nurBlatt,body:not(.turm) .nurTurm{display:none!important}
 #daneben h2{font-size:1.15rem;font-weight:400;font-style:italic;color:var(--tinte);margin:0 0 .6rem}
 #daneben svg{width:100%;height:auto}
 #daneben p{font-size:.95rem;overflow-wrap:anywhere;font-variant-numeric:lining-nums;margin:.7rem 0 0}
+body:not(.turmForscht) .nurForschung{display:none!important}
+.turmForscht #daneben{width:21rem}
+#daneben .nurForschung{margin-top:1.6rem}
+#tSchwellenKasten{max-height:15.5rem;overflow:auto;position:relative;border-bottom:1px solid var(--karo)}
+#tSchwellen th{position:sticky;top:0;background:var(--papier);vertical-align:bottom}
+#tKurve{cursor:pointer}#tKurve svg{width:auto}
+#tKurve text{fill:var(--blass);font-size:12px;font-variant-numeric:lining-nums}
+#tFlaechen{max-width:20rem}#tFlaechen text{fill:var(--blass);font-size:.55px;font-variant-numeric:lining-nums}
+.flaeche{cursor:pointer}.flaeche:hover rect{stroke:var(--tinte)}
+#daneben #tFlaecheText{margin:0 0 .5rem;min-height:3em}
+.legende i.rund{border-radius:50%}
 #turmBlick{margin-top:1.4rem}#turmBlick>*{margin-bottom:.7rem}
-#schwellen{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:.2rem;font-variant-numeric:lining-nums tabular-nums}
-#schwellen th{font-weight:400;font-size:.8rem;color:var(--blass);text-align:right;padding:0 .3rem}
-#schwellen td{padding:.12rem .3rem;text-align:right;cursor:pointer}
-#schwellen th:first-child,#schwellen td:first-child{text-align:left;padding-left:0}
-#schwellen label{cursor:pointer}
-#schwellen tr.gewaehlt td{background:#fff3b0}
+.schwellen{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:.2rem;font-variant-numeric:lining-nums tabular-nums}
+.schwellen th{font-weight:400;font-size:.8rem;color:var(--blass);text-align:right;padding:0 .3rem}
+.schwellen td{padding:.12rem .3rem;text-align:right;cursor:pointer}
+.schwellen th:first-child,.schwellen td:first-child{text-align:left;padding-left:0}
+.schwellen label{cursor:pointer}
+.schwellen tr.gewaehlt td{background:#fff3b0}
 #auswertung{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(25rem,100%),1fr));gap:1.4rem 2rem;
   padding:1.4rem 1.6rem 1rem;border-bottom:2px solid #e2868c}
 #auswertung>div{min-width:0}
@@ -132,7 +143,7 @@ dialog::backdrop{background:#1d2f6b66}
   #turm{display:block;height:auto}
   #raumRahmen{height:62vh}
   #blick{left:.6rem;right:.6rem;bottom:.6rem}#blick span{display:none}
-  #daneben{width:auto;border-left:0;border-top:1px solid var(--karo);padding:1rem}
+  #daneben,.turmForscht #daneben{width:auto;border-left:0;border-top:1px solid var(--karo);padding:1rem}
   #ablage{margin-top:.5rem}
 }
 </style>
@@ -144,6 +155,10 @@ dialog::backdrop{background:#1d2f6b66}
   <fieldset class="wahl"><legend>Spielfeld</legend>
     <label><input type="radio" name="feld" value="blatt" checked> Blatt</label>
     <label><input type="radio" name="feld" value="turm"> Turm (drei Dimensionen)</label>
+  </fieldset>
+  <fieldset class="wahl nurTurm"><legend>Spielart</legend>
+    <label><input type="radio" name="tArt" value="zu" checked> Zuschauen</label>
+    <label><input type="radio" name="tArt" value="forschen"> Erforschen</label>
   </fieldset>
   <fieldset class="wahl nurBlatt"><legend>Spielart</legend>
     <label><input type="radio" name="art" value="zu" checked> Zuschauen</label>
@@ -160,6 +175,9 @@ dialog::backdrop{background:#1d2f6b66}
     <input type="range" id="tReihen" min="1" max="10" value="6"></fieldset>
   <fieldset class="nurBlatt"><label class="zeile" for="breite"><span class="name">Spalten</span><output id="breiteWert"></output></label>
     <input type="range" id="breite" min="1" max="60" value="20"></fieldset>
+  <fieldset class="nurTurm nurForschung"><legend>Ein Kreis wird ausgefüllt ab …</legend>
+    <div id="tSchwellenKasten"><table id="tSchwellen" class="schwellen"><thead><tr><th>Verbindungen</th><th>Schluss in Schicht</th><th>Block</th></tr></thead><tbody></tbody></table></div>
+  </fieldset>
   <fieldset id="tempoFeld"><label class="zeile" for="tempo"><span class="name">Tempo</span><output id="tempoWert"></output></label>
     <input type="range" id="tempo" min="0" max="10" value="4"></fieldset>
   <fieldset class="wahl nurBlatt" id="fehlerFeld"><legend>Fehler anmerken</legend>
@@ -167,7 +185,7 @@ dialog::backdrop{background:#1d2f6b66}
     <label><input type="radio" name="fehler" value="spaeter"> Erst, wenn ich prüfe</label>
   </fieldset>
   <fieldset id="schwellenFeld" class="nurBlatt"><legend>Ein Kreis wird ausgefüllt ab …</legend>
-    <table id="schwellen"><thead><tr><th>Verbindungen</th><th>Schluss in Zeile</th><th>Block</th></tr></thead><tbody></tbody></table>
+    <table id="schwellen" class="schwellen"><thead><tr><th>Verbindungen</th><th>Schluss in Zeile</th><th>Block</th></tr></thead><tbody></tbody></table>
   </fieldset>
   <div id="tun">
     <p id="tMeldung" class="meldung nurTurm" role="status"></p>
@@ -176,6 +194,7 @@ dialog::backdrop{background:#1d2f6b66}
       <button id="tKaestchen">Ein Kästchen</button>
       <button id="tEine">Eine Schicht</button>
       <button id="tEnde">Bis zum Ende</button>
+      <button id="tVonVorn">Von vorn wachsen lassen</button>
       <button id="tNeu">Neuer Turm</button>
     </div>
     <p id="meldung" class="meldung nurBlatt" role="status"></p>
@@ -241,7 +260,13 @@ dialog::backdrop{background:#1d2f6b66}
     <div id="raumRahmen"><canvas id="raum" tabindex="0" role="img"></canvas>
       <div id="blick"><button id="tNah" aria-label="Näher heran">+</button><button id="tFern" aria-label="Weiter weg">−</button><button id="tZurueck">Blick zurücksetzen</button>
         <span>Ziehen dreht, Umschalt + Ziehen verschiebt, Mausrad zoomt</span></div></div>
-    <aside id="daneben"><h2 id="tTitel"></h2><div id="tSchicht"></div><p id="tZahl"></p></aside>
+    <aside id="daneben"><h2 id="tTitel"></h2><div id="tSchicht"></div><p id="tZahl"></p>
+      <div class="nurForschung"><h2>Wie entwickeln sich die Zahlen?</h2><div id="tKurve"></div>
+        <div class="legende"><label><input type="radio" name="tAusschnitt" value="ganz" checked> Ganzer Turm</label>
+          <label><input type="radio" name="tAusschnitt" value="nah"> Rund um die Schicht</label></div></div>
+      <div class="nurForschung"><h2>Welche Grundfläche wächst wie hoch?</h2><p id="tFlaecheText"></p><div id="tFlaechen"></div>
+        <div class="legende"><span>Je dunkler, desto höher</span><span><i class="rund"></i>eine Schicht bleibt leer</span><span>↑ kein Ende gefunden</span></div></div>
+    </aside>
   </section>
 </main>
 
@@ -300,11 +325,19 @@ dialog::backdrop{background:#1d2f6b66}
   <h3>Regeln im Turm</h3>
   <ul>
     <li><b>Nachbarn</b> sind alle Kästchen, die sich an einer Fläche, einer Kante oder einer Ecke berühren. Das sind bis zu 26: 8 in derselben Schicht, 9 darunter und 9 darüber.</li>
-    <li>Ein Kreis wird <b>ab 9 Verbindungen</b> ausgefüllt.</li>
+    <li>Ein Kreis wird <b>ab 9 Verbindungen</b> ausgefüllt. Beim Erforschen kannst du diese Schwelle ändern.</li>
     <li>Jede Schicht wird wie eine Buchseite gelesen, die Schichten kommen von unten nach oben an die Reihe. Wie auf dem Blatt bleibt ein Kästchen leer, wenn ein Nachbar ausgefüllt ist. Sonst bekommt es einen Kreis.</li>
     <li>Schluss ist, sobald eine Schicht vollständig leer bleibt oder das Muster sich wiederholt. Die Nummern der wiederkehrenden Schichten sind dann gelb hinterlegt.</li>
   </ul>
   <p>Große Schichten können sehr hohe Türme ergeben. Nach 100 000 Schichten hört die App auf.</p>
+  <h3>Zuschauen und Erforschen</h3>
+  <p>Beim <b>Zuschauen</b> wächst der Turm Kästchen für Kästchen, immer mit der Schwelle 9. Beim <b>Erforschen</b> steht er sofort fertig da, und du siehst zuerst seinen Anfang. Dein Turm vom Zuschauen wird so lange beiseitegelegt.</p>
+  <ul>
+    <li><b>Ein Kreis wird ausgefüllt ab …</b> ändert die Schwelle von 1 bis 26 Verbindungen. Daneben steht, in welcher Schicht Schluss ist und wie viele Schichten der wiederkehrende Block hat. »leer« heißt, dass eine Schicht leer bleibt, »offen«, dass nach 100 000 Schichten noch kein Ende gefunden ist.</li>
+    <li><b>Von vorn wachsen lassen</b> zeigt mit der gewählten Schwelle, wie der Turm entsteht. »Bis zum Ende« springt wieder zum fertigen Turm.</li>
+    <li><b>Wie entwickeln sich die Zahlen?</b> zeigt die Zahl jeder Schicht als Punkt, unten die 0, oben die größte mögliche Zahl. Der wiederkehrende Block ist gelb. Ein Klick springt zu dieser Schicht. Bei sehr hohen Türmen ist nur ein Teil der Punkte eingezeichnet.</li>
+    <li><b>Welche Grundfläche wächst wie hoch?</b> vergleicht alle Grundflächen bis 10 × 10 für die gewählte Schwelle. Ein Klick auf ein Feld öffnet den Turm. Große Flächen brauchen etwas Rechenzeit und erscheinen nach und nach.</li>
+  </ul>
   <h3>Drehen, verschieben, zoomen</h3>
   <ul>
     <li><b>Maus:</b> Ziehen dreht den Turm, Ziehen mit der Umschalttaste oder der rechten Maustaste verschiebt ihn, das Mausrad zoomt.</li>
@@ -1036,7 +1069,8 @@ document.querySelectorAll("#anleitungKopf a").forEach(a => a.onclick = e => {
 
 /* ---------- Turm: das Spiel in drei Dimensionen ---------- */
 const Turm = (() => {
-  const VOLL = 9;                    // ab so vielen Verbindungen wird ein Kreis ausgefüllt
+  const VORGABE = 9, MAX_SCHWELLE = 26, MAX_KANTE = 10;
+  let VOLL = VORGABE;                // ab so vielen Verbindungen wird ein Kreis ausgefüllt
   const MAX_SCHICHTEN = 100000;      // Notbremse für »Bis zum Ende«
   const SPEICHER = "lisa-turm", R = .27;
   const START = {sichtbar: 10, abstand: 16, schnitt: 0, offen: true, imBlatt: true, dazwischen: true, dreh: -.5, neig: .5, zoom: 1, vx: 0, vy: 0};
@@ -1054,34 +1088,46 @@ const Turm = (() => {
     S = +$("tSpalten").value; Z = +$("tReihen").value; N = S * Z;
     schichten = []; pos = 0; gesehen = new Map(); ende = null;
     laeuft = eilig = false; hinweis = ""; oben = gewaehlt = null;
-    // Schon bearbeitete Nachbarn: bis zu 4 in derselben Schicht, bis zu 9 in der Schicht darunter
-    nachbarn = Array.from({length: N}, (_, i) => {
+    nachbarn = nachbarschaft(S, Z);
+  }
+  // Schon bearbeitete Nachbarn: bis zu 4 in derselben Schicht, bis zu 9 in der Schicht darunter
+  function nachbarschaft(S, Z) {
+    return Array.from({length: S * Z}, (_, i) => {
       const s = i % S, z = Math.floor(i / S), hier = [], unten = [];
       for (let dz = -1; dz <= 1; dz++) for (let ds = -1; ds <= 1; ds++) {
         const z2 = z + dz, s2 = s + ds;
         if (z2 < 0 || z2 >= Z || s2 < 0 || s2 >= S) continue;
         unten.push(z2 * S + s2);
-        if (z2 * S + s2 < i && (dz < 0 || ds < 0)) hier.push(z2 * S + s2);
+        if (z2 * S + s2 < i) hier.push(z2 * S + s2);
       }
       return {hier, unten};
     });
   }
-  function schritt() {
-    const h = Math.floor(pos / N), i = pos % N, {hier, unten} = nachbarn[i];
-    const akt = schichten[h] ||= new Int8Array(N).fill(-1), vor = schichten[h - 1];
-    let v = 0, frei = true;
-    for (const j of hier) if (akt[j] >= VOLL) { frei = false; break; }
-    if (frei && vor) for (const j of unten) if (vor[j] >= VOLL) { frei = false; break; }
-    if (frei) {
-      for (const j of hier) if (akt[j] >= 0) { akt[j]++; v++; }
-      if (vor) for (const j of unten) if (vor[j] >= 0) { vor[j]++; v++; }
-      akt[i] = v;
+  // Zustand einer fertigen Schicht als kurzer Text, je drei Kästchen ein Zeichen
+  function muster(schicht, voll) {
+    let m = "";
+    for (let i = 0; i < schicht.length; i += 3) {
+      let z = 0;
+      for (let j = i; j < i + 3; j++) z = z * 32 + (j < schicht.length ? Math.min(schicht[j], voll) + 1 : 0);
+      m += String.fromCharCode(z);
     }
+    return m;
+  }
+  function setzeKaestchen(akt, vor, i, {hier, unten}, voll) {
+    for (const j of hier) if (akt[j] >= voll) return;
+    if (vor) for (const j of unten) if (vor[j] >= voll) return;
+    let v = 0;
+    for (const j of hier) if (akt[j] >= 0) { akt[j]++; v++; }
+    if (vor) for (const j of unten) if (vor[j] >= 0) { vor[j]++; v++; }
+    akt[i] = v;
+  }
+  function schritt() {
+    const h = Math.floor(pos / N), i = pos % N, akt = schichten[h] ||= new Int8Array(N).fill(-1);
+    setzeKaestchen(akt, schichten[h - 1], i, nachbarn[i], VOLL);
     pos++;
     if (i < N - 1) return;
     if (akt.every(w => w < 0)) { ende = {art: "leer", schicht: h}; return; }
-    let m = "";
-    for (const w of akt) m += w < 0 ? "-" : Math.min(w, VOLL);
+    const m = muster(akt, VOLL);
     if (gesehen.has(m)) ende = {art: "wiederholung", von: gesehen.get(m), schicht: h};
     else gesehen.set(m, h);
   }
@@ -1249,7 +1295,9 @@ const Turm = (() => {
   }
   function zeige() {
     const voll = pos >= MAX_SCHICHTEN * N, fertig = !!ende || voll, max = neueste() + 1;
+    const f = forscht();
     for (const id of ["tStart", "tKaestchen", "tEine", "tEnde"]) $(id).hidden = fertig;
+    $("tNeu").hidden = f; $("tVonVorn").hidden = !f || eilig;
     $("tStart").textContent = laeuft ? "Pause" : pos ? "Weiter" : "Start";
     $("tKaestchen").disabled = $("tEine").disabled = laeuft; $("tEnde").disabled = laeuft && eilig;
     $("tSpaltenWert").textContent = S; $("tReihenWert").textContent = Z;
@@ -1265,9 +1313,11 @@ const Turm = (() => {
       : `Schicht ${zahl(neueste() + 1)}, Reihe ${Math.floor(pos % N / S) + 1}, Spalte ${pos % S + 1}`);
     flaeche.setAttribute("aria-label", `Turm mit ${S} mal ${Z} Kästchen je Schicht, ${zahl(Math.floor(pos / N))} fertige Schichten`);
     $("tempoWert").textContent = TEMPO[$("tempo").value] + " Kästchen pro Sekunde";
+    document.body.classList.toggle("turmForscht", f);
+    if (f) zeigeForschung();
     maleSchicht(); brauche(); merke();
   }
-  let zuletzt = 0, guthaben = 0;
+  let zuletzt = 0, guthaben = 0, uhrwerk = 0;
   function takt(jetzt) {
     if (!laeuft) return;
     if (eilig) {
@@ -1278,28 +1328,183 @@ const Turm = (() => {
       for (; guthaben >= 1 && !ende && pos < ziel; guthaben--) schritt();
     }
     zuletzt = jetzt;
-    if (ende || pos >= ziel) laeuft = eilig = false;
+    if (ende || pos >= ziel) { laeuft = eilig = false; if (forscht()) { merkeErgebnis(S, Z, VOLL, ende); plane(); } }
     zeige();
-    if (laeuft) requestAnimationFrame(takt);
+    if (laeuft) uhrwerk = requestAnimationFrame(takt);
   }
   function laufe(bis, schnell = false) {
-    const lief = laeuft;
     hinweis = ""; oben = gewaehlt = null; ziel = Math.min(bis, MAX_SCHICHTEN * N); eilig = schnell;
     laeuft = true; guthaben = 1; zuletzt = performance.now();
-    if (!lief) requestAnimationFrame(takt);
+    cancelAnimationFrame(uhrwerk); uhrwerk = requestAnimationFrame(takt);
   }
-  $("tStart").onclick = () => { if (laeuft) { laeuft = eilig = false; zeige(); } else { laufe(Infinity); zeige(); } };
+  $("tStart").onclick = () => { if (laeuft) { laeuft = eilig = false; zeige(); if (forscht()) plane(); } else { laufe(Infinity); zeige(); } };
   $("tKaestchen").onclick = () => { hinweis = ""; oben = gewaehlt = null; schritt(); zeige(); };
   $("tEine").onclick = () => { hinweis = ""; oben = gewaehlt = null; do schritt(); while (pos % N && !ende); zeige(); };
   $("tEnde").onclick = () => { laufe(Infinity, true); zeige(); };
   $("tNeu").onclick = () => { neu(); zeige(); };
-  for (const id of ["tSpalten", "tReihen"]) $(id).oninput = () => { neu(); a.schnitt = Math.min(a.schnitt, Z - 1); zeige(); };
+  $("tVonVorn").onclick = () => { neu(); laufe(Infinity); zeige(); plane(); };
+  for (const id of ["tSpalten", "tReihen"]) $(id).oninput = () => { a.schnitt = Math.min(a.schnitt, $("tReihen").value - 1); if (forscht()) erforsche(); else { neu(); zeige(); } };
   $("tOben").oninput = () => { const w = +$("tOben").value - 1; oben = w >= neueste() ? null : w; gewaehlt = null; zeige(); };
-  $("tSichtbar").oninput = () => { a.sichtbar = +$("tSichtbar").value; zeige(); };
+  $("tSichtbar").oninput = () => { 
+    const amFuss = oben !== null && unterste() === 0;
+    a.sichtbar = +$("tSichtbar").value;
+    if (amFuss && forscht()) oben = Math.max(oben, a.sichtbar - 1);    // vom Fuß des Turms aus mehr zeigen
+    zeige();
+  };
   $("tAbstand").oninput = () => { a.abstand = +$("tAbstand").value; zeige(); };
   $("tSchnitt").oninput = () => { a.schnitt = +$("tSchnitt").value; zeige(); };
   for (const [id, was] of [["tOffen", "offen"], ["tImBlatt", "imBlatt"], ["tDazwischen", "dazwischen"]])
     $(id).onchange = () => { a[was] = $(id).checked; zeige(); };
+
+  /* Erforschen: Schwelle ändern, Grundflächen vergleichen, Zahlen verfolgen */
+  let gewaehlteSchwelle = VORGABE, zuschau = null;    // zuschau: beiseitegelegter Turm vom Zuschauen
+  const forscht = () => wahl("tArt") === "forschen";
+  const ergebnisse = new Map();      // "6x6:9" -> Ende des Turms
+  const schluessel = (s, z, t) => `${s}x${z}:${t}`;
+  const merkeErgebnis = (s, z, t, e) => ergebnisse.set(schluessel(s, z, t), e || {art: "offen"});
+  function erforsche() {
+    VOLL = gewaehlteSchwelle;
+    neu(); laufe(Infinity, true);
+    oben = a.sichtbar - 1;           // den Anfang zeigen, damit sich Schwellen vergleichen lassen
+    zeige();
+  }
+  function* rechneEnde(S, Z, voll) { // dasselbe Spiel ohne Zeichnung, merkt sich nur zwei Schichten
+    const N = S * Z, nb = nachbarschaft(S, Z), gesehen = new Map();
+    let vor = null;
+    for (let h = 0; h < MAX_SCHICHTEN; h++) {
+      const akt = new Int8Array(N).fill(-1);
+      for (let i = 0; i < N; i++) setzeKaestchen(akt, vor, i, nb[i], voll);
+      if (akt.every(w => w < 0)) return {art: "leer", schicht: h};
+      const m = muster(akt, voll);
+      if (gesehen.has(m)) return {art: "wiederholung", von: gesehen.get(m), schicht: h};
+      gesehen.set(m, h); vor = akt;
+      if (h % 10 === 9) yield;
+    }
+    return null;
+  }
+  let offene = [], rechnung = null, rechnet = false;
+  function plane() {                 // erst alle Schwellen, dann alle Grundflächen, in kleinen Häppchen
+    offene = [];
+    for (let t = 1; t <= MAX_SCHWELLE; t++) offene.push([S, Z, t]);
+    for (let k = 1; k <= MAX_KANTE; k++) for (let i = 1; i <= k; i++) { offene.push([i, k, VOLL]); if (i < k) offene.push([k, i, VOLL]); }
+    offene = offene.filter(o => !ergebnisse.has(schluessel(...o)));
+    if (!rechnet && offene.length) { rechnet = true; setTimeout(rechneWeiter); }
+  }
+  function rechneWeiter() {
+    if (!aktiv() || !forscht() || eilig) { rechnet = false; return; }     // plane() setzt später wieder an
+    const schluss = performance.now() + 14;
+    let neues = false;
+    while (offene.length && performance.now() < schluss) {
+      const o = offene[0], k = schluessel(...o);
+      if (rechnung?.k !== k) rechnung = {k, lauf: rechneEnde(...o)};
+      const w = rechnung.lauf.next();
+      if (w.done) { merkeErgebnis(...o, w.value); offene.shift(); rechnung = null; neues = true; }
+    }
+    rechnet = offene.length > 0;
+    if (neues) { maleTabelle(); maleFlaechen(); }
+    if (rechnet) setTimeout(rechneWeiter, 4);
+  }
+
+  const blockVon = e => e.art === "wiederholung" ? e.schicht - e.von : 0;
+  const schluss = e => !e ? "wird noch berechnet" : e.art === "offen" ? `nach ${zahl(MAX_SCHICHTEN)} Schichten noch kein Ende`
+    : `Schluss in Schicht ${zahl(e.schicht + 1)}, ` + (e.art === "leer" ? "sie bleibt leer" : blockVon(e) === 1 ? "eine Schicht wiederholt sich" : `${zahl(blockVon(e))} Schichten wiederholen sich`);
+  for (let t = 1; t <= MAX_SCHWELLE; t++) {
+    const tr = $("tSchwellen").tBodies[0].insertRow();
+    tr.innerHTML = `<td><label><input type="radio" name="tSchwelle" value="${t}"${t === VORGABE ? " checked" : ""}> ${t}${t === VORGABE ? " (Vorgabe)" : ""}</label></td><td></td><td></td>`;
+    tr.onclick = () => { if (gewaehlteSchwelle === t) return; waehle("tSchwelle", t); gewaehlteSchwelle = t; erforsche(); };
+  }
+  function maleTabelle() {
+    [...$("tSchwellen").tBodies[0].rows].forEach((tr, i) => {
+      const e = ergebnisse.get(schluessel(S, Z, i + 1));
+      tr.classList.toggle("gewaehlt", i + 1 === VOLL);
+      tr.cells[1].textContent = !e ? "…" : e.art === "offen" ? "offen" : zahl(e.schicht + 1);
+      tr.cells[2].textContent = !e ? "" : e.art === "offen" ? "–" : e.art === "leer" ? "leer" : zahl(blockVon(e));
+    });
+  }
+  const lies = (s, z) => $("tFlaecheText").textContent = `${s} × ${z}: ${schluss(ergebnisse.get(schluessel(s, z, VOLL)))}.`;
+  function maleFlaechen() {
+    const K = MAX_KANTE, b = el("svg", {viewBox: `-1.4 -.15 ${K + 1.55} ${K + 1.75}`, role: "img",
+      "aria-label": "Vergleich aller Grundflächen von 1 mal 1 bis 10 mal 10. Je dunkler ein Feld, desto höher der Turm."});
+    for (let z = 1; z <= K; z++) for (let s = 1; s <= K; s++) {
+      const e = ergebnisse.get(schluessel(s, z, VOLL)), hoch = !e ? 0 : e.art === "offen" ? 1 : Math.log10(e.schicht + 1) / 5;
+      const g = el("g", {class: "flaeche"}, b);
+      el("rect", {x: s - 1, y: z - 1, width: 1, height: 1, fill: e ? mische(.06 + .94 * hoch) : PAPIER, stroke: KARO, "stroke-width": .04}, g);
+      if (e?.art === "leer") el("circle", {cx: s - .5, cy: z - .5, r: .2, fill: PAPIER, stroke: TINTE, "stroke-width": .07}, g);
+      if (e?.art === "offen") el("path", {d: `M${s - .5} ${z - .25}v-.5m-.2 .2l.2 -.2l.2 .2`, stroke: PAPIER, fill: "none", "stroke-width": .09}, g);
+      g.addEventListener("mouseenter", () => lies(s, z));
+      g.addEventListener("click", () => {
+        if (s === S && z === Z) return;
+        $("tSpalten").value = s; $("tReihen").value = z; a.schnitt = Math.min(a.schnitt, z - 1); erforsche(); });
+    }
+    el("rect", {x: S - 1, y: Z - 1, width: 1, height: 1, fill: "none", stroke: "#e0a800", "stroke-width": .16, "pointer-events": "none"}, b);
+    for (let i = 1; i <= K; i++) {
+      el("text", {x: i - .5, y: K + .65, "text-anchor": "middle"}, b).textContent = i;
+      el("text", {x: -.2, y: i - .33, "text-anchor": "end"}, b).textContent = i;
+    }
+    el("text", {x: K / 2, y: K + 1.4, "text-anchor": "middle"}, b).textContent = "Spalten";
+    el("text", {x: 0, y: 0, "text-anchor": "middle", transform: `translate(-1 ${K / 2}) rotate(-90)`}, b).textContent = "Reihen";
+    b.addEventListener("mouseleave", () => lies(S, Z));
+    $("tFlaechen").replaceChildren(b);
+    lies(S, Z);
+  }
+
+  // Lage der Schichtzahl zwischen 0 und 1; die ersten 40 Kästchen entscheiden darüber
+  function anteil(h) {
+    let v = 0;
+    for (let i = 0, w = .5; i < Math.min(N, 40); i++, w /= 2) if (schichten[h][i] >= 0) v += w;
+    return v;
+  }
+  function maleKurve() {
+    const fertig = Math.floor(pos / N), nah = wahl("tAusschnitt") === "nah", box = $("tKurve"), B = box.clientWidth, H = 150;
+    if (!fertig || !B) { box.replaceChildren(); return; }
+    const mitte = aktuelle(), von = nah ? Math.max(0, Math.min(mitte - 20, fertig - 41)) : 0, bis = nah ? Math.min(fertig, von + 41) : fertig;
+    const l = 6, o = 8, u = 20, w = (B - 2 * l) / (bis - von), x = h => l + (h - von + .5) * w, y = v => o + (H - o - u) * (1 - v);
+    const d = el("svg", {width: B, height: H, role: "img", "aria-label": "Kurve der Schichtzahlen. Die Zahl der gewählten Schicht steht oben."});
+    if (ende?.art === "wiederholung" && ende.schicht > von) {
+      const x1 = x(Math.max(von, ende.von)) - w / 2;
+      el("rect", {class: "wiederkehr", x: x1, y: o, width: Math.max(1, x(Math.min(bis, ende.schicht)) - w / 2 - x1), height: H - o - u}, d);
+    }
+    for (const v of [0, .5, 1]) el("line", {class: "gitter", x1: l, x2: B - l, y1: y(v), y2: y(v)}, d);
+    const sprung = Math.max(1, Math.ceil((bis - von) / 1500));     // sehr hohe Türme nur in Stichproben
+    let faden = "", punkte = "";
+    for (let h = von; h < bis; h += sprung) { const p = `${x(h).toFixed(1)} ${y(anteil(h)).toFixed(1)}`; faden += (h === von ? "M" : "L") + p; punkte += `M${p}h.01`; }
+    if (w >= 4) el("path", {class: "faden", d: faden}, d);
+    el("path", {class: "punkte", d: punkte, "stroke-width": Math.max(2.3, Math.min(6, w * .6))}, d);
+    if (mitte < bis && mitte >= von) {
+      el("line", {class: "lot", x1: x(mitte), x2: x(mitte), y1: o, y2: H - u}, d);
+      el("circle", {class: "treffer", cx: x(mitte), cy: y(anteil(mitte)), r: 4}, d);
+    }
+    el("text", {x: l, y: H - 4}, d).textContent = zahl(von + 1);
+    if (bis - von > 1) el("text", {x: B - l, y: H - 4, "text-anchor": "end"}, d).textContent = zahl(bis);
+    d.addEventListener("click", e => {      // zu dieser Schicht springen
+      const h = klemme(von + Math.floor((e.clientX - d.getBoundingClientRect().left - l) / w), von, bis - 1);
+      gewaehlt = h;
+      if (h > oberste() || h < unterste()) oben = Math.min(neueste(), Math.max(a.sichtbar - 1, h + Math.floor(a.sichtbar / 2)));
+      zeige();
+    });
+    box.replaceChildren(d);
+  }
+  let stelltDar = "";
+  function zeigeForschung() {
+    const jetzt = schluessel(S, Z, VOLL);
+    if (stelltDar !== jetzt) {
+      stelltDar = jetzt; maleTabelle(); maleFlaechen();
+      const kasten = $("tSchwellenKasten"), tr = $("tSchwellen").tBodies[0].rows[VOLL - 1];
+      if (tr.offsetTop < kasten.scrollTop + 30 || tr.offsetTop + tr.offsetHeight > kasten.scrollTop + kasten.clientHeight)
+        kasten.scrollTop = tr.offsetTop - kasten.clientHeight / 2;
+    } else if (!laeuft) { maleTabelle(); maleFlaechen(); }
+    maleKurve();
+  }
+  document.getElementsByName("tAusschnitt").forEach(e => e.onchange = maleKurve);
+  document.getElementsByName("tArt").forEach(e => e.onchange = () => {
+    if (forscht()) {
+      zuschau ||= stand(); erforsche();
+    } else {
+      const z = zuschau; zuschau = null; VOLL = VORGABE;
+      $("tSpalten").value = z.spalten; $("tReihen").value = z.reihen; a.schnitt = Math.min(a.schnitt, z.reihen - 1);
+      neu(); if (z.pos) laufe(z.pos, true); zeige();
+    }
+  });
 
   /* Drehen, verschieben, zoomen */
   const klemme = (x, von, bis) => Math.max(von, Math.min(bis, x));
@@ -1359,15 +1564,19 @@ const Turm = (() => {
   let uhr = 0;
   function merkeJetzt() {
     clearTimeout(uhr); uhr = 0;
-    try { localStorage.setItem(SPEICHER, JSON.stringify({version: 1, aktiv: aktiv(), spalten: S, reihen: Z, pos: eilig && ziel < Infinity ? Math.max(pos, ziel) : pos, ansicht: a})); } catch { /* Browser erlaubt kein Speichern */ }
+    try { localStorage.setItem(SPEICHER, JSON.stringify({version: 1, aktiv: aktiv(), ...(zuschau || stand()), ansicht: a,
+      forschen: {an: forscht(), spalten: S, reihen: Z, schwelle: gewaehlteSchwelle}})); } catch { /* Browser erlaubt kein Speichern */ }
   }
   function merke() { if (!uhr) uhr = setTimeout(merkeJetzt, 400); }
   addEventListener("pagehide", merkeJetzt);
 
+  // Stand beim Zuschauen; läuft gerade »Bis zum Ende«, zählt das Ziel
+  const stand = () => ({spalten: S, reihen: Z, pos: eilig ? Math.max(pos, ziel) : pos});
+
   function schalte(an) {
     document.body.classList.toggle("turm", an);
-    if (an) { zeige(); return; }
-    laeuft = eilig = false; merkeJetzt();
+    if (an) { zeige(); if (forscht()) plane(); return; }
+    merkeJetzt(); laeuft = eilig = false;
   }
   function beginne() {
     let d = null;
@@ -1383,12 +1592,25 @@ const Turm = (() => {
     neu();
     if (!ok) return false;
     offenBis = d.pos;
+    const f = d.forschen;
+    if (ganz(f?.schwelle, 1, MAX_SCHWELLE)) { gewaehlteSchwelle = f.schwelle; waehle("tSchwelle", f.schwelle); }
+    if (f?.an && ganz(f.spalten, 1, MAX_KANTE) && ganz(f.reihen, 1, MAX_KANTE)) {
+      zuschau = {spalten: S, reihen: Z, pos: d.pos};
+      waehle("tArt", "forschen"); $("tSpalten").value = f.spalten; $("tReihen").value = f.reihen;
+      a.schnitt = Math.min(a.schnitt, f.reihen - 1);
+    }
     return !!d.aktiv;
   }
   let offenBis = 0;                  // so weit war der Turm beim letzten Mal
   return {
     beginne, zeige, halt() { laeuft = eilig = false; zeige(); },
-    schalte(an) { schalte(an); if (an && offenBis) { laufe(offenBis, true); offenBis = 0; } }
+    schalte(an) {
+      schalte(an);
+      if (!an) return;
+      if (forscht()) { if (!pos) erforsche(); }
+      else if (offenBis) laufe(offenBis, true);
+      offenBis = 0;
+    }
   };
 })();
 function wechsleFeld() {
