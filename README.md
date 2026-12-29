@@ -2,6 +2,8 @@
 
 Ein kleines mathematisches Spiel für Papier und Stift. Du legst nur fest, wie breit das Spielfeld ist. Alles Weitere folgt aus wenigen festen Regeln. Dabei entsteht Zeile für Zeile ein Muster aus verbundenen Kreisen und leeren Flächen.
 
+Inzwischen gibt es auch eine [Variante in drei Dimensionen](#der-turm-lisa-in-drei-dimensionen) und eine [App für den Browser](#app).
+
 ![Spielfeld mit 40 Spalten und 24 Zeilen: verbundene Kreise und leere Flächen](bilder/beispiel.svg)
 
 ## Zum Namen
@@ -57,3 +59,33 @@ Das Spiel endet, sobald einer dieser beiden Fälle eintritt.
 ![Spielfeld mit fünf Spalten, die Zeilen 6 bis 8 wiederholen sich](bilder/ende-wiederholung.svg)
 
 Eine einzelne Zeile, die einer früheren gleicht, reicht dafür nicht immer aus. Sicher ist die Wiederholung, wenn eine Zeile direkt nach ihrem letzten Kästchen genauso aussieht wie eine frühere Zeile zum selben Zeitpunkt und auch die offenen Kreise gleich viele Verbindungen haben.
+
+## Der Turm: LISA in drei Dimensionen
+
+LISA lässt sich auch in den Raum erweitern. Dann liegt über jeder fertigen Schicht Karopapier die nächste, und nach und nach wächst ein Turm. Von Hand ist das kaum noch zu zeichnen, deshalb gibt es den Turm nur in der App.
+
+![Turm aus acht Schichten mit je 6 × 6 Kästchen, die Kreise sind auch zwischen den Schichten verbunden](bilder/turm.svg)
+
+Die Regeln bleiben fast gleich:
+
+- **Spielfeld:** Vor Beginn stehen die Spalten und Reihen einer Schicht fest. Die Anzahl der Schichten ist offen.
+- **Nachbarn** sind alle Kästchen, die sich an einer Fläche, einer Kante oder einer Ecke berühren. Das sind bis zu 26: 8 in derselben Schicht, 9 darunter und 9 darüber.
+- **Ausgefüllt** wird ein Kreis erst ab 9 Verbindungen statt ab 3.
+- **Ablauf:** Jede Schicht wird Reihe für Reihe von links nach rechts bearbeitet, die Schichten folgen von unten nach oben. Auch hier bleibt ein Kästchen leer, wenn einer seiner Nachbarn ein ausgefüllter Kreis ist.
+- **Ende:** Das Spiel endet, sobald eine Schicht vollständig leer bleibt oder das Muster sich wiederholt.
+
+Wie hoch der Turm wird, hängt stark von der Grundfläche ab. Bei 4 × 4 Kästchen bleibt schon Schicht 4 leer. Bei 6 × 6 wiederholen sich ab Schicht 137 die Schichten 38 bis 136. Bei 10 × 10 ist auch nach 100 000 Schichten noch kein Ende gefunden.
+
+## App
+
+Die App besteht aus einer einzigen Datei: [prototyp/lisa.html](prototyp/lisa.html). Lade sie herunter und öffne sie im Browser. Eine Installation ist nicht nötig.
+
+Unter »Spielfeld« wählst du zwischen »Blatt« und »Turm«:
+
+| Spielart | Blatt | Turm |
+|---|---|---|
+| **Zuschauen:** Die App malt nach den Regeln. | ja | ja |
+| **Selbst malen:** Du entscheidest bei jedem Kästchen, und die App prüft auf Wunsch mit. | ja | nein |
+| **Erforschen:** Du änderst, ab wie vielen Verbindungen ein Kreis ausgefüllt wird, und vergleichst die Ergebnisse. | ja | ja |
+
+Den Turm kannst du drehen, verschieben, zoomen und aufschneiden. Blätter und Türme lassen sich als Datei speichern und wieder öffnen oder als Bild sichern. Alles Weitere steht in der Anleitung in der App.
