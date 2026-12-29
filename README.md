@@ -4,7 +4,7 @@ Ein kleines mathematisches Spiel für Papier und Stift. Du legst nur fest, wie b
 
 Inzwischen gibt es auch eine [Variante in drei Dimensionen](#der-turm-lisa-in-drei-dimensionen) und eine [App für den Browser](#app).
 
-![Spielfeld mit 40 Spalten und 24 Zeilen: verbundene Kreise und leere Flächen](bilder/beispiel.svg)
+![Spielfeld mit 40 Spalten und 24 Zeilen: verbundene Kreise und leere Flächen](images/beispiel.svg)
 
 ## Zum Namen
 
@@ -22,7 +22,7 @@ Jedes Kästchen hat einen von drei Status:
 - **offener Kreis:** Der Kreis hat höchstens 2 Verbindungen.
 - **ausgefüllter Kreis:** Der Kreis hat 3 oder mehr Verbindungen.
 
-![Die acht Nachbarn eines Kästchens und die drei Status](bilder/grundlagen.svg)
+![Die acht Nachbarn eines Kästchens und die drei Status](images/grundlagen.svg)
 
 ## Ablauf
 
@@ -39,7 +39,7 @@ Ein Kästchen, das einmal leer geblieben ist, bleibt leer.
 
 Das gerade bearbeitete Kästchen ist gelb markiert.
 
-![Vier Zwischenstände der ersten beiden Zeilen bei sieben Spalten](bilder/schritte.svg)
+![Vier Zwischenstände der ersten beiden Zeilen bei sieben Spalten](images/schritte.svg)
 
 1. In Zeile 1 gibt es noch keine ausgefüllten Kreise. Deshalb bekommt jedes Kästchen einen Kreis.
 2. Das erste Kästchen in Zeile 2 hat zwei offene Kreise als Nachbarn. Es bekommt einen Kreis mit 2 Verbindungen. Der zweite Kreis in Zeile 1 hat jetzt 3 Verbindungen und wird ausgefüllt.
@@ -52,11 +52,11 @@ Das Spiel endet, sobald einer dieser beiden Fälle eintritt.
 
 **Eine Zeile bleibt vollständig leer.** In keiner Spalte konnte ein Kreis gemalt werden. Bei 7 Spalten passiert das in Zeile 10:
 
-![Spielfeld mit sieben Spalten, Zeile 10 bleibt leer](bilder/ende-leere-zeile.svg)
+![Spielfeld mit sieben Spalten, Zeile 10 bleibt leer](images/ende-leere-zeile.svg)
 
 **Das Muster wiederholt sich.** Bei 5 Spalten kehren die Zeilen 6 bis 8 ab Zeile 9 immer wieder:
 
-![Spielfeld mit fünf Spalten, die Zeilen 6 bis 8 wiederholen sich](bilder/ende-wiederholung.svg)
+![Spielfeld mit fünf Spalten, die Zeilen 6 bis 8 wiederholen sich](images/ende-wiederholung.svg)
 
 Eine einzelne Zeile, die einer früheren gleicht, reicht dafür nicht immer aus. Sicher ist die Wiederholung, wenn eine Zeile direkt nach ihrem letzten Kästchen genauso aussieht wie eine frühere Zeile zum selben Zeitpunkt und auch die offenen Kreise gleich viele Verbindungen haben.
 
@@ -64,7 +64,7 @@ Eine einzelne Zeile, die einer früheren gleicht, reicht dafür nicht immer aus.
 
 LISA lässt sich auch in den Raum erweitern. Dann liegt über jeder fertigen Schicht Karopapier die nächste, und nach und nach wächst ein Turm. Von Hand ist das kaum noch zu zeichnen, deshalb gibt es den Turm nur in der App.
 
-![Turm aus acht Schichten mit je 6 × 6 Kästchen, die Kreise sind auch zwischen den Schichten verbunden](bilder/turm.svg)
+![Turm aus acht Schichten mit je 6 × 6 Kästchen, die Kreise sind auch zwischen den Schichten verbunden](images/turm.svg)
 
 Die Regeln bleiben fast gleich:
 
@@ -78,7 +78,7 @@ Wie hoch der Turm wird, hängt stark von der Grundfläche ab. Bei 4 × 4 Kästch
 
 ## App
 
-Die App besteht aus einer einzigen Datei: [prototyp/lisa.html](prototyp/lisa.html). Lade sie herunter und öffne sie im Browser. Eine Installation ist nicht nötig.
+Die App besteht aus einer einzigen Datei: [app/lisa.html](app/lisa.html). Lade sie herunter und öffne sie im Browser. Eine Installation ist nicht nötig.
 
 Unter »Spielfeld« wählst du zwischen »Blatt« und »Turm«:
 
