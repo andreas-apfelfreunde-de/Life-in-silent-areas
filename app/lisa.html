@@ -162,6 +162,10 @@ dialog::backdrop{background:#1d2f6b66}
     <label><input type="radio" name="tArt" value="zu" checked> Zuschauen</label>
     <label><input type="radio" name="tArt" value="forschen"> Erforschen</label>
   </fieldset>
+  <fieldset class="wahl nurTurm"><legend>Darstellung</legend>
+    <label><input type="radio" name="tDarstellung" value="papier" checked> Papier</label>
+    <label><input type="radio" name="tDarstellung" value="kugeln"> Kugeln</label>
+  </fieldset>
   <fieldset class="wahl nurBlatt"><legend>Spielart</legend>
     <label><input type="radio" name="art" value="zu" checked> Zuschauen</label>
     <label><input type="radio" name="art" value="selbst"> Selbst malen</label>
@@ -182,6 +186,9 @@ dialog::backdrop{background:#1d2f6b66}
   </fieldset>
   <fieldset id="tempoFeld"><label class="zeile" for="tempo"><span class="name">Tempo</span><output id="tempoWert"></output></label>
     <input type="range" id="tempo" min="0" max="10" value="4"></fieldset>
+  <fieldset class="wahl nurBlatt" id="offenFeld"><legend>Anzeigen</legend>
+    <label><input type="checkbox" id="offeneKreise" checked> Offene Kreise</label>
+  </fieldset>
   <fieldset class="wahl nurBlatt" id="fehlerFeld"><legend>Fehler anmerken</legend>
     <label><input type="radio" name="fehler" value="sofort" checked> Sofort</label>
     <label><input type="radio" name="fehler" value="spaeter"> Erst, wenn ich prüfe</label>
@@ -227,7 +234,7 @@ dialog::backdrop{background:#1d2f6b66}
       <input type="range" id="tAbstand" min="4" max="50"></div>
     <div><label class="zeile" for="tSchnitt"><span class="name">Aufschneiden</span><output id="tSchnittWert"></output></label>
       <input type="range" id="tSchnitt" min="0" max="5"></div>
-    <div class="wahl"><label><input type="checkbox" id="tOffen"> Offene Kreise</label>
+    <div class="wahl"><label><input type="checkbox" id="tOffen"> <span id="tOffenText">Offene Kreise</span></label>
       <label><input type="checkbox" id="tImBlatt"> Verbindungen in der Schicht</label>
       <label><input type="checkbox" id="tDazwischen"> Verbindungen zwischen Schichten</label></div>
   </fieldset>
@@ -349,12 +356,18 @@ dialog::backdrop{background:#1d2f6b66}
     <li><b>Wie entwickeln sich die Zahlen?</b> zeigt die Zahl jeder Schicht als Punkt, unten die 0, oben die größte mögliche Zahl. Der wiederkehrende Block ist gelb. Ein Klick springt zu dieser Schicht. Bei sehr hohen Türmen ist nur ein Teil der Punkte eingezeichnet.</li>
     <li><b>Welche Grundfläche wächst wie hoch?</b> vergleicht alle Grundflächen bis 10 × 10 für die gewählte Schwelle. Ein Klick auf ein Feld öffnet den Turm. Große Flächen brauchen etwas Rechenzeit und erscheinen nach und nach.</li>
   </ul>
+  <h3>Papier und Kugeln</h3>
+  <p>Unter »Darstellung« wählst du, wie der Turm aussieht. Turm, Blickwinkel und Zoom bleiben beim Umschalten gleich.</p>
+  <ul>
+    <li><b>Papier</b> zeigt jede Schicht als Blatt Karopapier mit Tintenkreisen. So siehst du am besten, wie der Turm Schicht für Schicht entsteht.</li>
+    <li><b>Kugeln</b> zeigt den Turm als einen Körper, ähnlich einem Molekülmodell. Dunkle Kugeln sind ausgefüllte Kreise, helle sind offene, die Stäbe sind die Verbindungen. Hohlräume und Zusammenhänge über mehrere Schichten fallen hier eher auf.</li>
+  </ul>
   <h3>Drehen, verschieben, zoomen</h3>
   <ul>
     <li><b>Maus:</b> Ziehen dreht den Turm, Ziehen mit der Umschalttaste oder der rechten Maustaste verschiebt ihn, das Mausrad zoomt.</li>
     <li><b>Finger:</b> Ein Finger dreht, zwei Finger verschieben und zoomen.</li>
     <li><b>Tastatur:</b> Ist der Turm ausgewählt, drehen ihn die Pfeiltasten. <b>+</b> und <b>−</b> zoomen, <b>0</b> setzt den Blick zurück.</li>
-    <li>Ein <b>Klick auf eine Schicht</b> legt sie flach daneben und markiert sie im Turm gelb.</li>
+    <li>Ein <b>Klick auf eine Schicht</b> legt sie flach daneben und markiert sie im Turm gelb. Bei den Kugeln klickst du dafür auf eine Kugel der Schicht.</li>
   </ul>
   <h3>Blick ins Innere</h3>
   <dl>
@@ -362,7 +375,7 @@ dialog::backdrop{background:#1d2f6b66}
     <dt>Sichtbare Schichten</dt><dd>So viele Schichten sind unterhalb der obersten zu sehen.</dd>
     <dt>Auseinanderziehen</dt><dd>Vergrößert den Abstand zwischen den Schichten.</dd>
     <dt>Aufschneiden</dt><dd>Nimmt vorn Reihen weg, sodass du in den Turm hineinsiehst.</dd>
-    <dt>Kreise und Verbindungen</dt><dd>Ohne offene Kreise bleibt das Gerüst der ausgefüllten Kreise übrig.</dd>
+    <dt>Kreise, Kugeln und Verbindungen</dt><dd>Ohne offene Kreise oder Kugeln bleibt das Gerüst der ausgefüllten übrig.</dd>
   </dl>
 
   <h2 id="einstellungen" tabindex="-1">Einstellungen</h2>
@@ -373,6 +386,8 @@ dialog::backdrop{background:#1d2f6b66}
     <dd>Die Breite des Spielfelds, auf dem Blatt von 1 bis 60, beim Turm von 1 bis 10. Beim Turm kommen 1 bis 10 Reihen dazu, jede Änderung beginnt dort einen neuen Turm. Hast du auf dem Blatt schon selbst gemalt, gelten eine neue Breite und ein neuer Beginn erst ab dem nächsten neuen Blatt.</dd>
     <dt>Tempo</dt>
     <dd>Wie viele Kästchen die App beim Zuschauen pro Sekunde bearbeitet. Du kannst es auch ändern, während sie malt.</dd>
+    <dt>Offene Kreise</dt>
+    <dd>Ohne Häkchen zeigt das Blatt beim Zuschauen und Erforschen nur die ausgefüllten Kreise und ihre Verbindungen untereinander. Am Spiel und an den Zahlen ändert sich nichts. Eine erste Zeile, die du gerade vorgibst, bleibt vollständig sichtbar. Beim Turm findest du das Häkchen unter »Blick ins Innere«.</dd>
     <dt>Fehler anmerken</dt>
     <dd>Bei »Sofort« wird ein falscher Zug rot umkringelt und begründet, aber nicht übernommen. Bei »Erst, wenn ich prüfe« malst du ungestört weiter wie auf Papier. »Fehler prüfen« umkringelt dann alle Fehler, und »Zurück zum ersten Fehler« radiert bis dorthin.</dd>
     <dt>Wiederholung weiterzeichnen</dt>
@@ -388,9 +403,9 @@ dialog::backdrop{background:#1d2f6b66}
   <p>Die App merkt sich dein Blatt und deinen Turm automatisch in diesem Browser. Die Sicherung kann verloren gehen, wenn du die Websitedaten löschst oder die HTML-Datei verschiebst.</p>
   <dl>
     <dt>Speichern und Öffnen</dt>
-    <dd>Sichert das Blatt oder den Turm als Datei, die du später wieder öffnen kannst, auch auf einem anderen Gerät. Beim Turm gehören auch Blickwinkel und Schwelle dazu. Beim Öffnen erkennt die App selbst, ob es ein Blatt oder ein Turm ist.</dd>
+    <dd>Sichert das Blatt oder den Turm als Datei, die du später wieder öffnen kannst, auch auf einem anderen Gerät. Beim Turm gehören auch Darstellung, Blickwinkel und Schwelle dazu. Beim Öffnen erkennt die App selbst, ob es ein Blatt oder ein Turm ist.</dd>
     <dt>Als Bild speichern</dt>
-    <dd>Speichert das ganze Muster samt Karopapier als SVG-Datei, die in jeder Größe scharf bleibt. Beim Turm zeigt das Bild genau den Ausschnitt und den Blickwinkel, den du gerade siehst.</dd>
+    <dd>Speichert das ganze Muster samt Karopapier als SVG-Datei, die in jeder Größe scharf bleibt. Ausgeblendete Kreise fehlen auch im Bild. Beim Turm zeigt es genau die Darstellung, den Ausschnitt und den Blickwinkel, den du gerade siehst.</dd>
     <dt>Voriges Blatt oder vorigen Turm zurückholen</dt>
     <dd>Erscheint, nachdem ein neues Blatt oder ein neuer Turm das bisherige Spiel ersetzt hat, bis du dort weitermachst.</dd>
     <dt>Alles zurücksetzen</dt>
@@ -530,6 +545,8 @@ function linienPfad(z, s, z2, s2) {
   const l = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / l * RADIUS, uy = (y2 - y1) / l * RADIUS;
   return `M${f(x1 + ux)} ${f(y1 + uy)}L${f(x2 - ux)} ${f(y2 - uy)}`;
 }
+// Offene Kreise lassen sich ausblenden, aber nie beim Selbstmalen oder in einer Zeile, die man gerade vorgibt
+const zeigtKreis = (z, s) => istKreis(z, s) && ($("offeneKreise").checked || selbst() || setzen || (z === 0 && vorgabe && forscht()) || istVoll(z, s));
 function maleZeile(z) {
   if (z < 0 || !feld[z]) return;
   let e = zeilen[z];
@@ -544,10 +561,10 @@ function maleZeile(z) {
   }
   let linie = "", offen = "", voll = "";
   for (let s = 0; s < n; s++) {
-    if (!istKreis(z, s)) continue;
+    if (!zeigtKreis(z, s)) continue;
     if (istVoll(z, s)) voll += kreisPfad(z, s); else offen += kreisPfad(z, s);
     for (const [a, b] of [[z, s - 1], [z - 1, s - 1], [z - 1, s], [z - 1, s + 1]])
-      if (istKreis(a, b)) linie += linienPfad(z, s, a, b);
+      if (zeigtKreis(a, b)) linie += linienPfad(z, s, a, b);
   }
   e.linie.setAttribute("d", linie); e.offen.setAttribute("d", offen); e.voll.setAttribute("d", voll);
   e.zahl.textContent = feld[z].length === n ? gegliedert(zeilenzahl(feld[z])) : "";
@@ -632,7 +649,7 @@ function zeige() {
     kreis: s && spiel, leer: s && spiel, radieren: s && !setzen,
     pruefen: s && !setzen && !sofort(), zurueck: s && fehler.size > 0 && (zeigeFehler || sofort()),
     weiter: ende?.art === "wiederholung", fehlerFeld: s,
-    schwellenFeld: e, auswertung: e && !setzen, vergleich: !vorgabe, neu: !e, zurueckholen: !!voriges
+    offenFeld: !s, schwellenFeld: e, auswertung: e && !setzen, vergleich: !vorgabe, neu: !e, zurueckholen: !!voriges
   };
   for (const id in an) $(id).hidden = !an[id];
   $("tempoFeld").classList.toggle("nurTurm", s || e);
@@ -904,9 +921,11 @@ function wechsle() {         // das angefangene Blatt beim Erforschen beiseitele
       document.querySelector(`input[name=beginn][value=${a.beginn}]`).checked = true;
       zeige(); neueZeichnung();
     }
-    maleRahmen(); zeige();
+    maleNeu(); maleRahmen(); zeige();
   }
 }
+const maleNeu = () => zeilen.forEach((_, z) => maleZeile(z));      // nur schon gezeichnete Zeilen
+$("offeneKreise").onchange = () => { maleNeu(); merke(); };
 addEventListener("scroll", () => { if (forscht() && wahl("feld") === "blatt") maleSichtbare(); }, {passive: true});
 
 function einstellung() {     // Handgemaltes nicht durch eine Einstellung verlieren
@@ -937,7 +956,7 @@ const begonnen = () => { const b = abgelegt || {pos, vorgabe, n}; return b.pos >
 function zustand() {         // alles, was nötig ist, um hier weiterzumachen
   const b = abgelegt || {n, feld, vorgabe, setzen, aktionen};
   return {
-    format: "lisa", version: 1, art: wahl("art"), fehler: wahl("fehler"), tempo: +$("tempo").value,
+    format: "lisa", version: 1, art: wahl("art"), fehler: wahl("fehler"), tempo: +$("tempo").value, offeneKreise: $("offeneKreise").checked,
     blatt: {spalten: b.n, ersteZeileVorgegeben: b.vorgabe, ersteZeileOffen: b.setzen,
       zeilen: b.feld.map(z => z.join("")).filter(z => z), aktionen: b.aktionen},   // 1 = Kreis, 0 = leer
     forschen: {spalten: +$("breite").value, ersteZeileVorgegeben: wahl("beginn") === "vorgabe",
@@ -963,7 +982,7 @@ function stelleHer(d) {
   laeuft = false; zeigeFehler = false; abgelehnt = null; abgelegt = null; schwelle = ORIGINAL; sage();
   waehle("art", d.art === "forschen" ? "zu" : d.art); waehle("fehler", d.fehler);
   waehle("beginn", b.ersteZeileVorgegeben ? "vorgabe" : "einfach");
-  $("tempo").value = d.tempo; $("breite").value = b.spalten;
+  $("tempo").value = d.tempo; $("breite").value = b.spalten; $("offeneKreise").checked = d.offeneKreise !== false;
   neuesSpiel();
   const zeilen = b.zeilen.map(z => Array.from(z, Number));
   if (vorgabe) {
@@ -1097,7 +1116,7 @@ const Turm = (() => {
   let VOLL = VORGABE;                // ab so vielen Verbindungen wird ein Kreis ausgefüllt
   const MAX_SCHICHTEN = 100000;      // Notbremse für »Bis zum Ende«
   const SPEICHER = "lisa-turm", R = .27;
-  const START = {sichtbar: 10, abstand: 16, schnitt: 0, offen: true, imBlatt: true, dazwischen: true, dreh: -.5, neig: .5, zoom: 1, vx: 0, vy: 0};
+  const START = {darstellung: "papier", sichtbar: 10, abstand: 16, schnitt: 0, offen: true, imBlatt: true, dazwischen: true, dreh: -.5, neig: .5, zoom: 1, vx: 0, vy: 0};
   const flaeche = $("raum"), leinwand = flaeche.getContext("2d");
   let ctx = leinwand, Pfad = Path2D, furBild = false;     // fürs Speichern als Bild zeichnet dieselbe Funktion in ein SVG
   const farbe = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -1184,11 +1203,11 @@ const Turm = (() => {
     const mass = Math.min(B / 2 / breit, H / 2 / hoch) * .84 * a.zoom, D = 3.6 * Math.hypot(breit, glatt.hoehe / 2);
     const ca = Math.cos(a.dreh), sa = Math.sin(a.dreh), cn = Math.cos(a.neig), sn = Math.sin(a.neig);
     const mitte = glatt.mitte;
-    // Liefert Bildpunkt und Nähe zum Auge (-1 hinten, 1 vorn)
+    // Liefert Bildpunkt, Nähe zum Auge in der Schicht (-1 hinten, 1 vorn), Tiefe im Raum und Größe eines Kästchens
     const p = (s, z, h) => {
       const x = s - S / 2, y = z - Z / 2, hh = h * abstand - mitte;
       const x1 = x * ca - y * sa, y1 = x * sa + y * ca, tief = y1 * cn + hh * sn, k = D / (D - tief);
-      return [B / 2 + a.vx * B + x1 * k * mass, H / 2 + a.vy * H - (hh * cn - y1 * sn) * k * mass, (x * sa + y * ca) / breit];
+      return [B / 2 + a.vx * B + x1 * k * mass, H / 2 + a.vy * H - (hh * cn - y1 * sn) * k * mass, (x * sa + y * ca) / breit, tief, k * mass];
     };
     return {p, mass, auge: (D * sn + mitte) / abstand};
   }
@@ -1264,9 +1283,74 @@ const Turm = (() => {
     }
     return ecken.reduce((p, q) => q[0] > p[0] ? q : p);
   }
+  /* Kugeln: alle Kugeln und Stäbe von hinten nach vorn, nach hinten blasser */
+  const KUGEL = .27, NEBEL = 16;
+  const VERLAUF = {offen: [[0, "#ffffff"], [.45, "#f3f1e6"], [.8, "#cdd2da"], [1, "#7f8db3"]], voll: [[0, "#aebbe8"], [.25, "#4a5fae"], [.7, "#1c2f6e"], [1, "#101c48"]]};
+  const STAB = Array.from({length: NEBEL}, (_, i) => { const n = .3 + .7 * i / (NEBEL - 1); return [mische(.6 * n), mische(.18 * n)]; });
+  const kugelbild = {};              // jede Kugel ist nur ein verkleinertes Bild, das geht schneller als ein Verlauf
+  for (const art in VERLAUF) {
+    const b = kugelbild[art] = document.createElement("canvas"), n = b.width = b.height = 128, x = b.getContext("2d");
+    const g = x.createRadialGradient(n * .36, n * .32, 0, n / 2, n / 2, n / 2);
+    VERLAUF[art].forEach(s => g.addColorStop(...s));
+    x.fillStyle = g; x.beginPath(); x.arc(n / 2, n / 2, n / 2 - 1, 0, 7); x.fill();
+  }
+  function scheibe(x, y, r, farbe, deckung = 1) {
+    ctx.globalAlpha = deckung; ctx.fillStyle = farbe;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1;
+  }
+  function maleKugel(x, y, r, art, deckung) {
+    if (furBild) { ctx.kugel(x, y, r, art, deckung); return; }
+    if (deckung < 1) scheibe(x, y, r - .5, PAPIER);        // sonst schimmern Stäbe durch
+    ctx.globalAlpha = deckung; ctx.drawImage(kugelbild[art], x - r, y - r, 2 * r, 2 * r); ctx.globalAlpha = 1;
+  }
+  let ruhig = true, ruheUhr = 0;     // solange sich die Ansicht bewegt, genügen bei großen Türmen einfache Stäbe
+  function unruhig() { ruhig = false; clearTimeout(ruheUhr); ruheUhr = setTimeout(() => { ruhig = true; brauche(); }, 180); }
+  function kugeln(c, u, o) {
+    const ab = N - a.schnitt * S, abstand = a.abstand / 10, teile = [], jetzt = Math.floor(pos / N);
+    let vorige = null;
+    for (let h = u; h <= o; h++) {
+      const akt = schichten[h], orte = Array(N);
+      for (let i = 0; i < ab; i++) {
+        const p = orte[i] = c.p(i % S + .5, Math.floor(i / S) + .5, h);
+        if (!ende && !furBild && h === jetzt && i === pos % N) teile.push({t: p[3], p, h, art: "jetzt"});
+        if (!akt || !zeigtKreis(akt[i])) continue;
+        teile.push({t: p[3], p, h, art: akt[i] >= VOLL ? "voll" : "offen"});
+        const stab = (j, q, dh) => {
+          const f = KUGEL * .85 / Math.hypot(i % S - j % S, Math.floor(i / S) - Math.floor(j / S), dh);
+          teile.push({t: (p[3] + q[3]) / 2, x1: p[0] + (q[0] - p[0]) * f, y1: p[1] + (q[1] - p[1]) * f, x2: q[0] + (p[0] - q[0]) * f, y2: q[1] + (p[1] - q[1]) * f,
+            dick: (p[4] + q[4]) / 2 * (dh ? .055 : .09)});
+        };
+        if (a.imBlatt) for (const j of nachbarn[i].hier) if (zeigtKreis(akt[j])) stab(j, orte[j], 0);
+        if (a.dazwischen && vorige) for (const j of nachbarn[i].unten) if (j < ab && zeigtKreis(schichten[h - 1][j])) stab(j, vorige[j], abstand);
+      }
+      vorige = orte;
+    }
+    teile.sort((x, y) => x.t - y.t);
+    const hinten = teile[0]?.t, tiefe = teile.at(-1)?.t - hinten || 1, einfach = !furBild && !ruhig && teile.length > 3000;
+    for (const e of teile) {
+      const n = teile.length > 1 ? (e.t - hinten) / tiefe : 1;
+      if (e.p) {
+        const [x, y] = e.p, r = KUGEL * e.p[4];
+        lagen.push({h: e.h, x, y, r});
+        if (e.art === "jetzt") { scheibe(x, y, r, MARKER, .75); continue; }
+        if (e.h === aktuelle() && !furBild) scheibe(x, y, r * 1.28, MARKER);
+        maleKugel(x, y, r, e.art, .35 + .65 * n);
+      } else {
+        const [rand, glanz] = STAB[Math.round(n * (NEBEL - 1))], strich = new Pfad();
+        strich.moveTo(e.x1, e.y1); strich.lineTo(e.x2, e.y2);
+        ctx.strokeStyle = rand; ctx.lineWidth = Math.max(.6, einfach ? e.dick * .7 : e.dick); ctx.stroke(strich);
+        if (!einfach && e.dick > 1.5) { ctx.strokeStyle = glanz; ctx.lineWidth = e.dick * .45; ctx.stroke(strich); }
+      }
+    }
+    // Schildchen dort, wo auch beim Papier die Nummern stehen
+    return Array.from({length: o - u + 1}, (_, i) => {
+      const tief = Z - a.schnitt;
+      return [u + i, [[0, 0], [S, 0], [S, tief], [0, tief]].map(([s, z]) => c.p(s, z, u + i)).reduce((p, q) => q[0] > p[0] ? q : p)];
+    });
+  }
   function male() {
     malt = false;
-    if (!aktiv()) return;
+    if (!aktiv() || !B || !H) return;   // Größe noch unbekannt, der ResizeObserver meldet sich gleich
     const f = devicePixelRatio || 1;
     if (flaeche.width !== Math.round(B * f) || flaeche.height !== Math.round(H * f)) { flaeche.width = Math.round(B * f); flaeche.height = Math.round(H * f); }
     ctx.setTransform(f, 0, 0, f, 0, 0); ctx.clearRect(0, 0, B, H);
@@ -1274,14 +1358,21 @@ const Turm = (() => {
   }
   function zeichne() {
     ctx.lineJoin = ctx.lineCap = "round";
-    const c = kamera(), u = unterste(), o = oberste(), schilder = [];
+    const c = kamera(), u = unterste(), o = oberste();
     lagen = [];
+    schildere(a.darstellung === "kugeln" ? kugeln(c, u, o) : blaetter(c, u, o), u, o);
+  }
+  function blaetter(c, u, o) {
+    const schilder = [];
     // Von hinten nach vorn: Schichten unter Augenhöhe von unten, die darüber von oben
     const grenze = Math.max(u - 1, Math.min(o, Math.floor(c.auge)));
     const dazwischen = h => { if (a.dazwischen && h > u && h <= o) linien(c, h, h - 1); };
     for (let h = u; h <= grenze; h++) { dazwischen(h); schilder.push([h, schicht(c, h)]); }
     for (let h = o; h > grenze; h--) { dazwischen(h + 1); schilder.push([h, schicht(c, h)]); }
     if (grenze >= u) dazwischen(grenze + 1);
+    return schilder;
+  }
+  function schildere(schilder, u, o) {
     ctx.font = "13px 'Palatino Linotype',Palatino,Georgia,serif"; ctx.textBaseline = "middle";
     const eng = o > u ? Math.abs(schilder[0][1][1] - schilder.at(-1)[1][1]) / (o - u) < 15 : false;
     for (const [h, e] of schilder) {
@@ -1305,6 +1396,13 @@ const Turm = (() => {
     const svg = el("svg", {width: B, height: H, viewBox: `0 0 ${B} ${H}`}), merk = lagen;
     el("title", {}, svg).textContent = `Life in silent areas, Turm mit ${S} × ${Z} Kästchen, ausgefüllt ab ${VOLL} Verbindungen, Schichten ${unterste() + 1} bis ${oberste() + 1}`;
     el("rect", {width: B, height: H, fill: PAPIER}, svg);
+    if (a.darstellung === "kugeln") {
+      const defs = el("defs", {}, svg);
+      for (const art in VERLAUF) {
+        const g = el("radialGradient", {id: art, cx: .5, cy: .5, r: .5, fx: .36, fy: .32}, defs);
+        for (const [offset, farbe] of VERLAUF[art]) el("stop", {offset, "stop-color": farbe}, g);
+      }
+    }
     const deckung = () => ctx.globalAlpha < 1 ? {"fill-opacity": ctx.globalAlpha} : {};
     ctx = {
       globalAlpha: 1,
@@ -1312,6 +1410,11 @@ const Turm = (() => {
       stroke(p) { if (p.d) el("path", {d: p.d, fill: "none", stroke: ctx.strokeStyle, "stroke-width": kurz(ctx.lineWidth * 10) / 10, "stroke-linecap": "round", "stroke-linejoin": "round"}, svg); },
       fillRect(x, y, w, h) { el("rect", {x: kurz(x), y: kurz(y), width: kurz(w), height: h, fill: ctx.fillStyle}, svg); },
       fillText(t, x, y) { el("text", {x: kurz(x), y: kurz(y + 4.5), fill: ctx.fillStyle, "font-size": 13, "font-family": "'Palatino Linotype',Palatino,Georgia,serif"}, svg).textContent = t; },
+      // Ein Verlauf mit versetztem Glanzlicht wie bei kugelbild
+      kugel(x, y, r, art, deckung) {
+        if (deckung < 1) el("circle", {cx: kurz(x), cy: kurz(y), r: kurz(r), fill: PAPIER}, svg);
+        el("circle", {cx: kurz(x), cy: kurz(y), r: kurz(r), fill: `url(#${art})`, ...(deckung < 1 ? {opacity: deckung.toFixed(2)} : {})}, svg);
+      },
       measureText: t => leinwand.measureText(t)
     };
     Pfad = SvgPfad; furBild = true;
@@ -1365,6 +1468,8 @@ const Turm = (() => {
     $("tAbstand").value = a.abstand;
     $("tSchnitt").max = Z - 1; $("tSchnitt").value = a.schnitt; $("tSchnitt").disabled = Z < 2;
     $("tSchnittWert").textContent = a.schnitt ? anzahl(a.schnitt, "Reihe", "Reihen") + " weg" : "ganz";
+    waehle("tDarstellung", a.darstellung);
+    $("tOffenText").textContent = a.darstellung === "kugeln" ? "Offene Kugeln" : "Offene Kreise";
     $("tOffen").checked = a.offen; $("tImBlatt").checked = a.imBlatt; $("tDazwischen").checked = a.dazwischen;
     $("tMeldung").textContent = laeuft ? `Schicht ${zahl(neueste() + 1)}` : hinweis || (ende ? endeText()
       : voll ? `Nach ${zahl(MAX_SCHICHTEN)} Schichten ist noch kein Ende in Sicht.`
@@ -1416,6 +1521,8 @@ const Turm = (() => {
   $("tSchnitt").oninput = () => { a.schnitt = +$("tSchnitt").value; zeige(); };
   for (const [id, was] of [["tOffen", "offen"], ["tImBlatt", "imBlatt"], ["tDazwischen", "dazwischen"]])
     $(id).onchange = () => { a[was] = $(id).checked; zeige(); };
+
+  document.getElementsByName("tDarstellung").forEach(e => e.onchange = () => { a.darstellung = wahl("tDarstellung"); zeige(); });
 
   /* Erforschen: Schwelle ändern, Grundflächen vergleichen, Zahlen verfolgen */
   let gewaehlteSchwelle = VORGABE, zuschau = null;    // zuschau: beiseitegelegter Turm vom Zuschauen
@@ -1575,7 +1682,7 @@ const Turm = (() => {
     const alt = a.zoom; a.zoom = klemme(a.zoom * f, .3, 12); f = a.zoom / alt;
     schiebe((1 - f) * (x - B / 2 - a.vx * B), (1 - f) * (y - H / 2 - a.vy * H));
   }
-  const bewegt = () => { brauche(); merke(); };
+  const bewegt = () => { unruhig(); brauche(); merke(); };
   const finger = new Map(); let weg = 0;
   flaeche.addEventListener("pointerdown", e => {
     if (!finger.size) weg = 0; else weg = 99;
@@ -1598,7 +1705,8 @@ const Turm = (() => {
   flaeche.addEventListener("pointerup", e => {
     if (finger.delete(e.pointerId) && weg < 5 && e.button === 0) {      // Klick: diese Schicht daneben legen
       const r = flaeche.getBoundingClientRect(), f = devicePixelRatio || 1;
-      const t = lagen.findLast(l => leinwand.isPointInPath(l.blatt, (e.clientX - r.left) * f, (e.clientY - r.top) * f));
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const t = lagen.findLast(l => l.blatt ? leinwand.isPointInPath(l.blatt, x * f, y * f) : Math.hypot(x - l.x, y - l.y) <= Math.max(l.r, 6));
       if (t) { gewaehlt = t.h; zeige(); }
     }
   });
@@ -1636,6 +1744,7 @@ const Turm = (() => {
     const f = d.forschen || {an: false, schwelle: VORGABE};
     wartet = null; laeuft = eilig = false;
     for (const x in START) a[x] = typeof d.ansicht?.[x] === typeof START[x] ? d.ansicht[x] : START[x];
+    if (a.darstellung !== "kugeln") a.darstellung = "papier";
     a.sichtbar = klemme(Math.round(a.sichtbar), 1, 60); a.abstand = klemme(Math.round(a.abstand), 4, 50);
     a.neig = klemme(a.neig, .12, Math.PI / 2); a.zoom = klemme(a.zoom, .3, 12); a.vx = klemme(a.vx, -3, 3); a.vy = klemme(a.vy, -3, 3);
     if (ganz(d.tempo, 0, TEMPO.length - 1)) $("tempo").value = d.tempo;

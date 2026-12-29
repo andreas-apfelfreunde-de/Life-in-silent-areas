@@ -88,4 +88,4 @@ Unter »Spielfeld« wählst du zwischen »Blatt« und »Turm«:
 | **Selbst malen:** Du entscheidest bei jedem Kästchen, und die App prüft auf Wunsch mit. | ja | nein |
 | **Erforschen:** Du änderst, ab wie vielen Verbindungen ein Kreis ausgefüllt wird, und vergleichst die Ergebnisse. | ja | ja |
 
-Den Turm kannst du drehen, verschieben, zoomen und aufschneiden. Blätter und Türme lassen sich als Datei speichern und wieder öffnen oder als Bild sichern. Alles Weitere steht in der Anleitung in der App.
+Den Turm kannst du drehen, verschieben, zoomen und aufschneiden. Er lässt sich auf zwei Arten darstellen: als Stapel aus Karopapier oder aus Kugeln und Stäben wie ein Molekülmodell. Auf dem Blatt und beim Turm kannst du die offenen Kreise ausblenden, dann bleibt das Gerüst der ausgefüllten übrig. Blätter und Türme lassen sich als Datei speichern und wieder öffnen oder als Bild sichern. Alles Weitere steht in der Anleitung in der App.
