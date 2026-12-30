@@ -8,7 +8,7 @@ Inzwischen gibt es auch eine [Variante in drei Dimensionen](#der-turm-lisa-in-dr
 
 ## Zum Namen
 
-Der Titel war die Idee einer damaligen Studienkollegin. Die Kreise sind lebende Zellen, die sich mit anderen Zellen verbinden. Die »silent areas« sind das gesamte Spielfeld, auf dem dieses Leben entsteht. Und die Anfangsbuchstaben ergeben zusammen LISA. Lass uns also LISAs erstellen!
+Der Titel war die Idee einer damaligen Studienfreundin. Die Kreise sind lebende Zellen, die sich mit anderen Zellen verbinden. Die »silent areas« sind das gesamte Spielfeld, auf dem dieses Leben entsteht. Und die Anfangsbuchstaben ergeben zusammen LISA. Lass uns also LISAs erstellen!
 
 ## Spielfeld
 
