@@ -92,7 +92,7 @@ Den Turm kannst du drehen, verschieben, zoomen und aufschneiden. Er lässt sich 
 
 ## Lizenz
 
-Copyright © 2026 Andreas Harder-Matern. Bestimmte Rechte vorbehalten:
+Copyright © 2026 [Andreas Harder-Matern](https://andreas.apfelfreunde.de/). Bestimmte Rechte vorbehalten:
 
 - **Programmcode:** [MIT-Lizenz](LICENSE)
 - **Alles andere,** also Spielidee, Texte und Bilder: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de). Das gilt auch für die Texte und Bilder in der App.
