@@ -4,7 +4,7 @@ Ein kleines mathematisches Spiel für Papier und Stift. Du legst nur fest, wie b
 
 Inzwischen gibt es auch eine [Variante in drei Dimensionen](#der-turm-lisa-in-drei-dimensionen) und eine [App für den Browser](#app).
 
-![Spielfeld mit 40 Spalten und 24 Zeilen: verbundene Kreise und leere Flächen](images/beispiel.svg)
+![Spielfeld mit 40 Spalten und 24 Zeilen: verbundene Kreise und leere Flächen](images/example.svg)
 
 ## Zum Namen
 
@@ -22,7 +22,7 @@ Jedes Kästchen hat einen von drei Status:
 - **offener Kreis:** Der Kreis hat höchstens 2 Verbindungen.
 - **ausgefüllter Kreis:** Der Kreis hat 3 oder mehr Verbindungen.
 
-![Die acht Nachbarn eines Kästchens und die drei Status](images/grundlagen.svg)
+![Die acht Nachbarn eines Kästchens und die drei Status](images/basics.svg)
 
 ## Ablauf
 
@@ -39,7 +39,7 @@ Ein Kästchen, das einmal leer geblieben ist, bleibt leer.
 
 Das gerade bearbeitete Kästchen ist gelb markiert.
 
-![Vier Zwischenstände der ersten beiden Zeilen bei sieben Spalten](images/schritte.svg)
+![Vier Zwischenstände der ersten beiden Zeilen bei sieben Spalten](images/steps.svg)
 
 1. In Zeile 1 gibt es noch keine ausgefüllten Kreise. Deshalb bekommt jedes Kästchen einen Kreis.
 2. Das erste Kästchen in Zeile 2 hat zwei offene Kreise als Nachbarn. Es bekommt einen Kreis mit 2 Verbindungen. Der zweite Kreis in Zeile 1 hat jetzt 3 Verbindungen und wird ausgefüllt.
@@ -52,11 +52,11 @@ Das Spiel endet, sobald einer dieser beiden Fälle eintritt.
 
 **Eine Zeile bleibt vollständig leer.** In keiner Spalte konnte ein Kreis gemalt werden. Bei 7 Spalten passiert das in Zeile 10:
 
-![Spielfeld mit sieben Spalten, Zeile 10 bleibt leer](images/ende-leere-zeile.svg)
+![Spielfeld mit sieben Spalten, Zeile 10 bleibt leer](images/end-empty-row.svg)
 
 **Das Muster wiederholt sich.** Bei 5 Spalten kehren die Zeilen 6 bis 8 ab Zeile 9 immer wieder:
 
-![Spielfeld mit fünf Spalten, die Zeilen 6 bis 8 wiederholen sich](images/ende-wiederholung.svg)
+![Spielfeld mit fünf Spalten, die Zeilen 6 bis 8 wiederholen sich](images/end-repetition.svg)
 
 Eine einzelne Zeile, die einer früheren gleicht, reicht dafür nicht immer aus. Sicher ist die Wiederholung, wenn eine Zeile direkt nach ihrem letzten Kästchen genauso aussieht wie eine frühere Zeile zum selben Zeitpunkt und auch die offenen Kreise gleich viele Verbindungen haben.
 
@@ -64,7 +64,7 @@ Eine einzelne Zeile, die einer früheren gleicht, reicht dafür nicht immer aus.
 
 LISA lässt sich auch in den Raum erweitern. Dann liegt über jeder fertigen Schicht Karopapier die nächste, und nach und nach wächst ein Turm. Von Hand ist das kaum noch zu zeichnen, deshalb gibt es den Turm nur in der App.
 
-![Turm aus acht Schichten mit je 6 × 6 Kästchen, die Kreise sind auch zwischen den Schichten verbunden](images/turm.svg)
+![Turm aus acht Schichten mit je 6 × 6 Kästchen, die Kreise sind auch zwischen den Schichten verbunden](images/tower.svg)
 
 Die Regeln bleiben fast gleich:
 
@@ -80,7 +80,7 @@ Wie hoch der Turm wird, hängt stark von der Grundfläche ab. Bei 4 × 4 Kästch
 
 Die App besteht aus einer einzigen Datei: [app/lisa.html](app/lisa.html). Lade sie herunter und öffne sie im Browser. Eine Installation ist nicht nötig.
 
-Unter »Spielfeld« wählst du zwischen »Blatt« und »Turm«:
+Unter »Spielfeld« wählst du zwischen »Blatt« und »Turm (3D)«:
 
 | Spielart | Blatt | Turm |
 |---|---|---|
@@ -88,4 +88,11 @@ Unter »Spielfeld« wählst du zwischen »Blatt« und »Turm«:
 | **Selbst malen:** Du entscheidest bei jedem Kästchen, und die App prüft auf Wunsch mit. | ja | nein |
 | **Erforschen:** Du änderst, ab wie vielen Verbindungen ein Kreis ausgefüllt wird, und vergleichst die Ergebnisse. | ja | ja |
 
-Den Turm kannst du drehen, verschieben, zoomen und aufschneiden. Er lässt sich auf zwei Arten darstellen: als Stapel aus Karopapier oder aus Kugeln und Stäben wie ein Molekülmodell. Auf dem Blatt und beim Turm kannst du die offenen Kreise ausblenden, dann bleibt das Gerüst der ausgefüllten übrig. Blätter und Türme lassen sich als Datei speichern und wieder öffnen oder als Bild sichern. Alles Weitere steht in der Anleitung in der App.
+Den Turm kannst du drehen, verschieben, zoomen und aufschneiden. Er lässt sich auf zwei Arten darstellen: als Stapel aus Karopapier oder aus Kugeln und Stäben wie ein Molekülmodell. Auf dem Blatt und beim Turm kannst du die offenen Kreise ausblenden, dann bleibt das Gerüst der ausgefüllten übrig. Die Oberfläche gibt es hell und dunkel. Blätter und Türme lassen sich als Datei speichern und wieder öffnen oder als Bild sichern. Alles Weitere steht in der Anleitung in der App.
+
+## Lizenz
+
+Copyright © 2026 Andreas Harder-Matern. Bestimmte Rechte vorbehalten:
+
+- **Programmcode:** [MIT-Lizenz](LICENSE)
+- **Alles andere,** also Spielidee, Texte und Bilder: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de). Das gilt auch für die Texte und Bilder in der App.
