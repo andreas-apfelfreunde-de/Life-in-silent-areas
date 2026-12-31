@@ -1,0 +1,36 @@
+# Änderungen
+
+Hier stehen alle wichtigen Änderungen an der LISA-App. Der Aufbau folgt [Keep a Changelog](https://keepachangelog.com/de/), die Nummern folgen [Semantic Versioning](https://semver.org/lang/de/):
+
+- **Erste Stelle:** großer Umbruch, etwa geänderte Spielregeln oder gespeicherte Dateien, die sich nicht mehr öffnen lassen
+- **Zweite Stelle:** neue Funktionen
+- **Dritte Stelle:** Korrekturen und Feinschliff
+
+## [1.1.0] – 2026-12-31
+
+### Neu
+
+- Beim Erforschen auf dem Blatt lassen sich bis zu elf schmalere Spielfelder in 3D dazulegen und vergleichen.
+- Ein Link führt aus der App zum Blogbeitrag.
+- Versionsnummer und Datum stehen bei den Lizenzangaben, am Ende der Einstellungen und der Anleitung.
+
+### Geändert
+
+- Die Zahlen neben den Zeilen und Schichten werden jetzt von links nach rechts berechnet: Das linke Kästchen zählt 1, jedes weitere doppelt so viel. So zählt jede Spalte bei jeder Breite gleich viel.
+
+### Behoben
+
+- »Erforschen« ragt nicht mehr aus dem Umschalter für die Spielart heraus.
+
+## [1.0.0] – 2026-12-30
+
+Erste veröffentlichte Fassung, erschienen zum [Blogbeitrag](https://apfelfreunde.de/2026/12/30/life-in-silent-areas/).
+
+- Spielfeld als Blatt oder als Turm in 3D
+- Drei Spielarten: »Zuschauen«, »Selbst malen« (nur auf dem Blatt) und »Erforschen«
+- Turm als Stapel aus Karopapier oder aus Kugeln und Stäben
+- Blätter und Türme als Datei speichern und wieder öffnen oder als Bild sichern
+- Anleitung in der App, helle und dunkle Oberfläche
+
+[1.1.0]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/tree/v1.0.0
