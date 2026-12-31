@@ -89,7 +89,7 @@ button:hover{background:var(--seite);border-color:var(--text)}
 button.haupt{background:var(--text);border-color:var(--text);color:var(--flaeche)}
 button.haupt:hover{background:var(--akzent);border-color:var(--akzent);color:var(--aufAkzent)}
 button:disabled{opacity:.4;cursor:default}
-button:focus-visible,input:focus-visible,#blatt:focus-visible,#raum:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+button:focus-visible,input:focus-visible,#blatt:focus-visible,#raum:focus-visible,#sRaum:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
 .knoepfe{display:flex;flex-wrap:wrap;gap:.5rem}
 kbd{font:inherit;font-size:.85em;opacity:.75;margin-left:.3em}
 #tun{background:var(--flaeche)}
@@ -99,12 +99,16 @@ kbd{font:inherit;font-size:.85em;opacity:.75;margin-left:.3em}
 body.turm .nurBlatt,body:not(.turm) .nurTurm{display:none!important}
 #turm{display:flex;height:100vh;height:100dvh}
 #raumRahmen{flex:1;min-width:0;position:relative;background:var(--papier)}
-#raum{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
-#raum:active{cursor:grabbing}
-#raum:focus-visible{outline-offset:-3px}
-#blick{position:absolute;left:1.2rem;right:1.2rem;bottom:1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;pointer-events:none}
-#blick button{pointer-events:auto;min-width:2.5rem}
-#blick span{font-size:.9rem;color:var(--blass);margin-left:.5rem}
+#stapel{flex:1;position:relative;background:var(--papier);min-height:34rem}
+#stapel .legende{position:absolute;left:1.2rem;top:.8rem;right:1.2rem;pointer-events:none}
+.legende i.rot{background:var(--rotstift);border-color:var(--rotstift);opacity:.45}
+#sWahl{margin-left:.2rem;padding-left:.9rem;border-left:2px solid var(--rahmen)}
+#raum,#sRaum{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#raum:active,#sRaum:active{cursor:grabbing}
+#raum:focus-visible,#sRaum:focus-visible{outline-offset:-3px}
+.blick{position:absolute;left:1.2rem;right:1.2rem;bottom:1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;pointer-events:none}
+.blick button{pointer-events:auto;min-width:2.5rem}
+.blick span{font-size:.9rem;color:var(--blass);margin-left:.5rem}
 #daneben{width:15rem;border-left:1px solid var(--rahmen);padding:1.6rem 1.3rem;overflow:auto}
 #daneben h2{font-size:1.15rem;font-weight:400;color:var(--text);margin:0 0 .6rem}
 #daneben svg{width:100%;height:auto}
@@ -193,7 +197,7 @@ dialog::backdrop{background:#0008}
 #bilderSchritte{max-width:30rem}
 .karoLinie{stroke:var(--karo);stroke-width:.04}
 .finger{display:none}
-@media(hover:none){#blick .maus{display:none}#blick .finger{display:inline}}
+@media(hover:none){.blick .maus{display:none}.blick .finger{display:inline}}
 @media(min-width:761px) and (max-width:1000px) and (orientation:portrait){
   #turm{flex-direction:column}
   #raumRahmen{flex:1 1 55%;min-height:0}
@@ -228,7 +232,8 @@ dialog::backdrop{background:#0008}
   #blatt{padding:var(--k) 0}
   #turm{display:block;height:auto}
   #raumRahmen{height:50vh;height:50dvh}
-  #blick{left:.6rem;right:.6rem;bottom:.6rem}#blick span.maus,#blick span.finger{display:none}#blick button{min-width:2.75rem;min-height:2.75rem}
+  #stapel{flex:none;height:70vh;height:70dvh;min-height:0}#stapel .legende{left:.8rem;top:.6rem}
+  .blick{left:.6rem;right:.6rem;bottom:.6rem}.blick span.maus,.blick span.finger{display:none}.blick button{min-width:2.75rem;min-height:2.75rem}
   #daneben,.turmForscht #daneben{width:auto;border-left:0;border-top:1px solid var(--rahmen);padding:1rem}
 }
 </style>
@@ -301,6 +306,28 @@ dialog::backdrop{background:#0008}
     <input type="range" id="tReihen" min="1" max="10" value="6"></fieldset>
   <fieldset class="nurBlatt"><label class="zeile" for="breite"><span class="name">Spalten</span><output id="breiteWert"></output></label>
     <input type="range" id="breite" min="1" max="60" value="15"></fieldset>
+  <fieldset class="nurBlatt" id="stapelFeld"><label class="zeile" for="sDazu"><span class="name">Vorherige Breiten dazu (3D)</span><output id="sDazuWert"></output></label>
+    <input type="range" id="sDazu" min="0" max="11" value="0"></fieldset>
+  <div class="nurBlatt" id="sWahl" hidden>
+    <fieldset class="wahl"><legend>Welche Breiten</legend>
+      <label><input type="radio" name="sBreiten" value="1" checked> Jede</label>
+      <label><input type="radio" name="sBreiten" value="3"> Jede dritte</label></fieldset>
+    <fieldset class="wahl"><legend>Blätter ausrichten</legend>
+      <label><input type="radio" name="sKante" value="links" checked> Am linken Rand</label>
+      <label><input type="radio" name="sKante" value="rechts"> Am rechten Rand</label></fieldset>
+    <fieldset class="wahl"><legend>Obenauf liegt</legend>
+      <label><input type="radio" name="sOben" value="haupt" checked> Das Hauptblatt</label>
+      <label><input type="radio" name="sOben" value="schmal"> Das schmalste Blatt</label></fieldset>
+    <fieldset class="wahl"><legend>Im Stapel anzeigen</legend>
+      <label><input type="checkbox" id="sUnterschiede" checked> Unterschiede anzeigen</label>
+      <label><input type="checkbox" id="sVerbindungen" checked> Verbindungen im Blatt</label></fieldset>
+    <fieldset><label class="zeile" for="sAb"><span class="name">Erste gezeigte Zeile</span><output id="sAbWert"></output></label>
+      <input type="range" id="sAb" min="1" max="1" value="1"></fieldset>
+    <fieldset><label class="zeile" for="sZeilen"><span class="name">Gezeigte Zeilen</span><output id="sZeilenWert"></output></label>
+      <input type="range" id="sZeilen" min="5" max="60" value="26"></fieldset>
+    <fieldset><label class="zeile" for="sAbstand"><span class="name">Auseinanderziehen</span></label>
+      <input type="range" id="sAbstand" min="5" max="150" value="20"></fieldset>
+  </div>
   <fieldset class="nurTurm nurForschung"><legend>Ein Kreis wird ausgefüllt ab …</legend>
     <div id="tSchwellenKasten"><table id="tSchwellen" class="schwellen"><thead><tr><th>Verbindungen</th><th>Schluss in Schicht</th><th>Block</th></tr></thead><tbody></tbody></table></div>
   </fieldset>
@@ -369,9 +396,14 @@ dialog::backdrop{background:#0008}
   </div>
   </section>
   <div id="blatt" class="nurBlatt" tabindex="0" aria-label="Spielfeld"></div>
+  <section id="stapel" class="nurBlatt" hidden><canvas id="sRaum" tabindex="0" role="img"></canvas>
+    <div class="legende"><span><i class="gelb"></i>wiederkehrender Block oder leere Zeile</span><span id="sRot"><i class="rot"></i>anders als im Blatt darunter</span></div>
+    <div class="blick"><button id="sNah" aria-label="Näher heran">+</button><button id="sFern" aria-label="Weiter weg">−</button><button id="sZurueck">Blick zurücksetzen</button><button id="sVonOben">Von oben</button>
+      <span class="maus">Ziehen dreht, Umschalt + Ziehen verschiebt, Mausrad zoomt</span><span class="finger">Ein Finger dreht, zwei verschieben und zoomen</span></div>
+  </section>
   <section id="turm" class="nurTurm">
     <div id="raumRahmen"><canvas id="raum" tabindex="0" role="img"></canvas>
-      <div id="blick"><button id="tNah" aria-label="Näher heran">+</button><button id="tFern" aria-label="Weiter weg">−</button><button id="tZurueck">Blick zurücksetzen</button>
+      <div class="blick"><button id="tNah" aria-label="Näher heran">+</button><button id="tFern" aria-label="Weiter weg">−</button><button id="tZurueck">Blick zurücksetzen</button>
         <span class="maus">Ziehen dreht, Umschalt + Ziehen verschiebt, Mausrad zoomt</span><span class="finger">Ein Finger dreht, zwei verschieben und zoomen</span></div></div>
     <aside id="daneben"><h2 id="tTitel"></h2><div id="tSchicht"></div><p id="tZahl"></p>
       <div class="nurForschung"><h2>Wie entwickeln sich die Zahlen?</h2><div id="tKurve"></div>
@@ -433,6 +465,16 @@ dialog::backdrop{background:#0008}
     <li><b>In welcher Zeile ist Schluss?</b> vergleicht alle Breiten von 1 bis 60 Spalten. Ein Klick auf einen Balken öffnet das Muster. Das Diagramm gibt es nur bei »Einfach beginnen«.</li>
     <li><b>Wie entwickeln sich die Zahlen?</b> zeigt die Zahl jeder Zeile als Punkt. Der wiederkehrende Block ist gelb hinterlegt. Ein Klick springt im Muster zu dieser Zeile.</li>
   </ul>
+  <h3>Mehrere Breiten übereinander</h3>
+  <p>Beim Erforschen legt <b>Vorherige Breiten dazu (3D)</b> bis zu elf schmalere Blätter zum Hauptblatt. Das Hauptblatt ist das mit der eingestellten Spaltenzahl. Jedes Blatt bleibt ein eigenes Spiel, zwischen den Blättern gibt es keine Verbindungen. Bei 0 siehst du wieder das einzelne Blatt.</p>
+  <dl>
+    <dt>Welche Breiten</dt><dd>»Jede« nimmt die direkt vorangehenden Breiten, »Jede dritte« geht in Dreierschritten zurück, bei 15 Spalten also 12, 9, 6 und 3.</dd>
+    <dt>Blätter ausrichten</dt><dd>Links bündig siehst du, wie sich der rechte Rand auswirkt. Rechts bündig und mit jeder dritten Breite sind sich viele Blätter sehr ähnlich.</dd>
+    <dt>Obenauf liegt</dt><dd>Das Hauptblatt oder das schmalste Blatt. Das schmalste verdeckt am wenigsten.</dd>
+    <dt>Unterschiede anzeigen</dt><dd>Unterlegt ein Kästchen rot, wenn dort ein Kreis ist und im Blatt direkt darunter keiner, oder umgekehrt. Ist das untere Blatt schon zu Ende, wird mit seinem wiederkehrenden Block verglichen. Spalten, die das untere Blatt nicht hat, bleiben ohne Farbe.</dd>
+    <dt>Erste gezeigte Zeile, gezeigte Zeilen</dt><dd>Wählen den Ausschnitt, denn manche Blätter sind sehr lang. Ein Klick in die Kurve der Zahlen springt auch hier zur Zeile.</dd>
+  </dl>
+  <p>Drehen, verschieben und zoomen kannst du den Stapel wie den Turm. »Von oben« legt die Blätter genau übereinander. Eine vorgegebene erste Zeile änderst du im einzelnen Blatt oder mit »Zufällig«, die schmaleren Blätter übernehmen ihren Anfang von links.</p>
 
   <h2 id="drei" tabindex="-1">Der Turm: LISA in drei Dimensionen</h2>
   <p>Unter »Spielfeld« wechselst du zwischen »Blatt« und »Turm«. Dein Blatt bleibt dabei liegen. Beim Turm liegt über jeder fertigen Schicht Karopapier die nächste. Spalten und Reihen einer Schicht stehen fest, die Anzahl der Schichten ist offen.</p>
@@ -506,7 +548,7 @@ dialog::backdrop{background:#0008}
     <dt>Speichern und Öffnen</dt>
     <dd>Sichert das Blatt oder den Turm als Datei, die du später wieder öffnen kannst, auch auf einem anderen Gerät. Beim Turm gehören auch Darstellung, Blickwinkel und Schwelle dazu. Beim Öffnen erkennt die App selbst, ob es ein Blatt oder ein Turm ist.</dd>
     <dt>Als Bild speichern</dt>
-    <dd>Speichert das ganze Muster samt Karopapier als SVG-Datei, die in jeder Größe scharf bleibt. Ausgeblendete Kreise fehlen auch im Bild. Beim Turm zeigt es genau die Darstellung, den Ausschnitt und den Blickwinkel, den du gerade siehst.</dd>
+    <dd>Speichert das ganze Muster samt Karopapier als SVG-Datei, die in jeder Größe scharf bleibt. Ausgeblendete Kreise fehlen auch im Bild. Beim Turm und bei übereinanderliegenden Blättern zeigt es genau die Darstellung, den Ausschnitt und den Blickwinkel, den du gerade siehst.</dd>
     <dt>Voriges Blatt oder vorigen Turm zurückholen</dt>
     <dd>Erscheint, nachdem ein neues Blatt oder ein neuer Turm das bisherige Spiel ersetzt hat, bis du dort weitermachst.</dd>
     <dt>Alles zurücksetzen</dt>
@@ -771,8 +813,8 @@ function zeige() {
     start: !s && spiel, schritt: !s && spiel, ende: spiel,
     kreis: s && spiel, leer: s && spiel, radieren: s && !setzen,
     pruefen: s && !setzen && !sofort(), zurueck: s && fehler.size > 0 && (zeigeFehler || sofort()),
-    weiter: ende?.art === "wiederholung", fehlerFeld: s,
-    offenFeld: !s, schwellenFeld: e, auswertung: e && !setzen, vergleich: !vorgabe, neu: !e, zurueckholen: !!voriges
+    weiter: ende?.art === "wiederholung" && !Stapel.an(), fehlerFeld: s,
+    offenFeld: !s, schwellenFeld: e, stapelFeld: e && !setzen, sWahl: Stapel.an(), stapel: Stapel.an(), blatt: !Stapel.an(), auswertung: e && !setzen, vergleich: !vorgabe, neu: !e, zurueckholen: !!voriges
   };
   for (const id in an) $(id).hidden = !an[id];
   $("tempoFeld").classList.toggle("nurTurm", s || e);
@@ -788,7 +830,7 @@ function zeige() {
   if (!t) {
     if (setzen) t = "Klicke in die erste Zeile, um Kreise zu setzen oder zu entfernen.";
     else if (ende) t = endeText() + (s && !sofort() && !zeigeFehler ? " Ob alles stimmt, zeigt »Fehler prüfen«." : "")
-      + (e && vorgabe ? " Klicke in Zeile 1, um sie zu ändern." : "");
+      + (e && vorgabe && !Stapel.an() ? " Klicke in Zeile 1, um sie zu ändern." : "");
     else t = `Zeile ${Math.floor(pos / n) + 1}, Spalte ${pos % n + 1}` + (s && pos <= (vorgabe ? n : 0) ? ". Klicke ein Kästchen an, um einen Kreis zu malen. Übersprungene Kästchen bleiben leer." : "");
   }
   if ($("meldung").textContent !== t && !laeuft) $("meldung").textContent = t;
@@ -939,6 +981,7 @@ function erforsche() {
   if (!vorgabe) maleVergleich();
   if (!setzen) maleVerlauf();
   neueZeichnung(); zeige();
+  Stapel.rechne();
 }
 function maleVergleich() {
   if (breitenFuer !== schwelle) {
@@ -1019,6 +1062,7 @@ function maleVerlauf() {
   d.addEventListener("click", e => {      // zur Zeile im Muster springen
     lies(e);
     const z = Math.min(stelle(e), feld.length - 1);
+    if (Stapel.an()) { Stapel.zuZeile(z); return; }
     scrollTo({top: scrollY + svg.getBoundingClientRect().top + (z + 1) * k - innerHeight * .4});
   });
   $("kurve").replaceChildren(d);
@@ -1049,7 +1093,7 @@ function wechsle() {         // das angefangene Blatt beim Erforschen beiseitele
   }
 }
 const maleNeu = () => zeilen.forEach((_, z) => maleZeile(z));      // nur schon gezeichnete Zeilen
-$("offeneKreise").onchange = () => { maleNeu(); merke(); };
+$("offeneKreise").onchange = () => { maleNeu(); Stapel.brauche(); merke(); };
 addEventListener("scroll", () => { if (forscht() && wahl("feld") === "blatt") maleSichtbare(); }, {passive: true});
 
 function einstellung() {     // Handgemaltes nicht durch eine Einstellung verlieren
@@ -1084,7 +1128,7 @@ function zustand() {         // alles, was nötig ist, um hier weiterzumachen
     blatt: {spalten: b.n, ersteZeileVorgegeben: b.vorgabe, ersteZeileOffen: b.setzen,
       zeilen: b.feld.map(z => z.join("")).filter(z => z), aktionen: b.aktionen},   // 1 = Kreis, 0 = leer
     forschen: {spalten: +$("breite").value, ersteZeileVorgegeben: wahl("beginn") === "vorgabe",
-      schwelle: gewaehlt, startzeile: startzeile.join("")}
+      schwelle: gewaehlt, startzeile: startzeile.join(""), stapel: Stapel.zustand()}
   };
 }
 function istZustand(d) {
@@ -1119,9 +1163,9 @@ function stelleHer(d) {
   Array.from(f.startzeile, Number).forEach((w, i) => startzeile[i] = w);
   if (d.art === "forschen") {
     waehle("art", "forschen"); wechsle();
-    $("breite").value = f.spalten; waehle("beginn", f.ersteZeileVorgegeben ? "vorgabe" : "einfach");
+    $("breite").value = f.spalten; waehle("beginn", f.ersteZeileVorgegeben ? "vorgabe" : "einfach"); Stapel.stelleHer(f.stapel);
     erforsche();
-  } else { zeige(); neueZeichnung(); zeige(); }
+  } else { Stapel.stelleHer(f.stapel); zeige(); neueZeichnung(); zeige(); }
 }
 let merkUhr = 0;
 function merkeJetzt() {
@@ -1172,6 +1216,7 @@ $("datei").onchange = async () => {
 };
 $("zurueckholen").onclick = () => { const d = voriges; voriges = null; stelleHer(d); folge(); };
 $("bild").onclick = () => imHellen(() => {
+  if (Stapel.an()) { ladeHerunter(Stapel.alsSvg(), "image/svg+xml", dateiname().replace("-spalten", "-spalten-stapel") + ".svg"); return; }
   for (let z = 0; z < feld.length; z++) if (!zeilen[z]) maleZeile(z);
   const b = svg.cloneNode(true), [x, y, w, h] = svg.getAttribute("viewBox").split(" ");
   b.removeAttribute("class"); b.querySelector(".jetzt")?.remove();
@@ -1240,6 +1285,70 @@ document.querySelectorAll("#anleitungKopf a").forEach(a => a.onclick = e => {
   e.preventDefault();
   const h = $(a.hash.slice(1)); h.scrollIntoView(); h.focus({preventScroll: true});
 });
+
+/* ---------- Gemeinsames für Turm und Stapel ---------- */
+/* 3D-Ansichten als Bild: ein kleiner Ersatz für die Leinwand, der SVG schreibt */
+const kurz = x => Math.round(x * 10) / 10;
+class SvgPfad {
+  d = "";
+  moveTo(x, y) { this.d += `M${kurz(x)} ${kurz(y)}`; }
+  lineTo(x, y) { this.d += `L${kurz(x)} ${kurz(y)}`; }
+  quadraticCurveTo(a, b, x, y) { this.d += `Q${kurz(a)} ${kurz(b)} ${kurz(x)} ${kurz(y)}`; }
+  closePath() { this.d += "Z"; }
+}
+function svgLeinwand(svg, vorbild) {
+  const c = {
+    globalAlpha: 1,
+    fill(p) { if (p.d) el("path", {d: p.d, fill: c.fillStyle, ...(c.globalAlpha < 1 ? {"fill-opacity": c.globalAlpha} : {})}, svg); },
+    stroke(p) { if (p.d) el("path", {d: p.d, fill: "none", stroke: c.strokeStyle, "stroke-width": kurz(c.lineWidth * 10) / 10, "stroke-linecap": "round", "stroke-linejoin": "round"}, svg); },
+    fillRect(x, y, w, h) { el("rect", {x: kurz(x), y: kurz(y), width: kurz(w), height: h, fill: c.fillStyle}, svg); },
+    fillText(t, x, y) { el("text", {x: kurz(x), y: kurz(y + 4.5), fill: c.fillStyle, "font-size": 13, "font-family": SCHRIFT}, svg).textContent = t; },
+    measureText: t => vorbild.measureText(t)
+  };
+  return c;
+}
+const klemme = (x, von, bis) => Math.max(von, Math.min(bis, x));
+// Drehen, verschieben, zoomen mit Maus, Fingern und Tastatur; klick(x, y) meldet einen Klick ohne Ziehen
+function steuere(flaeche, {drehe, schiebe, zoome, bewegt, zurueck, klick}) {
+  const finger = new Map(); let weg = 0;
+  flaeche.addEventListener("pointerdown", e => {
+    if (!finger.size) weg = 0; else weg = 99;
+    finger.set(e.pointerId, [e.clientX, e.clientY]); flaeche.setPointerCapture(e.pointerId);
+  });
+  flaeche.addEventListener("pointermove", e => {
+    const alt = finger.get(e.pointerId);
+    if (!alt) return;
+    const neu = [e.clientX, e.clientY], dx = neu[0] - alt[0], dy = neu[1] - alt[1];
+    weg += Math.abs(dx) + Math.abs(dy);
+    if (finger.size === 1) { if (e.shiftKey || e.buttons & 6) schiebe(dx, dy); else drehe(dx * .008, dy * .008); }
+    else if (finger.size === 2) {
+      const [, fest] = [...finger].find(([id]) => id !== e.pointerId), r = flaeche.getBoundingClientRect();
+      const f = Math.hypot(neu[0] - fest[0], neu[1] - fest[1]) / Math.max(1, Math.hypot(alt[0] - fest[0], alt[1] - fest[1]));
+      schiebe(dx / 2, dy / 2);
+      zoome(f, (neu[0] + fest[0]) / 2 - r.left, (neu[1] + fest[1]) / 2 - r.top);
+    }
+    finger.set(e.pointerId, neu); bewegt();
+  });
+  flaeche.addEventListener("pointerup", e => {
+    if (finger.delete(e.pointerId) && weg < 5 && e.button === 0) {
+      const r = flaeche.getBoundingClientRect();
+      klick?.(e.clientX - r.left, e.clientY - r.top);
+    }
+  });
+  flaeche.addEventListener("pointercancel", e => finger.delete(e.pointerId));
+  flaeche.addEventListener("contextmenu", e => e.preventDefault());
+  flaeche.addEventListener("wheel", e => {
+    e.preventDefault();
+    const r = flaeche.getBoundingClientRect();
+    zoome(Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0015)), e.clientX - r.left, e.clientY - r.top); bewegt();
+  }, {passive: false});
+  flaeche.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = {ArrowLeft: () => drehe(-.12, 0), ArrowRight: () => drehe(.12, 0), ArrowUp: () => drehe(0, -.08), ArrowDown: () => drehe(0, .08),
+      "+": () => zoome(1.2), "-": () => zoome(1 / 1.2), "0": zurueck}[e.key];
+    if (t) { e.preventDefault(); t(); bewegt(); }
+  });
+}
 
 /* ---------- Turm: das Spiel in drei Dimensionen ---------- */
 const Turm = (() => {
@@ -1532,15 +1641,7 @@ const Turm = (() => {
     }
   }
 
-  /* Als Bild: ein kleiner Ersatz für die Leinwand, der SVG schreibt */
-  const kurz = x => Math.round(x * 10) / 10;
-  class SvgPfad {
-    d = "";
-    moveTo(x, y) { this.d += `M${kurz(x)} ${kurz(y)}`; }
-    lineTo(x, y) { this.d += `L${kurz(x)} ${kurz(y)}`; }
-    quadraticCurveTo(a, b, x, y) { this.d += `Q${kurz(a)} ${kurz(b)} ${kurz(x)} ${kurz(y)}`; }
-    closePath() { this.d += "Z"; }
-  }
+  /* Als Bild */
   function alsSvg() {
     const svg = el("svg", {width: B, height: H, viewBox: `0 0 ${B} ${H}`}), merk = lagen;
     el("title", {}, svg).textContent = `Life in silent areas, Turm mit ${S} × ${Z} Kästchen, ausgefüllt ab ${VOLL} Verbindungen, Schichten ${unterste() + 1} bis ${oberste() + 1}`;
@@ -1552,21 +1653,14 @@ const Turm = (() => {
         for (const [offset, farbe] of VERLAUF[art]) el("stop", {offset, "stop-color": farbe}, g);
       }
     }
-    const deckung = () => ctx.globalAlpha < 1 ? {"fill-opacity": ctx.globalAlpha} : {};
-    ctx = {
-      globalAlpha: 1,
-      fill(p) { if (p.d) el("path", {d: p.d, fill: ctx.fillStyle, ...deckung()}, svg); },
-      stroke(p) { if (p.d) el("path", {d: p.d, fill: "none", stroke: ctx.strokeStyle, "stroke-width": kurz(ctx.lineWidth * 10) / 10, "stroke-linecap": "round", "stroke-linejoin": "round"}, svg); },
-      fillRect(x, y, w, h) { el("rect", {x: kurz(x), y: kurz(y), width: kurz(w), height: h, fill: ctx.fillStyle}, svg); },
-      fillText(t, x, y) { el("text", {x: kurz(x), y: kurz(y + 4.5), fill: ctx.fillStyle, "font-size": 13, "font-family": SCHRIFT}, svg).textContent = t; },
+    ctx = Object.assign(svgLeinwand(svg, leinwand), {
       // Ein Verlauf mit versetztem Glanzlicht wie bei kugelbild
       kugel(r, art, deckung, form) {
         const kreis = {r: kurz(r), transform: `matrix(${form.map((w, i) => i < 4 ? w.toFixed(3) : kurz(w)).join(" ")})`};
         if (deckung < 1) el("circle", {...kreis, fill: PAPIER}, svg);
         el("circle", {...kreis, fill: `url(#${art})`, ...(deckung < 1 ? {opacity: deckung.toFixed(2)} : {})}, svg);
-      },
-      measureText: t => leinwand.measureText(t)
-    };
+      }
+    });
     Pfad = SvgPfad; furBild = true;
     try { zeichne(); } finally { ctx = leinwand; Pfad = Path2D; furBild = false; lagen = merk; }
     return new XMLSerializer().serializeToString(svg);
@@ -1825,7 +1919,6 @@ const Turm = (() => {
   });
 
   /* Drehen, verschieben, zoomen */
-  const klemme = (x, von, bis) => Math.max(von, Math.min(bis, x));
   function drehe(dx, dy) { a.dreh = (a.dreh - dx) % (2 * Math.PI); a.neig = klemme(a.neig + dy, .12, Math.PI / 2); }
   function schiebe(dx, dy) { a.vx = klemme(a.vx + dx / B, -3, 3); a.vy = klemme(a.vy + dy / H, -3, 3); }
   function zoome(f, x = B / 2, y = H / 2) {        // der Punkt unter dem Zeiger bleibt, wo er ist
@@ -1833,47 +1926,12 @@ const Turm = (() => {
     schiebe((1 - f) * (x - B / 2 - a.vx * B), (1 - f) * (y - H / 2 - a.vy * H));
   }
   const bewegt = () => { unruhig(); brauche(); merke(); };
-  const finger = new Map(); let weg = 0;
-  flaeche.addEventListener("pointerdown", e => {
-    if (!finger.size) weg = 0; else weg = 99;
-    finger.set(e.pointerId, [e.clientX, e.clientY]); flaeche.setPointerCapture(e.pointerId);
-  });
-  flaeche.addEventListener("pointermove", e => {
-    const alt = finger.get(e.pointerId);
-    if (!alt) return;
-    const neu = [e.clientX, e.clientY], dx = neu[0] - alt[0], dy = neu[1] - alt[1];
-    weg += Math.abs(dx) + Math.abs(dy);
-    if (finger.size === 1) { if (e.shiftKey || e.buttons & 6) schiebe(dx, dy); else drehe(dx * .008, dy * .008); }
-    else if (finger.size === 2) {
-      const [, fest] = [...finger].find(([id]) => id !== e.pointerId), r = flaeche.getBoundingClientRect();
-      const f = Math.hypot(neu[0] - fest[0], neu[1] - fest[1]) / Math.max(1, Math.hypot(alt[0] - fest[0], alt[1] - fest[1]));
-      schiebe(dx / 2, dy / 2);
-      zoome(f, (neu[0] + fest[0]) / 2 - r.left, (neu[1] + fest[1]) / 2 - r.top);
-    }
-    finger.set(e.pointerId, neu); bewegt();
-  });
-  flaeche.addEventListener("pointerup", e => {
-    if (finger.delete(e.pointerId) && weg < 5 && e.button === 0) {      // Klick: diese Schicht daneben legen
-      const r = flaeche.getBoundingClientRect(), f = devicePixelRatio || 1;
-      const x = e.clientX - r.left, y = e.clientY - r.top;
-      const t = lagen.findLast(l => l.blatt ? leinwand.isPointInPath(l.blatt, x * f, y * f) : Math.hypot(x - l.x, y - l.y) <= Math.max(l.r, 6));
-      if (t) { gewaehlt = t.h; zeige(); }
-    }
-  });
-  flaeche.addEventListener("pointercancel", e => finger.delete(e.pointerId));
-  flaeche.addEventListener("contextmenu", e => e.preventDefault());
-  flaeche.addEventListener("wheel", e => {
-    e.preventDefault();
-    const r = flaeche.getBoundingClientRect();
-    zoome(Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0015)), e.clientX - r.left, e.clientY - r.top); bewegt();
-  }, {passive: false});
   function zurueck() { for (const x of ["dreh", "neig", "zoom", "vx", "vy"]) a[x] = START[x]; bewegt(); }
-  flaeche.addEventListener("keydown", e => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const t = {ArrowLeft: () => drehe(-.12, 0), ArrowRight: () => drehe(.12, 0), ArrowUp: () => drehe(0, -.08), ArrowDown: () => drehe(0, .08),
-      "+": () => zoome(1.2), "-": () => zoome(1 / 1.2), "0": zurueck}[e.key];
-    if (t) { e.preventDefault(); t(); bewegt(); }
-  });
+  steuere(flaeche, {drehe, schiebe, zoome, bewegt, zurueck, klick(x, y) {      // diese Schicht daneben legen
+    const f = devicePixelRatio || 1;
+    const t = lagen.findLast(l => l.blatt ? leinwand.isPointInPath(l.blatt, x * f, y * f) : Math.hypot(x - l.x, y - l.y) <= Math.max(l.r, 6));
+    if (t) { gewaehlt = t.h; zeige(); }
+  }});
   $("tNah").onclick = () => { zoome(1.25); bewegt(); };
   $("tFern").onclick = () => { zoome(.8); bewegt(); };
   $("tZurueck").onclick = zurueck;
@@ -1949,11 +2007,225 @@ const Turm = (() => {
     schalte(an) { if (an && wartet) { document.body.classList.add("turm"); stelleHer(wartet); } schalte(an); }
   };
 })();
+
+/* ---------- Stapel: Blätter verschiedener Breiten beim Erforschen übereinander ---------- */
+// Jedes Blatt ist ein eigenes Spiel. Die dritte Dimension dient nur dem Vergleichen, es gibt keine Verbindungen zwischen den Blättern.
+const Stapel = (() => {
+  const START = {dreh: -.45, neig: .62, zoom: 1, vx: 0, vy: 0}, a = {...START};
+  const REGLER = {dazu: "sDazu", ab: "sAb", zeilen: "sZeilen", abstand: "sAbstand"}, HAKEN = {unterschiede: "sUnterschiede", verbindungen: "sVerbindungen"},
+    WAHLEN = {breiten: "sBreiten", kante: "sKante", oben: "sOben"};
+  const flaeche = $("sRaum"), leinwand = flaeche.getContext("2d");
+  let ctx = leinwand, Pfad = Path2D, furBild = false;
+  let B = 0, H = 0, malt = false, unruhig = false, ruheUhr = 0;
+  let blaetter = [], bekannt = new Map();        // blaetter[0] liegt unten; bekannt: schon durchgerechnete Spiele
+  const an = () => forscht() && !setzen && +$("sDazu").value > 0;
+  const aktiv = () => an() && wahl("feld") === "blatt";
+  const brauche = () => { if (!malt && aktiv()) { malt = true; requestAnimationFrame(male); } };
+
+  function rechne() {                // nach jeder Änderung an Breite, Schwelle, Beginn oder Auswahl
+    $("sWahl").hidden = !an();
+    $("sDazuWert").textContent = $("sDazu").value;
+    if (!an()) { blaetter = []; bekannt.clear(); return; }
+    const schritt = +wahl("sBreiten"), neu = new Map();
+    blaetter = [];
+    for (let b = n; b > 0 && blaetter.length <= +$("sDazu").value; b -= schritt) {
+      const erste = vorgabe ? startzeile.slice(0, b) : null, name = [b, schwelle, erste ? erste.join("") : ""].join(":");
+      const spiel = b === n ? {feld, ende} : bekannt.get(name) || spiele(b, schwelle, erste);
+      if (b !== n) neu.set(name, spiel);
+      blaetter.push({breite: b, ...spiel});
+    }
+    bekannt = neu;
+    if (wahl("sOben") === "haupt") blaetter.reverse();
+    $("sAb").max = Math.max(1, Math.max(...blaetter.map(b => b.feld.length)) - 4);
+    $("sAbWert").textContent = $("sAb").value; $("sZeilenWert").textContent = $("sZeilen").value;
+    $("sRot").hidden = !$("sUnterschiede").checked;
+    flaeche.setAttribute("aria-label", "Gestapelte Spielfelder, von oben nach unten: "
+      + blaetter.map(b => `${anzahl(b.breite, "Spalte", "Spalten")}, ${schlussText(b.ende)}`).reverse().join("; "));
+    brauche();
+  }
+  // Nach dem Ende kehrt der Block unverändert wieder, deshalb lässt sich auch ein längeres Blatt mit einem kürzeren vergleichen
+  const zeile = ({feld, ende}, z) => feld[z] || (ende?.art === "wiederholung" ? feld[ende.von + (z - ende.von) % block(ende)] : undefined);
+
+  const linkerRand = b => wahl("sKante") === "rechts" ? n - b.breite : 0;
+  const RAND = () => B < 700 ? 115 : 240, mitteX = () => (B - RAND() + 30) / 2, mitteY = () => (H - 30) / 2;
+  function kamera(ab, bis) {
+    const Z = bis - ab, h = blaetter.length - 1, abstand = $("sAbstand").value / 10, hoehe = h * abstand, D = 1.6 * Math.hypot(n, Z, hoehe) + 6;
+    const ca = Math.cos(a.dreh), sa = Math.sin(a.dreh), cn = Math.cos(a.neig), sn = Math.sin(a.neig);
+    const roh = (s, z, h) => {
+      const x = s - n / 2, y = z - Z / 2, hh = h * abstand - hoehe / 2, y1 = x * sa + y * ca, k = D / (D - y1 * cn - hh * sn);
+      return [(x * ca - y * sa) * k, (y1 * sn - hh * cn) * k, k];
+    };
+    const ecken = blaetter.flatMap((b, h) => {
+      const links = linkerRand(b), lang = Math.max(0, Math.min(bis, b.feld.length) - ab);
+      return [links, links + b.breite].flatMap(s => [0, lang].map(z => roh(s, z, h)));
+    });
+    const [x0, x1, y0, y1] = [0, 1].flatMap(i => [Math.min(...ecken.map(e => e[i])), Math.max(...ecken.map(e => e[i]))]);
+    const mass = Math.min((B - RAND() - 30) / (x1 - x0), (H - 130) / (y1 - y0), 60) * a.zoom;
+    return (s, z, h) => {
+      const q = roh(s, z, h);
+      return [mitteX() + a.vx * B + (q[0] - (x0 + x1) / 2) * mass, mitteY() + a.vy * H + (q[1] - (y0 + y1) / 2) * mass, q[2] * mass];
+    };
+  }
+  function male() {
+    malt = false;
+    if (!aktiv() || !B || !H) return;
+    const f = devicePixelRatio || 1;
+    if (flaeche.width !== Math.round(B * f) || flaeche.height !== Math.round(H * f)) { flaeche.width = Math.round(B * f); flaeche.height = Math.round(H * f); }
+    ctx.setTransform(f, 0, 0, f, 0, 0); ctx.clearRect(0, 0, B, H);
+    zeichne();
+  }
+  function zeichne() {
+    const [TINTE, PAPIER, KARO, KANTE, MARKER, BLASS, ROT] = ["--tinte", "--papier", "--karo", "--kante", "--marker", "--blass", "--rotstift"]
+      .map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+    const ab = $("sAb").value - 1, bis = Math.min(ab + +$("sZeilen").value, Math.max(...blaetter.map(b => b.feld.length)));
+    const p = kamera(ab, bis), rechtsbuendig = wahl("sKante") === "rechts", offene = $("offeneKreise").checked, schilder = [], nummern = [];
+    const grob = unruhig && !furBild && blaetter.reduce((summe, b) => summe + b.breite * Math.max(0, Math.min(bis, b.feld.length) - ab), 0) > 5000;
+    ctx.lineJoin = ctx.lineCap = "round";
+    blaetter.forEach((b, h) => {
+      const {breite, feld, ende} = b, links = linkerRand(b), schluss = Math.min(bis, feld.length);
+      const q = (s, z) => p(links + s, z - ab, h);
+      const kasten = (s, z, s2, z2, pfad = new Pfad()) => {
+        [q(s, z), q(s2, z), q(s2, z2), q(s, z2)].forEach((e, i) => i ? pfad.lineTo(e[0], e[1]) : pfad.moveTo(e[0], e[1]));
+        pfad.closePath(); return pfad;
+      };
+      const flaechig = (pfad, farbe, deckung) => { ctx.globalAlpha = deckung; ctx.fillStyle = farbe; ctx.fill(pfad); ctx.globalAlpha = 1; };
+      if (schluss > ab) {
+        const papier = kasten(0, ab, breite, schluss);
+        flaechig(papier, PAPIER, .8);
+        if (ende) {
+          const von = Math.max(ab, ende.art === "leer" ? ende.zeile : ende.von), nach = Math.min(schluss, ende.art === "leer" ? ende.zeile + 1 : ende.zeile);
+          if (nach > von) flaechig(kasten(0, von, breite, nach), MARKER, .4);
+        }
+        const karo = new Pfad(), strich = (u, v) => { karo.moveTo(u[0], u[1]); karo.lineTo(v[0], v[1]); };
+        for (let s = 1; s < breite; s++) strich(q(s, ab), q(s, schluss));
+        for (let z = ab + 1; z < schluss; z++) strich(q(0, z), q(breite, z));
+        ctx.strokeStyle = KARO; ctx.lineWidth = Math.min(1, q(0, ab)[2] * .06); ctx.stroke(karo);
+        ctx.strokeStyle = KANTE; ctx.lineWidth = 1; ctx.stroke(papier);
+        const unten = blaetter[h - 1];
+        if (unten && $("sUnterschiede").checked) {
+          const anders = new Pfad(), d = rechtsbuendig ? unten.breite - breite : 0;
+          for (let z = ab; z < schluss; z++) {
+            const drunter = zeile(unten, z);
+            if (drunter) for (let s = 0; s < breite; s++) if (drunter[s + d] !== undefined && drunter[s + d] !== feld[z][s]) kasten(s, z, s + 1, z + 1, anders);
+          }
+          flaechig(anders, ROT, .28);
+        }
+        maleKreise(b, q, ab, schluss, offene, grob, TINTE, PAPIER);
+      }
+      const ecke = [q(0, ab), q(breite, ab), q(breite, Math.max(ab, schluss)), q(0, Math.max(ab, schluss))].reduce((u, v) => v[0] > u[0] ? v : u);
+      const text = anzahl(breite, "Spalte", "Spalten") + (B < 700 ? "" : ende ? `, Schluss in Zeile ${ende.zeile + 1}` : ", kein Ende gefunden");
+      schilder.push({text, x: ecke[0], y: ecke[1], hoehe: ecke[1], farbe: breite === n ? TINTE : BLASS});
+      if (h === blaetter.length - 1) for (let z = ab; z < schluss; z++) if (z === ab || (z + 1) % 5 === 0) {      // Zeilennummern am obersten Blatt
+        const t = String(z + 1), e = q(-.35, z + .5);
+        if (z === ab || q(0, z)[2] > 5) nummern.push([t, e[0], e[1]]);
+      }
+    });
+    ctx.font = "13px " + SCHRIFT; ctx.textBaseline = "middle";
+    for (const [t, x, y] of nummern) {
+      const w = ctx.measureText(t).width;
+      ctx.fillStyle = PAPIER; ctx.fillRect(x - w - 2, y - 8, w + 4, 16); ctx.fillStyle = BLASS; ctx.fillText(t, x - w, y);
+    }
+    // Die Breiten stehen rechts untereinander, eine feine Linie führt zum Blatt
+    const spalte = Math.max(...schilder.map(e => e.x)) + 24, faden = new Pfad();
+    schilder.sort((x, y) => x.y - y.y).forEach((e, i) => { if (i) e.hoehe = Math.max(e.y, schilder[i - 1].hoehe + 17); });
+    for (const e of schilder) { faden.moveTo(e.x + 3, e.y); faden.lineTo(spalte - 5, e.hoehe); }
+    ctx.strokeStyle = KANTE; ctx.lineWidth = 1; ctx.stroke(faden);
+    for (const e of schilder) { ctx.fillStyle = e.farbe; ctx.fillText(e.text, spalte, e.hoehe); }
+  }
+  function maleKreise({feld}, q, ab, schluss, offene, grob, tinte, papier) {
+    const kreis = (z, s) => feld[z]?.[s] === 1;
+    const istVoll = (z, s) => {
+      let v = 0;
+      for (let dz = -1; dz <= 1; dz++) for (let ds = -1; ds <= 1; ds++) if ((dz || ds) && kreis(z + dz, s + ds)) v++;
+      return v >= schwelle;
+    };
+    const arten = [];                // je Zeile: 0 = nichts zu zeichnen, 1 = offen, 2 = ausgefüllt
+    for (let z = ab; z < schluss; z++) arten[z] = feld[z].map((w, s) => !w ? 0 : istVoll(z, s) ? 2 : offene ? 1 : 0);
+    const linien = DICKEN.map(() => new Pfad()), offen = new Pfad(), voll = new Pfad(), flach = Math.sin(a.neig), mass = q(0, ab)[2], fein = furBild || mass > 7;
+    for (let z = ab; z < schluss; z++) for (let s = 0; s < arten[z].length; s++) {
+      if (!arten[z][s]) continue;
+      const pfad = arten[z][s] === 2 ? voll : offen, [x, y] = mitte(s, z, s, z);
+      if (grob) { const m = q(x, y), r = m[2] * RADIUS; pfad.rect(m[0] - r, m[1] - r * flach, 2 * r, 2 * r * flach); continue; }
+      if ($("sVerbindungen").checked) for (const [z2, s2] of [[z, s - 1], [z - 1, s - 1], [z - 1, s], [z - 1, s + 1]]) {
+        if (!arten[z2]?.[s2]) continue;
+        const [x2, y2] = mitte(s2, z2, s2, z2), l = Math.hypot(x2 - x, y2 - y) / RADIUS, r1 = groesse(s, z) / l, r2 = groesse(s2, z2) / l;
+        const nr = stabNr(s, (z - z2) * 3 + s2 - s + 1), linie = linien[dickeNr(nr, z)];
+        const u = q(x + (x2 - x) * r1, y + (y2 - y) * r1), v = q(x2 - (x2 - x) * r2, y2 - (y2 - y) * r2);
+        linie.moveTo(u[0], u[1]);
+        if (fein) { const m = q((x + x2) / 2 + laune(nr, z, 4) * HAND.bogen, (y + y2) / 2 + laune(nr, z, 5) * HAND.bogen); linie.quadraticCurveTo(m[0], m[1], v[0], v[1]); }
+        else linie.lineTo(v[0], v[1]);
+      }
+      const k = umrissPunkte(s, z, s, z).map(e => q(...e)), halb = (i, j) => [(k[i][0] + k[j][0]) / 2, (k[i][1] + k[j][1]) / 2];
+      pfad.moveTo(...halb(7, 0));
+      for (let i = 0; i < 8; i++) if (fein) pfad.quadraticCurveTo(k[i][0], k[i][1], ...halb(i, (i + 1) % 8)); else pfad.lineTo(...halb(i, (i + 1) % 8));
+      pfad.closePath();
+    }
+    ctx.strokeStyle = tinte;
+    linien.forEach((l, d) => { ctx.lineWidth = Math.max(.4, mass * .065 * dicke(d)); ctx.stroke(l); });
+    ctx.lineWidth = Math.max(.5, mass * .075);
+    ctx.fillStyle = papier; ctx.fill(offen); ctx.stroke(offen); ctx.fillStyle = tinte; ctx.fill(voll); ctx.stroke(voll);
+  }
+  function alsSvg() {
+    const svg = el("svg", {width: B, height: H, viewBox: `0 0 ${B} ${H}`});
+    el("title", {}, svg).textContent = `Life in silent areas, Blätter mit ${blaetter.map(b => b.breite).sort((x, y) => x - y).join(", ")} Spalten übereinander`;
+    el("rect", {width: B, height: H, fill: getComputedStyle(document.documentElement).getPropertyValue("--papier").trim()}, svg);
+    ctx = svgLeinwand(svg, leinwand); Pfad = SvgPfad; furBild = true;
+    try { zeichne(); } finally { ctx = leinwand; Pfad = Path2D; furBild = false; }
+    return new XMLSerializer().serializeToString(svg);
+  }
+
+  /* Bedienung */
+  const drehe = (dx, dy) => { a.dreh = (a.dreh - dx) % (2 * Math.PI); a.neig = klemme(a.neig + dy, .12, Math.PI / 2); };
+  const schiebe = (dx, dy) => { a.vx = klemme(a.vx + dx / B, -3, 3); a.vy = klemme(a.vy + dy / H, -3, 3); };
+  function zoome(f, x = mitteX(), y = mitteY()) {
+    const alt = a.zoom; a.zoom = klemme(a.zoom * f, .3, 12); f = a.zoom / alt;
+    schiebe((1 - f) * (x - mitteX() - a.vx * B), (1 - f) * (y - mitteY() - a.vy * H));
+  }
+  function bewegt() { unruhig = true; clearTimeout(ruheUhr); ruheUhr = setTimeout(() => { unruhig = false; brauche(); }, 180); brauche(); merke(); }
+  const zurueck = () => { Object.assign(a, START); bewegt(); };
+  steuere(flaeche, {drehe, schiebe, zoome, bewegt, zurueck});
+  $("sNah").onclick = () => { zoome(1.25); bewegt(); };
+  $("sFern").onclick = () => { zoome(.8); bewegt(); };
+  $("sZurueck").onclick = zurueck;
+  $("sVonOben").onclick = () => { Object.assign(a, START, {dreh: 0, neig: Math.PI / 2}); bewegt(); };
+  new ResizeObserver(() => { B = flaeche.clientWidth; H = flaeche.clientHeight; brauche(); }).observe(flaeche);
+  $("sDazu").oninput = () => {
+    const vorher = blaetter.length > 0;
+    rechne();
+    if (vorher !== an()) { zeige(); neueZeichnung(); }      // zwischen flachem Blatt und Stapel wechseln
+    merke();
+  };
+  const neuRechnen = () => { rechne(); merke(); };
+  for (const id of ["sAb", "sZeilen", "sAbstand", "sUnterschiede", "sVerbindungen"]) $(id).oninput = neuRechnen;
+  for (const name of Object.values(WAHLEN)) document.getElementsByName(name).forEach(e => e.onchange = neuRechnen);
+
+  function zustand() {
+    const z = {ansicht: {...a}};
+    for (const x in REGLER) z[x] = +$(REGLER[x]).value;
+    for (const x in HAKEN) z[x] = $(HAKEN[x]).checked;
+    for (const x in WAHLEN) z[x] = wahl(WAHLEN[x]);
+    return z;
+  }
+  function stelleHer(z) {            // fehlende oder unbrauchbare Angaben: Voreinstellung
+    $("sAb").max = MAX_ZEILEN;       // die wirkliche Grenze setzt rechne()
+    for (const x in REGLER) $(REGLER[x]).value = Number.isFinite(z?.[x]) ? z[x] : $(REGLER[x]).defaultValue;
+    for (const x in HAKEN) $(HAKEN[x]).checked = typeof z?.[x] === "boolean" ? z[x] : $(HAKEN[x]).defaultChecked;
+    for (const x in WAHLEN) document.getElementsByName(WAHLEN[x]).forEach((e, _, alle) =>
+      e.checked = [...alle].some(w => w.value === z?.[x]) ? e.value === z[x] : e.defaultChecked);
+    for (const x in START) a[x] = Number.isFinite(z?.ansicht?.[x]) ? z.ansicht[x] : START[x];
+    a.neig = klemme(a.neig, .12, Math.PI / 2); a.zoom = klemme(a.zoom, .3, 12); a.vx = klemme(a.vx, -3, 3); a.vy = klemme(a.vy, -3, 3);
+  }
+  return {
+    an, rechne, brauche, alsSvg, zustand, stelleHer,
+    zuZeile(z) { $("sAb").value = z + 1 - Math.floor($("sZeilen").value / 3); neuRechnen(); flaeche.scrollIntoView({block: "nearest"}); }
+  };
+})();
+
 function wechsleFeld() {
   const an = wahl("feld") === "turm";
   laeuft = false;
   Turm.schalte(an);
-  if (!an) { neueZeichnung(); zeige(); }
+  if (!an) { neueZeichnung(); zeige(); Stapel.brauche(); }
 }
 document.getElementsByName("feld").forEach(e => e.onchange = wechsleFeld);
 
@@ -1971,7 +2243,7 @@ new ResizeObserver(() => document.documentElement.style.setProperty("--tunHoehe"
 
 /* ---------- Hell und dunkel ---------- */
 function zeigeThema() {
-  setzeThema(); Turm.farbwechsel();
+  setzeThema(); Turm.farbwechsel(); Stapel.brauche();
   document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.documentElement).getPropertyValue("--flaeche").trim();
   document.querySelectorAll("#farbschema button").forEach(b => b.setAttribute("aria-pressed", b.dataset.farbschema === farbwahl()));
 }
@@ -1982,7 +2254,7 @@ $("farbschema").onclick = e => {
   zeigeThema();
 };
 addEventListener("storage", e => { if (e.key === THEMA) zeigeThema(); });      // in einem anderen Tab umgeschaltet
-document.fonts?.ready.then(() => Turm.farbwechsel());
+document.fonts?.ready.then(() => { Turm.farbwechsel(); Stapel.brauche(); });
 const ordneSchema = () => { if (schmal()) $("optionen").prepend($("farbschema")); else $("kopf").append($("farbschema")); };
 addEventListener("resize", ordneSchema);
 ordneSchema(); zeigeThema();
@@ -2001,7 +2273,7 @@ document.addEventListener("input", e => { if (e.target.name !== "art") vorfuehru
 function aufAnfang() {       // alle Einstellungen, das Blatt und den Turm wie beim allerersten Öffnen
   document.querySelectorAll("input:not([type=file])").forEach(e => { if (e.type === "range") e.value = e.defaultValue; else e.checked = e.defaultChecked; });
   Turm.schalte(false); Turm.aufAnfang();
-  abgelegt = null; schwelle = gewaehlt = ORIGINAL; startzeile.fill(0); voriges = null;
+  abgelegt = null; schwelle = gewaehlt = ORIGINAL; startzeile.fill(0); voriges = null; Stapel.stelleHer();
   blattNeu();
 }
 $("allesZurueck").onclick = () => {
