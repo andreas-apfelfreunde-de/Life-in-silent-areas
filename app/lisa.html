@@ -494,8 +494,9 @@ dialog::backdrop{background:#0008}
   </dl>
 
   <h2 id="zahlen" tabindex="-1">Die Zahlen neben den Zeilen</h2>
-  <p>Jede fertige Zeile lässt sich als Binärzahl lesen: Ein Kreis ist eine 1, egal ob offen oder ausgefüllt, ein leeres Kästchen ist eine 0. Das linke Kästchen zählt am meisten. Die zweite Zeile bei 7 Spalten lautet 1001001, das ergibt 64 + 8 + 1 = 73.</p>
-  <p>Beim Turm gilt dasselbe für eine ganze Schicht, gelesen Reihe für Reihe von oben links nach unten rechts.</p>
+  <p>Jede fertige Zeile lässt sich als Binärzahl lesen: Ein Kreis ist eine 1, egal ob offen oder ausgefüllt, ein leeres Kästchen ist eine 0. Gezählt wird wie gespielt, von links nach rechts: Das linke Kästchen zählt 1, das nächste 2, dann 4, 8, 16 und so weiter. Die dritte Zeile bei 7 Spalten lautet 1000010, das ergibt 1 + 32 = 33.</p>
+  <p>Gewöhnliche Binärzahlen liest man andersherum, dort steht die 1 ganz rechts. Hier behält dafür jede Spalte ihren Wert, egal wie breit das Blatt ist.</p>
+  <p>Beim Turm gilt dasselbe für eine ganze Schicht, gezählt Reihe für Reihe von oben links nach unten rechts.</p>
   <p>Zwei Zeilen mit derselben Zahl können trotzdem verschieden weitergehen, denn die Zahl verrät nicht, wie viele Verbindungen die Kreise schon haben.</p>
 
   <h2 id="aufbewahren" tabindex="-1">Aufbewahren</h2>
@@ -610,9 +611,10 @@ function spiele(n, schwelle, erste) {
 const LINKS = 2;
 const schmal = () => innerWidth <= 760;      // wie in der Media Query oben
 let rechts, zahlEnde;        // Platz rechts vom Spielfeld und rechte Kante der Zahlen, in Kästchen
-// Zeile als Binärzahl: Kreis = 1, leer = 0, das linke Kästchen zählt am meisten.
+// Zeile als Binärzahl: Kreis = 1, leer = 0. Das linke Kästchen zählt 1, jedes weitere nach rechts doppelt so viel,
+// damit jede Spalte bei jeder Breite denselben Wert behält. Auch für die Schichten des Turms.
 // BigInt, weil ab 54 Spalten gewöhnliche Zahlen nicht mehr genau sind.
-const zeilenzahl = zeile => BigInt("0b" + zeile.join(""));
+const zeilenzahl = zeile => BigInt("0b" + [...zeile].reverse().join(""));
 const gegliedert = zahl => String(zahl).replace(/\B(?=(\d{3})+$)/g, "\u202f");
 let k, svg, gUnten, gZeilen, gOben, umriss, zeilen, zeigeFehler = false, abgelehnt = null;
 const NS = "http://www.w3.org/2000/svg";
@@ -1579,9 +1581,8 @@ const Turm = (() => {
     for (let i = 0; i <= S; i++) el("line", {class: "karoLinie", x1: i, x2: i, y1: 0, y2: Z}, b);
     for (let i = 0; i <= Z; i++) el("line", {class: "karoLinie", x1: 0, x2: S, y1: i, y2: i}, b);
     const linien = DICKEN.map(() => "");
-    let offen = "", voll = "", ziffern = "";
+    let offen = "", voll = "";
     for (let i = 0; i < N; i++) {
-      ziffern += akt[i] < 0 ? 0 : 1;
       if (akt[i] < 0) continue;
       const z = Math.floor(i / S), s = i % S;
       if (akt[i] >= VOLL) voll += kreisPfad(z, s, i, h); else offen += kreisPfad(z, s, i, h);
@@ -1591,7 +1592,7 @@ const Turm = (() => {
     $("tSchicht").replaceChildren(b);
     $("tTitel").textContent = `Schicht ${zahl(h + 1)}`;
     const fertig = pos >= (h + 1) * N;
-    $("tZahl").textContent = fertig ? `Zahl: ${zahl(BigInt("0b" + ziffern))}` : "Diese Schicht ist noch in Arbeit.";
+    $("tZahl").textContent = fertig ? `Zahl: ${zahl(zeilenzahl(Array.from(akt, v => v < 0 ? 0 : 1)))}` : "Diese Schicht ist noch in Arbeit.";
   }
 
   /* Bedienung */
@@ -1765,10 +1766,10 @@ const Turm = (() => {
     lies(S, Z);
   }
 
-  // Lage der Schichtzahl zwischen 0 und 1; die ersten 40 Kästchen entscheiden darüber
+  // Lage der Schichtzahl zwischen 0 und 1; die letzten 40 Kästchen entscheiden darüber
   function anteil(h) {
     let v = 0;
-    for (let i = 0, w = .5; i < Math.min(N, 40); i++, w /= 2) if (schichten[h][i] >= 0) v += w;
+    for (let i = N - 1, w = .5; i >= Math.max(0, N - 40); i--, w /= 2) if (schichten[h][i] >= 0) v += w;
     return v;
   }
   function maleKurve() {
