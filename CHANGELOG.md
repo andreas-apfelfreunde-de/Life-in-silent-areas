@@ -6,6 +6,17 @@ Hier stehen alle wichtigen Änderungen an der LISA-App. Der Aufbau folgt [Keep a
 - **Zweite Stelle:** neue Funktionen
 - **Dritte Stelle:** Korrekturen und Feinschliff
 
+## [1.2.1] – 2027-01-01
+
+### Geändert
+
+- Die Lizenzangaben in der Anleitung brauchen weniger Zeilen.
+
+### Behoben
+
+- Beim »Weg zurück« steht »Das Spiel« auch auf breiten Bildschirmen links unter dem Hinweis.
+- »Die Grenze« zeigt beim ersten Öffnen, wie die Unruhe Zeile für Zeile hereinwandert, statt sofort das fertige Bild. Der blasse Kern daneben reicht auch auf breiten Bildschirmen bis zum Rand.
+
 ## [1.2.0] – 2027-01-01
 
 ### Neu
@@ -56,6 +67,7 @@ Erste veröffentlichte Fassung, erschienen zum [Blogbeitrag](https://apfelfreund
 - Blätter und Türme als Datei speichern und wieder öffnen oder als Bild sichern
 - Anleitung in der App, helle und dunkle Oberfläche
 
+[1.2.1]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/compare/v1.0.0...v1.1.0
