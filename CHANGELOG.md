@@ -6,6 +6,16 @@ Hier stehen alle wichtigen Änderungen an der LISA-App. Der Aufbau folgt [Keep a
 - **Zweite Stelle:** neue Funktionen
 - **Dritte Stelle:** Korrekturen und Feinschliff
 
+## [1.1.1] – 2027-01-01
+
+### Neu
+
+- Bei den Lizenzangaben, am Ende der Einstellungen und der Anleitung, führt ein Link zum Impressum.
+
+### Geändert
+
+- Die Lizenzangaben sind auf mehrere Zeilen verteilt und dadurch leichter zu lesen.
+
 ## [1.1.0] – 2026-12-31
 
 ### Neu
@@ -32,5 +42,6 @@ Erste veröffentlichte Fassung, erschienen zum [Blogbeitrag](https://apfelfreund
 - Blätter und Türme als Datei speichern und wieder öffnen oder als Bild sichern
 - Anleitung in der App, helle und dunkle Oberfläche
 
+[1.1.1]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/tree/v1.0.0
