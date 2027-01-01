@@ -26,7 +26,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%225%22 fill=%22%23fcfcf9%22/%3E%3Cpath d=%22M8 8H24V24H8ZL24 24M24 8L8 24%22 fill=%22none%22 stroke=%22%231d2f6b%22 stroke-width=%222.2%22/%3E%3Cg stroke=%22%231d2f6b%22 stroke-width=%222.4%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%224.6%22 fill=%22%231d2f6b%22/%3E%3Ccircle cx=%2224%22 cy=%228%22 r=%224.6%22 fill=%22%23fcfcf9%22/%3E%3Ccircle cx=%228%22 cy=%2224%22 r=%224.6%22 fill=%22%23ffe45c%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.6%22 fill=%22%231d2f6b%22/%3E%3C/g%3E%3C/svg%3E">
 <script>
 // Bei jeder Veröffentlichung beides anpassen und in CHANGELOG.md eintragen. Angezeigt wird es bei den Lizenzangaben.
-const VERSION = "1.2.1", STAND = "2027-01-01";
+const VERSION = "1.3.0", STAND = "2027-01-01";
 </script>
 <script>
 /* Hell oder dunkel, vor dem ersten Zeichnen gesetzt. Hell ist die Voreinstellung, weil es am besten zu Papier passt.
@@ -55,6 +55,8 @@ if (/(^|\.)apfelfreunde\.de$/.test(location.hostname)) {
   --seite:#1a1917; --flaeche:#262522; --rahmen:#3a3833; --text:#ece9df; --blass:#a3a199;
   --link:#e8a68c; --akzent:#d97757; --aufAkzent:#1a1917; --schatten:#00000066;
 }
+
+/* ---------- Grundgerüst ---------- */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--flaeche);color:var(--text);
@@ -63,10 +65,15 @@ body{margin:0;background:var(--flaeche);color:var(--text);
 #rand{border-right:2px solid var(--akzent)}
 #innen{position:sticky;top:0;scrollbar-width:thin;max-height:100vh;overflow:auto;padding:1.6rem 1.5rem 1.5rem}
 h1{font-size:1.7rem;line-height:1.15;font-weight:400;color:var(--text);margin:0 0 .8rem;text-wrap:balance}
-#kopf{margin-bottom:1.1rem}#kopf h1{margin-bottom:.5rem}
-#beitrag{margin:0 0 .5rem;font-size:.95rem;line-height:1.4}#beitrag a{color:var(--link);text-underline-offset:.2em}
+#kopf{margin-bottom:1.1rem}
+#kopf h1{margin-bottom:.5rem}
+#beitrag{margin:0 0 .5rem;font-size:.95rem;line-height:1.4}
+#beitrag a{color:var(--link);text-underline-offset:.2em}
 #vorspann{margin:0 0 .8rem;font-size:.95rem;line-height:1.4}
-.reiter>div{display:flex;gap:2px;padding:3px;background:var(--seite);border:1px solid var(--rahmen);border-radius:10px}.reiter legend{margin-bottom:.25rem}
+
+/* ---------- Umschalter und Farbschema ---------- */
+.reiter>div{display:flex;gap:2px;padding:3px;background:var(--seite);border:1px solid var(--rahmen);border-radius:10px}
+.reiter legend{margin-bottom:.25rem}
 .wahl.reiter label{flex:1 1 auto;position:relative;display:flex;align-items:center;justify-content:center;min-height:2.5rem;padding:.2rem .15rem;white-space:nowrap;
   border:1px solid transparent;border-radius:7px;color:var(--blass);font-size:.92rem;line-height:1.15;text-align:center}
 .wahl.reiter label:hover{border-color:var(--rahmen);color:var(--text)}
@@ -79,7 +86,13 @@ h1{font-size:1.7rem;line-height:1.15;font-weight:400;color:var(--text);margin:0 
 #farbschema button:hover{border-color:var(--rahmen);color:var(--text)}
 #farbschema button[aria-pressed=true]{background:var(--flaeche);border-color:var(--rahmen);box-shadow:0 1px 5px var(--schatten);color:var(--link)}
 #farbschema svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-#optionen{margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid var(--rahmen)}
+
+/* ---------- Einstellungen und Knöpfe ---------- */
+#optionen{margin-top:1.2rem}
+.gruppe{padding:.8rem 0;border-top:1px solid var(--rahmen)}
+.gruppe>summary{color:var(--text)}
+.gruppe[open]>summary{margin-bottom:.7rem}
+.gruppe>fieldset:last-child{margin-bottom:.3rem}
 fieldset{border:0;padding:0;margin:0 0 1.1rem;min-width:0}
 legend,.name{padding:0;color:var(--blass);font-size:.9rem}
 .wahl label{display:block;cursor:pointer;padding:.1rem 0}
@@ -99,7 +112,9 @@ kbd{font:inherit;font-size:.85em;opacity:.75;margin-left:.3em}
 #tun{background:var(--flaeche)}
 .meldung{margin:0 0 .8rem;min-height:3em}
 #meldung.rot{color:var(--rotstift)}
-#neu{margin-top:.5rem}
+#tempi fieldset{margin:1rem 0 0}
+
+/* ---------- Turm und Stapel ---------- */
 body.turm .nurBlatt,body:not(.turm) .nurTurm{display:none!important}
 #turm{display:flex;height:100vh;height:100dvh}
 #raumRahmen{flex:1;min-width:0;position:relative;background:var(--papier)}
@@ -122,13 +137,19 @@ body:not(.turmForscht) .nurForschung{display:none!important}
 #daneben .nurForschung{margin-top:1.6rem}
 #tSchwellenKasten{max-height:15.5rem;overflow:auto;position:relative;border-bottom:1px solid var(--rahmen)}
 #tSchwellen th{position:sticky;top:0;background:var(--flaeche);vertical-align:bottom}
-#tKurve{cursor:pointer}#tKurve svg{width:auto}
+#tKurve{cursor:pointer}
+#tKurve svg{width:auto}
 #tKurve text{fill:var(--blass);font-size:12px;font-variant-numeric:lining-nums}
-#tFlaechen{max-width:20rem}#tFlaechen text{fill:var(--blass);font-size:.55px;font-variant-numeric:lining-nums}
-.flaeche{cursor:pointer}.flaeche:hover rect{stroke:var(--tinte)}
+#tFlaechen{max-width:20rem}
+#tFlaechen text{fill:var(--blass);font-size:.55px;font-variant-numeric:lining-nums}
+.flaeche{cursor:pointer}
+.flaeche:hover rect{stroke:var(--tinte)}
 #daneben #tFlaecheText{margin:0 0 .5rem;min-height:3em}
 .legende i.rund{border-radius:50%}
-#turmBlick{margin-top:1.4rem}#turmBlick>*{margin-bottom:.7rem}
+#turmBlick{margin-top:1.4rem}
+#turmBlick>*{margin-bottom:.7rem}
+
+/* ---------- Erforschen: Tabelle, Diagramm und Kurve ---------- */
 .schwellen{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:.2rem;font-variant-numeric:lining-nums tabular-nums}
 .schwellen th{font-weight:400;font-size:.8rem;color:var(--blass);text-align:right;padding:0 .3rem}
 .schwellen td{padding:.12rem .3rem;text-align:right;cursor:pointer}
@@ -146,34 +167,50 @@ body:not(.turmForscht) .nurForschung{display:none!important}
 .gitter{stroke:var(--karo)}
 .balken{fill:var(--tinte);stroke:var(--tinte);stroke-width:1.2}
 .balken.leer{fill:var(--papier)}
-.spalte{fill:transparent}.spalte:hover{fill:var(--karo);fill-opacity:.5}
+.spalte{fill:transparent}
+.spalte:hover{fill:var(--karo);fill-opacity:.5}
 .spalte.gewaehlt{fill:var(--marker);fill-opacity:.75}
-.wiederkehr{fill:var(--marker);fill-opacity:.65}.wiederkehr.zweite{fill-opacity:.3}
+.wiederkehr{fill:var(--marker);fill-opacity:.65}
+.wiederkehr.zweite{fill-opacity:.3}
 .faden{fill:none;stroke:var(--tinte);stroke-width:1;stroke-opacity:.4;stroke-linejoin:round}
 .punkte{fill:none;stroke:var(--tinte);stroke-linecap:round}
-.lot{stroke:var(--blass)}.treffer{fill:var(--papier);stroke:var(--tinte);stroke-width:2}
+.lot{stroke:var(--blass)}
+.treffer{fill:var(--papier);stroke:var(--tinte);stroke-width:2}
 .legende i.gelb{background:var(--marker);border-color:var(--marker)}
 .legende label{color:var(--text);cursor:pointer}
 .legende{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;font-size:.9rem;color:var(--blass)}
 .legende i{display:inline-block;width:.7em;height:.7em;border:1.5px solid var(--tinte);margin-right:.4em}
 .legende i.voll{background:var(--tinte)}
-#ablageKlappe{font-size:1rem;margin-top:1.4rem}#ablage,#tAblage{margin:.8rem 0 0}#ablage .knoepfe,#tAblage .knoepfe{margin-top:.3rem}
+
+/* ---------- Speichern, Lizenzangaben, Ausklappbares ---------- */
+#ablage,#tAblage{margin:.8rem 0 0}
+#ablage .knoepfe,#tAblage .knoepfe{margin-top:.3rem}
 #anfang{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--rahmen)}
-.rechte{margin:1.4rem 0 0;font-size:.85rem;line-height:1.4;color:var(--blass)}.rechte .impressum,.rechte .version{display:block;margin-top:.4rem}.rechte a{white-space:nowrap;color:var(--link);text-underline-offset:.2em}
+.rechte{margin:1.4rem 0 0;font-size:.85rem;line-height:1.4;color:var(--blass)}
+.rechte .impressum,.rechte .version{display:block;margin-top:.4rem}
+.rechte a{white-space:nowrap;color:var(--link);text-underline-offset:.2em}
 #anleitungText .rechte{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rahmen)}
 #tMeldung.rot{color:var(--rotstift)}
-details{font-size:.9rem;margin-top:.4rem}summary{cursor:pointer;color:var(--link)}
-details div{max-height:16rem;overflow:auto;margin-top:.4rem}
-details table{border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
-details th,details td{font-weight:400;text-align:left;padding:.1rem 1.2rem .1rem 0}details th{color:var(--blass)}
+#vergleich details{font-size:.9rem;margin-top:.4rem}
+summary{cursor:pointer;color:var(--link)}
+#vergleich details div{max-height:16rem;overflow:auto;margin-top:.4rem}
+#vergleich details table{border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
+#vergleich details th,#vergleich details td{font-weight:400;text-align:left;padding:.1rem 1.2rem .1rem 0}
+#vergleich details th{color:var(--blass)}
+
+/* ---------- Blatt und Tinte ---------- */
 main{display:flex;flex-direction:column;min-width:0}
+#teilFeld{display:none}      /* nur auf dem Handy, siehe unten */
 #blatt{flex:1;background-color:var(--papier);overflow-x:auto;padding:var(--k);
   background-image:linear-gradient(var(--karo) 1px,transparent 1px),linear-gradient(90deg,var(--karo) 1px,transparent 1px);
   background-size:var(--k) var(--k);background-attachment:local}
 svg{display:block;touch-action:manipulation}
 svg.klickbar{cursor:pointer}
 .linie,.offen{fill:none;stroke:var(--tinte);stroke-linecap:round;stroke-linejoin:round}
-.linie{stroke-width:.065}.linie.duenn{stroke-width:.056}.linie.dick{stroke-width:.074}.offen{stroke-width:.075}
+.linie{stroke-width:.065}
+.linie.duenn{stroke-width:.056}
+.linie.dick{stroke-width:.074}
+.offen{stroke-width:.075}
 .voll{fill:var(--tinte);stroke:var(--tinte);stroke-width:.075}
 .zahl.vorlaeufig{fill:var(--blass);fill-opacity:.55}
 .nr{fill:var(--blass);text-anchor:end;font-variant-numeric:lining-nums}
@@ -183,6 +220,8 @@ svg.klickbar{cursor:pointer}
 .block{fill:var(--marker);opacity:.3}
 .klammer{fill:none;stroke:var(--tinte);stroke-width:.08;stroke-linecap:round}
 .fehler{fill:none;stroke:var(--rotstift);stroke-width:.1;stroke-linecap:round}
+
+/* ---------- Anleitung ---------- */
 dialog{width:min(48rem,100%);max-width:100%;height:100dvh;max-height:100dvh;margin:0 auto;padding:0;border:0;
   background:var(--flaeche);color:var(--text)}
 dialog::backdrop{background:#0008}
@@ -196,12 +235,16 @@ dialog::backdrop{background:#0008}
 #anleitungText p{margin:.5rem 0;max-width:38rem}
 #anleitungText ul,#anleitungText ol{margin:.5rem 0;padding-left:1.4rem;max-width:38rem}
 #anleitungText li{margin:.3rem 0}
-#anleitungText dt{font-weight:700;margin-top:.7rem}#anleitungText dd{margin:0;max-width:38rem}
+#anleitungText dt{font-weight:700;margin-top:.7rem}
+#anleitungText dd{margin:0;max-width:38rem}
 .bilder{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;margin:1rem 0;align-items:flex-start}
-.bilder figure{margin:0}.bilder figcaption{font-size:.9rem;color:var(--blass);margin-top:.4rem;max-width:13rem}
+.bilder figure{margin:0}
+.bilder figcaption{font-size:.9rem;color:var(--blass);margin-top:.4rem;max-width:13rem}
 #bilderSchritte{max-width:30rem}
 .karoLinie{stroke:var(--karo);stroke-width:.04}
 .vier>div{display:grid;grid-template-columns:1fr 1fr}
+
+/* ---------- Eintauchen ---------- */
 #kern{flex:1;display:flex;flex-direction:column;background:var(--papier);min-width:0}
 #kText{padding:1.4rem 1.6rem 1.1rem;background:var(--flaeche);border-bottom:2px solid var(--akzent)}
 #kText h2{font-size:1.5rem;font-weight:400;margin:0 0 .8rem;line-height:1.2;text-wrap:balance}
@@ -209,18 +252,29 @@ dialog::backdrop{background:#0008}
 #kText .paar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));gap:.9rem 2.2rem;max-width:62rem}
 #kText .paar h3,#kWeg h3{font-size:.9rem;font-weight:400;color:var(--blass);margin:0 0 .15rem}
 #kText .paar p{margin:0}
-#kText .gedanke{border-left:3px solid var(--akzent);padding-left:1rem}#kText .gedanke p{font-style:italic}
-#kLegende{padding:.7rem 1.6rem 0;background:var(--papier)}#kLegende i.blasser{border-radius:50%;opacity:.35;background:var(--tinte)}
-#kFlaeche{overflow:hidden}#kRaum{display:block;width:100%;touch-action:pan-y}
+#kText .gedanke{border-left:3px solid var(--akzent);padding-left:1rem}
+#kText .gedanke p{font-style:italic}
+#kLegende{padding:.7rem 1.6rem 0;background:var(--papier)}
+#kLegende i.blasser{border-radius:50%;opacity:.35;background:var(--tinte)}
+#kFlaeche{overflow:hidden}
+#kRaum{display:block;width:100%;touch-action:pan-y}
 #kWeg{display:flex;flex-wrap:wrap;gap:1.6rem 2.4rem;padding:1.4rem 1.6rem 2rem;align-items:flex-start}
-#kWeg section{min-width:0;max-width:100%}#kWeg h3{font-size:1.15rem;color:var(--text);margin-bottom:.5rem}
-#kWeg p{max-width:24rem;margin:.6rem 0 0;font-size:.95rem}#kWeg .hinweis{max-width:none;padding-right:max(0px,100% - 62rem);flex:1 0 100%;color:var(--blass);margin:0}
+#kWeg section{min-width:0;max-width:100%}
+#kWeg h3{font-size:1.15rem;color:var(--text);margin-bottom:.5rem}
+#kWeg p{max-width:24rem;margin:.6rem 0 0;font-size:.95rem}
+#kWeg .hinweis{max-width:none;padding-right:max(0px,100% - 62rem);flex:1 0 100%;color:var(--blass);margin:0}
 .kZeile{display:flex;align-items:center;gap:.6rem;min-height:0;padding:.12rem .4rem;border:1px solid transparent;border-radius:6px;background:none;font-size:.85rem;color:var(--blass);text-align:left;max-width:100%}
-.kZeile span{flex:none;width:5.6rem;font-variant-numeric:lining-nums tabular-nums}.kZeile svg{flex:none;pointer-events:none}
+.kZeile span{flex:none;width:5.6rem;font-variant-numeric:lining-nums tabular-nums}
+.kZeile svg{flex:none;pointer-events:none}
 .kZeile[aria-current]{background:var(--auswahl);border-color:var(--akzent);color:var(--text)}
-.kZeile.imBlock .streifen{fill:var(--auswahl)}.streifen{fill:var(--papier);stroke:var(--kante);stroke-width:.05}
+.kZeile.imBlock .streifen{fill:var(--auswahl)}
+.streifen{fill:var(--papier);stroke:var(--kante);stroke-width:.05}
 .ziffer{fill:var(--tinte);font-size:.4px;text-anchor:middle;font-variant-numeric:lining-nums}
-#kMehr{margin-top:.5rem}#kVor{max-height:15rem;overflow:auto}#kWeg section+section{margin-top:1.4rem}
+#kMehr{margin-top:.5rem}
+#kVor{max-height:15rem;overflow:auto}
+#kWeg section+section{margin-top:1.4rem}
+
+/* ---------- Touch, Tablet und Handy ---------- */
 .finger{display:none}
 @media(hover:none){.blick .maus{display:none}.blick .finger{display:inline}}
 @media(min-width:761px) and (max-width:1000px) and (orientation:portrait){
@@ -228,39 +282,63 @@ dialog::backdrop{background:#0008}
   #raumRahmen{flex:1 1 55%;min-height:0}
   #daneben,.turmForscht #daneben{width:auto;flex:0 1 auto;max-height:45%;border-left:0;border-top:1px solid var(--rahmen);padding:1rem 1.3rem;
     display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);grid-template-rows:auto auto;align-content:start;column-gap:1.5rem}
-  #tSchicht{grid-row:1/3}#daneben #tZahl{margin-top:.2rem}
+  #tSchicht{grid-row:1/3}
+  #daneben #tZahl{margin-top:.2rem}
   #daneben .nurForschung{grid-column:1/-1}
 }
 @media(max-width:760px){
-  #anleitungKopf{padding:.6rem 1rem}#anleitungText{padding:.3rem 1rem 2rem}
+  #anleitungKopf{padding:.6rem 1rem}
+  #anleitungText{padding:.3rem 1rem 2rem}
   body{display:flex;flex-direction:column;min-height:100dvh;padding-bottom:var(--tunHoehe,11rem)}
   main{flex:1}
   #auswertung{padding:1rem}
   #rand{border-right:0;border-bottom:2px solid var(--akzent)}
   #innen{position:static;max-height:none;overflow:visible;padding:.8rem 1rem}
   #kopf{display:grid;grid-template-columns:1fr auto;gap:.4rem .8rem;align-items:center;margin-bottom:.7rem}
-  #kopf h1{font-size:1.45rem;margin:0}#beitrag{grid-row:2;grid-column:1/-1;margin:0;font-size:.9rem}#vorspann{grid-row:3;grid-column:1/-1;margin:0;font-size:.9rem;line-height:1.35}
-  #kText{display:contents}#kText h2{font-size:1.25rem;margin:0;padding:.8rem 1rem .5rem;background:var(--flaeche)}#kStationen{max-width:none;margin:0;padding:0 1rem .8rem;background:var(--flaeche);border-bottom:2px solid var(--akzent)}
-  #kText .paar{order:3;padding:1rem;background:var(--flaeche);border-top:1px solid var(--rahmen)}#kLegende,#kWeg{padding-left:1rem;padding-right:1rem}.kZeile{min-height:2.2rem;padding:.12rem .2rem}.kZeile span{width:4.6rem}
-  .reiter{margin-bottom:.5rem}.reiter legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #kopf h1{font-size:1.45rem;margin:0}
+  #beitrag{grid-row:2;grid-column:1/-1;margin:0;font-size:.9rem}
+  #vorspann{grid-row:3;grid-column:1/-1;margin:0;font-size:.9rem;line-height:1.35}
+  #kText{display:contents}
+  #kText h2{font-size:1.25rem;margin:0;padding:.8rem 1rem .5rem;background:var(--flaeche)}
+  #kStationen{max-width:none;margin:0;padding:0 1rem .8rem;background:var(--flaeche);border-bottom:2px solid var(--akzent)}
+  #kText .paar{order:3;padding:1rem;background:var(--flaeche);border-top:1px solid var(--rahmen)}
+  #kLegende,#kWeg{padding-left:1rem;padding-right:1rem}
+  .kZeile{min-height:2.2rem;padding:.12rem .2rem}
+  .kZeile span{width:4.6rem}
+  .reiter{margin-bottom:.5rem}
+  .reiter legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .wahl.reiter label{min-height:2.75rem}
-  #optionen .reiter{margin-bottom:1.1rem}#optionen .reiter legend{position:static;width:auto;height:auto;clip-path:none}
+  .vier>div{display:flex}
+  .vier.wahl label{font-size:.86rem}
+  #teilFeld{display:block;padding:.6rem 1rem;margin:0;border-bottom:1px solid var(--rahmen)}
+  main:not([data-teil=muster]) :is(#blatt,#stapel),main[data-teil=muster] #auswertung,
+  main[data-teil=vergleich] #verlauf,main[data-teil=zahlen] #vergleich{display:none}
+  #optionen .reiter{margin-bottom:1.1rem}
+  #optionen .reiter legend{position:static;width:auto;height:auto;clip-path:none}
   #tun{position:fixed;left:0;right:0;bottom:0;padding:.6rem 1rem;border-top:2px solid var(--akzent);z-index:3;display:flex;flex-wrap:wrap;gap:.5rem}
   #tun .knoepfe,#mehr{display:contents}
   #tun button{min-height:2.75rem;padding:.3rem .65rem;font-size:.95rem}
   .meldung{flex:1 0 100%;margin:0;min-height:1.35em;font-size:.95rem;line-height:1.35}
   kbd{display:none}
-  #optionen{display:none;position:fixed;left:0;right:0;bottom:var(--tunHoehe,11rem);z-index:2;margin:0;padding:1rem;
+  #tempi fieldset{margin:0 0 .9rem}
+  #spielKlappe{border-top:0;padding-top:0}
+  #optionen{display:none;position:fixed;left:0;right:0;bottom:var(--tunHoehe,11rem);z-index:2;margin:0;padding:1rem 1rem .4rem;
     max-height:min(55dvh,calc(100dvh - var(--tunHoehe,11rem)));overflow:auto;overscroll-behavior:contain;background:var(--flaeche);
     border-top:2px solid var(--akzent);box-shadow:0 -6px 18px var(--schatten)}
   .optionenOffen #optionen{display:block}
-  #farbschema{display:flex;margin:0 0 1.1rem}#farbschema button{flex:1;min-height:2.75rem}#farbschema svg{margin:auto}
-  #optionen .wahl label{padding:.45rem 0}#optionen input[type=range]{height:1.8rem}
+  #farbschema{display:flex;margin:0 0 1.1rem}
+  #farbschema button{flex:1;min-height:2.75rem}
+  #farbschema svg{margin:auto}
+  #optionen .wahl label{padding:.45rem 0}
+  #optionen input[type=range]{height:1.8rem}
   #blatt{padding:var(--k) 0}
   #turm{display:block;height:auto}
   #raumRahmen{height:50vh;height:50dvh}
-  #stapel{flex:none;height:70vh;height:70dvh;min-height:0}#stapel .legende{left:.8rem;top:.6rem}
-  .blick{left:.6rem;right:.6rem;bottom:.6rem}.blick span.maus,.blick span.finger{display:none}.blick button{min-width:2.75rem;min-height:2.75rem}
+  #stapel{flex:none;height:70vh;height:70dvh;min-height:0}
+  #stapel .legende{left:.8rem;top:.6rem}
+  .blick{left:.6rem;right:.6rem;bottom:.6rem}
+  .blick span.maus,.blick span.finger{display:none}
+  .blick button{min-width:2.75rem;min-height:2.75rem}
   #daneben,.turmForscht #daneben{width:auto;border-left:0;border-top:1px solid var(--rahmen);padding:1rem}
 }
 </style>
@@ -269,7 +347,7 @@ dialog::backdrop{background:#0008}
 <div id="rand"><div id="innen">
   <header id="kopf"><h1>Life in silent areas</h1>
     <p id="beitrag"><a href="https://apfelfreunde.de/2026/12/30/life-in-silent-areas/" target="_blank" rel="noopener">Zum Blogbeitrag</a></p>
-    <p id="vorspann">Ein Spiel für Karopapier und Stift: Aus wenigen festen Regeln wächst Zeile für Zeile ein Muster, bis es ausgeht oder sich wiederholt.</p>
+    <p id="vorspann" hidden>Ein Spiel für Karopapier und Stift: Aus wenigen festen Regeln wächst Zeile für Zeile ein Muster, bis es ausgeht oder sich wiederholt.</p>
     <button id="hilfe">Anleitung</button>
     <div id="farbschema" role="group" aria-label="Farbschema">
       <button data-farbschema="light" aria-label="Hell" title="Hell"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg></button>
@@ -314,6 +392,8 @@ dialog::backdrop{background:#0008}
       <button id="zurueck">Zurück zum ersten Fehler</button>
       <button id="ende">Bis zum Ende</button>
       <button id="weiter" class="haupt">Wiederholung weiterzeichnen</button>
+      <button id="neuesBlatt">Neues Blatt</button>
+      <button id="zurueckholen">Voriges Blatt zurückholen</button>
     </div>
     <div class="knoepfe nurBlatt" id="kTun" hidden>
       <button id="kStart" class="haupt">Start</button>
@@ -323,34 +403,59 @@ dialog::backdrop{background:#0008}
       <button id="kHinunter">Schritt zurücknehmen</button>
       <button id="kVonVorn">Von vorn</button>
     </div>
-    <div class="knoepfe nurBlatt" id="neu"><button id="neuesBlatt">Neues Blatt</button>
-      <button id="zurueckholen">Voriges Blatt zurückholen</button></div>
     <div class="knoepfe" id="mehr"><button id="optionenKnopf" aria-expanded="false" aria-controls="optionen">Einstellungen</button></div>
+    <div id="tempi">
+  <fieldset id="tempoFeld"><label class="zeile" for="tempo"><span class="name">Tempo</span><output id="tempoWert"></output></label>
+    <input type="range" id="tempo" min="0" max="10" value="4"></fieldset>
+  <fieldset class="nurBlatt" id="kTempoFeld" hidden><label class="zeile" for="kTempo"><span class="name">Tempo</span><output id="kTempoWert"></output></label>
+    <input type="range" id="kTempo" min="0" max="10" value="6"></fieldset>
+    </div>
   </div>
   <div id="optionen">
-  <fieldset class="wahl nurTurm reiter"><legend>Darstellung</legend><div>
-    <label><input type="radio" name="tDarstellung" value="papier" checked> Papier</label>
-    <label><input type="radio" name="tDarstellung" value="kugeln"> Kugeln</label>
-  </div></fieldset>
-  <fieldset class="nurBlatt" id="kGrenzeFeld" hidden><label class="zeile" for="kGrenze"><span class="name">Grenze nach Spalte</span><output id="kGrenzeWert"></output></label>
+  <details class="gruppe" id="spielKlappe" open><summary>Spiel</summary>
+  <fieldset class="nurBlatt" id="kGrenzeFeld" hidden><label class="zeile" for="kGrenze"><span class="name">Grenze nach
+    Spalte</span><output id="kGrenzeWert"></output></label>
     <input type="range" id="kGrenze" min="3" max="60" value="36"></fieldset>
   <fieldset class="nurBlatt" id="kSpaltenFeld" hidden><label class="zeile" for="kSpalten"><span class="name">Spalten</span><output id="kSpaltenWert"></output></label>
     <input type="range" id="kSpalten" min="2" max="12" value="5"></fieldset>
-  <fieldset class="nurBlatt" id="kTempoFeld" hidden><label class="zeile" for="kTempo"><span class="name">Tempo</span><output id="kTempoWert"></output></label>
-    <input type="range" id="kTempo" min="0" max="10" value="6"></fieldset>
-  <fieldset class="wahl nurBlatt" id="kTaktFeld" hidden><legend>Anzeigen</legend>
-    <label><input type="checkbox" id="kTakt"> Takt von 15 Zeilen</label></fieldset>
-  <fieldset class="wahl nurBlatt" id="beginnFeld"><legend>Beginn</legend>
-    <label><input type="radio" name="beginn" value="einfach" checked> Einfach beginnen</label>
-    <label><input type="radio" name="beginn" value="vorgabe"> Erste Zeile vorgeben</label>
-  </fieldset>
   <fieldset class="nurTurm"><label class="zeile" for="tSpalten"><span class="name">Spalten</span><output id="tSpaltenWert"></output></label>
     <input type="range" id="tSpalten" min="1" max="10" value="6"></fieldset>
   <fieldset class="nurTurm"><label class="zeile" for="tReihen"><span class="name">Reihen</span><output id="tReihenWert"></output></label>
     <input type="range" id="tReihen" min="1" max="10" value="6"></fieldset>
   <fieldset class="nurBlatt" id="breiteFeld"><label class="zeile" for="breite"><span class="name">Spalten</span><output id="breiteWert"></output></label>
     <input type="range" id="breite" min="1" max="60" value="15"></fieldset>
-  <fieldset class="nurBlatt" id="stapelFeld"><label class="zeile" for="sDazu"><span class="name">Vorherige Breiten dazu (3D)</span><output id="sDazuWert"></output></label>
+  <fieldset class="wahl nurBlatt" id="beginnFeld"><legend>Beginn</legend>
+    <label><input type="radio" name="beginn" value="einfach" checked> Einfach beginnen</label>
+    <label><input type="radio" name="beginn" value="vorgabe"> Erste Zeile vorgeben</label>
+  </fieldset>
+  <fieldset class="nurTurm nurForschung"><legend>Ein Kreis wird ausgefüllt ab …</legend>
+    <div id="tSchwellenKasten"><table id="tSchwellen" class="schwellen"><thead><tr><th>Verbindungen</th><th>Schluss in
+      Schicht</th><th>Block</th></tr></thead><tbody></tbody></table></div>
+  </fieldset>
+  <fieldset id="schwellenFeld" class="nurBlatt"><legend>Ein Kreis wird ausgefüllt ab …</legend>
+    <table id="schwellen" class="schwellen"><thead><tr><th>Verbindungen</th><th>Schluss in Zeile</th><th>Block</th></tr></thead><tbody></tbody></table>
+  </fieldset>
+  <fieldset class="wahl nurBlatt" id="fehlerFeld"><legend>Fehler anmerken</legend>
+    <label><input type="radio" name="fehler" value="sofort" checked> Sofort</label>
+    <label><input type="radio" name="fehler" value="spaeter"> Erst, wenn ich prüfe</label>
+  </fieldset>
+  </details>
+  <details class="gruppe" id="ansichtKlappe" open><summary>Ansicht</summary>
+  <fieldset class="wahl nurTurm reiter"><legend>Darstellung</legend><div>
+    <label><input type="radio" name="tDarstellung" value="papier" checked> Papier</label>
+    <label><input type="radio" name="tDarstellung" value="kugeln"> Kugeln</label>
+  </div></fieldset>
+  <fieldset class="wahl nurBlatt" id="offenFeld"><legend>Anzeigen</legend>
+    <label><input type="checkbox" id="offeneKreise" checked> Offene Kreise</label>
+  </fieldset>
+  <fieldset class="wahl nurBlatt" id="kTaktFeld" hidden><legend>Anzeigen</legend>
+    <label><input type="checkbox" id="kTakt"> Takt von 15 Zeilen</label></fieldset>
+  <fieldset class="wahl nurBlatt" id="zahlFeld"><legend>Zahl neben jeder Zeile</legend>
+    <label><input type="radio" name="zahl" value="2" checked> Zweierzahl: Kreis oder leer</label>
+    <label><input type="radio" name="zahl" value="3"> Dreierzahl: auch offen oder ausgefüllt</label>
+  </fieldset>
+  <fieldset class="nurBlatt" id="stapelFeld"><label class="zeile" for="sDazu"><span class="name">Vorherige Breiten dazu
+    (3D)</span><output id="sDazuWert"></output></label>
     <input type="range" id="sDazu" min="0" max="11" value="0"></fieldset>
   <div class="nurBlatt" id="sWahl" hidden>
     <fieldset class="wahl"><legend>Welche Breiten</legend>
@@ -372,25 +477,6 @@ dialog::backdrop{background:#0008}
     <fieldset><label class="zeile" for="sAbstand"><span class="name">Auseinanderziehen</span></label>
       <input type="range" id="sAbstand" min="5" max="150" value="20"></fieldset>
   </div>
-  <fieldset class="nurTurm nurForschung"><legend>Ein Kreis wird ausgefüllt ab …</legend>
-    <div id="tSchwellenKasten"><table id="tSchwellen" class="schwellen"><thead><tr><th>Verbindungen</th><th>Schluss in Schicht</th><th>Block</th></tr></thead><tbody></tbody></table></div>
-  </fieldset>
-  <fieldset id="tempoFeld"><label class="zeile" for="tempo"><span class="name">Tempo</span><output id="tempoWert"></output></label>
-    <input type="range" id="tempo" min="0" max="10" value="4"></fieldset>
-  <fieldset class="wahl nurBlatt" id="offenFeld"><legend>Anzeigen</legend>
-    <label><input type="checkbox" id="offeneKreise" checked> Offene Kreise</label>
-  </fieldset>
-  <fieldset class="wahl nurBlatt" id="zahlFeld"><legend>Zahl neben jeder Zeile</legend>
-    <label><input type="radio" name="zahl" value="2" checked> Zweierzahl: Kreis oder leer</label>
-    <label><input type="radio" name="zahl" value="3"> Dreierzahl: auch offen oder ausgefüllt</label>
-  </fieldset>
-  <fieldset class="wahl nurBlatt" id="fehlerFeld"><legend>Fehler anmerken</legend>
-    <label><input type="radio" name="fehler" value="sofort" checked> Sofort</label>
-    <label><input type="radio" name="fehler" value="spaeter"> Erst, wenn ich prüfe</label>
-  </fieldset>
-  <fieldset id="schwellenFeld" class="nurBlatt"><legend>Ein Kreis wird ausgefüllt ab …</legend>
-    <table id="schwellen" class="schwellen"><thead><tr><th>Verbindungen</th><th>Schluss in Zeile</th><th>Block</th></tr></thead><tbody></tbody></table>
-  </fieldset>
   <fieldset id="turmBlick" class="nurTurm"><legend>Blick ins Innere</legend>
     <div><label class="zeile" for="tOben"><span class="name">Oberste Schicht</span><output id="tObenWert"></output></label>
       <input type="range" id="tOben" min="1" max="1" value="1"></div>
@@ -404,7 +490,8 @@ dialog::backdrop{background:#0008}
       <label><input type="checkbox" id="tImBlatt"> Verbindungen in der Schicht</label>
       <label><input type="checkbox" id="tDazwischen"> Verbindungen zwischen Schichten</label></div>
   </fieldset>
-  <details id="ablageKlappe"><summary>Speichern und zurücksetzen</summary>
+  </details>
+  <details class="gruppe" id="ablageKlappe"><summary>Speichern und zurücksetzen</summary>
   <fieldset id="ablage" class="nurBlatt"><legend>Blatt aufbewahren</legend>
     <div class="knoepfe">
       <button id="speichern">Blatt speichern</button>
@@ -422,10 +509,17 @@ dialog::backdrop{background:#0008}
   </fieldset>
   <div class="knoepfe" id="anfang"><button id="allesZurueck">Alles zurücksetzen</button></div>
   </details>
-  <p class="rechte">© 2026–2027 <a href="https://andreas.apfelfreunde.de/" target="_blank" rel="author noopener">Andreas Harder-Matern</a>.<br>Bestimmte Rechte vorbehalten.<br>Programmcode: <a href="https://opensource.org/license/mit" target="_blank" rel="license noopener">MIT-Lizenz</a>,<br>alles andere: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a><span class="version"></span><span class="impressum"><a href="https://apfelfreunde.de/impressum/" target="_blank" rel="noopener">Impressum</a></span></p>
+  <p class="rechte">© 2026–2027 <a href="https://andreas.apfelfreunde.de/" target="_blank" rel="author noopener">Andreas
+    Harder-Matern</a>.<br>Bestimmte Rechte vorbehalten.<br>Programmcode:
+    <a href="https://opensource.org/license/mit" target="_blank" rel="license noopener">MIT-Lizenz</a>,<br>alles andere:
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a><span class="version"></span><span class="impressum"><a href="https://apfelfreunde.de/impressum/" target="_blank" rel="noopener">Impressum</a></span></p>
   </div>
 </div></div>
 <main>
+  <fieldset class="wahl reiter nurBlatt" id="teilFeld" hidden><legend>Zeigen</legend><div>
+    <label><input type="radio" name="teil" value="muster" checked> Muster</label>
+    <label id="teilVergleich"><input type="radio" name="teil" value="vergleich"> Spalten vergleichen</label>
+    <label><input type="radio" name="teil" value="zahlen"> Zahlen</label></div></fieldset>
   <section id="auswertung" class="nurBlatt" hidden>
   <div id="vergleich">
     <h2>In welcher Zeile ist Schluss?</h2>
@@ -451,19 +545,26 @@ dialog::backdrop{background:#0008}
         <label><input type="radio" name="kStation" value="2"> Die Grenze</label>
         <label><input type="radio" name="kStation" value="3"> Der Weg zurück</label></div></fieldset>
       <div class="paar" data-station="1">
-        <div><h3>Beobachtung</h3><p>Hier fehlt der rechte Rand. Gemalt wird schräg, immer 1 Kästchen runter und 2 nach links. Dabei entsteht genau das Muster, mit dem auch jedes breite Blatt oben links beginnt. Ab Zeile 8 wiederholt es sich alle 15 Zeilen.</p></div>
-        <div class="gedanke"><h3>Gedanke</h3><p>Vielleicht ist das der Kern des Spiels: Er wächst ganz ruhig vor sich hin, nach rechts und nach unten, ohne Ende. Aber ohne Grenzen wird es irgendwann langweilig, denn es passiert nichts Neues mehr.</p></div></div>
+        <div><h3>Beobachtung</h3><p>Hier fehlt der rechte Rand. Gemalt wird schräg, immer 1 Kästchen runter und 2 nach links. Dabei entsteht genau das
+          Muster, mit dem auch jedes breite Blatt oben links beginnt. Ab Zeile 8 wiederholt es sich alle 15 Zeilen.</p></div>
+        <div class="gedanke"><h3>Gedanke</h3><p>Vielleicht ist das der Kern des Spiels: Er wächst ganz ruhig vor sich hin, nach rechts und nach unten,
+          ohne Ende. Aber ohne Grenzen wird es irgendwann langweilig, denn es passiert nichts Neues mehr.</p></div></div>
       <div class="paar" data-station="2" hidden>
-        <div><h3>Beobachtung</h3><p>Ein rechter Rand stört das Muster. Die Unruhe wandert von dort herein, auf breiten Blättern ungefähr 3 Spalten in 5 Zeilen. Zieh die Grenze an eine andere Stelle. Ein unterer Rand würde nichts stören, er schneidet nur ab.</p></div>
-        <div class="gedanke"><h3>Gedanke</h3><p>Erst die Begrenzung bringt Abwechslung ins Spiel. Am Rand muss das Muster ausweichen, und jede Breite bringt ihre eigenen Variationen hervor. Das macht es spannend.</p></div></div>
+        <div><h3>Beobachtung</h3><p>Ein rechter Rand stört das Muster. Die Unruhe wandert von dort herein, auf breiten Blättern ungefähr 3 Spalten in 5
+          Zeilen. Zieh die Grenze an eine andere Stelle. Ein unterer Rand würde nichts stören, er schneidet nur ab.</p></div>
+        <div class="gedanke"><h3>Gedanke</h3><p>Erst die Begrenzung bringt Abwechslung ins Spiel. Am Rand muss das Muster ausweichen, und jede Breite
+          bringt ihre eigenen Variationen hervor. Das macht es spannend.</p></div></div>
       <div class="paar" data-station="3" hidden>
-        <div><h3>Beobachtung</h3><p>Nach unten ist der Weg eindeutig: Auf jede Zeile folgt genau eine andere. Nach oben ist er es nicht. Manche Zeilen haben mehrere mögliche Vorgänger, andere gar keinen.</p></div>
-        <div class="gedanke"><h3>Gedanke</h3><p>Der Weg nach unten ist wie der Weg durch die Zeit. Eine Zeile kennt ihre Zukunft, aber nicht mehr ihre Herkunft. Aus unserer Sicht, die wir uns an das Vorherige erinnern, geht sie rückwärts durch die Zeit.</p></div></div>
+        <div><h3>Beobachtung</h3><p>Nach unten ist der Weg eindeutig: Auf jede Zeile folgt genau eine andere. Nach oben ist er es nicht. Manche Zeilen
+          haben mehrere mögliche Vorgänger, andere gar keinen.</p></div>
+        <div class="gedanke"><h3>Gedanke</h3><p>Der Weg nach unten ist wie der Weg durch die Zeit. Eine Zeile kennt ihre Zukunft, aber nicht mehr ihre
+          Herkunft. Aus unserer Sicht, die wir uns an das Vorherige erinnern, geht sie rückwärts durch die Zeit.</p></div></div>
     </div>
     <div class="legende" id="kLegende" hidden><span><i class="rot"></i>anders als im Kern</span><span><i class="blasser"></i>der Kern ohne Grenze</span></div>
     <div id="kFlaeche"><canvas id="kRaum" role="img"></canvas></div>
     <div id="kWeg" hidden>
-      <p class="hinweis">Jede Zeile ist so gezeigt, wie sie direkt nach ihrem letzten Kästchen aussieht. Die Ziffern in den offenen Kreisen zählen die Verbindungen bis dahin.</p>
+      <p class="hinweis">Jede Zeile ist so gezeigt, wie sie direkt nach ihrem letzten Kästchen aussieht. Die Ziffern in den offenen Kreisen zählen die
+        Verbindungen bis dahin.</p>
       <section><h3>Das Spiel</h3><div id="kSpiel"></div></section>
       <div><section><h3 id="kVorTitel"></h3><div id="kVor"></div><button id="kMehr" hidden></button>
         <p id="kEden" hidden>Diese Zeile kann nur ganz am Anfang stehen, von selbst entsteht sie nie. In der Mathematik heißt so etwas »Garten Eden«.</p></section>
@@ -472,14 +573,18 @@ dialog::backdrop{background:#0008}
     </div>
   </section>
   <section id="stapel" class="nurBlatt" hidden><canvas id="sRaum" tabindex="0" role="img"></canvas>
-    <div class="legende"><span><i class="gelb"></i>wiederkehrender Block oder leere Zeile</span><span id="sRot"><i class="rot"></i>anders als im Blatt darunter</span></div>
-    <div class="blick"><button id="sNah" aria-label="Näher heran">+</button><button id="sFern" aria-label="Weiter weg">−</button><button id="sZurueck">Blick zurücksetzen</button><button id="sVonOben">Von oben</button>
+    <div class="legende"><span><i class="gelb"></i>wiederkehrender Block oder leere Zeile</span><span id="sRot"><i class="rot"></i>anders als im Blatt
+      darunter</span></div>
+    <div class="blick"><button id="sNah" aria-label="Näher heran">+</button><button id="sFern" aria-label="Weiter weg">−</button><button id="sZurueck">Blick
+      zurücksetzen</button><button id="sVonOben">Von oben</button>
       <span class="maus">Ziehen dreht, Umschalt + Ziehen verschiebt, Mausrad zoomt</span><span class="finger">Ein Finger dreht, zwei verschieben und zoomen</span></div>
   </section>
   <section id="turm" class="nurTurm">
     <div id="raumRahmen"><canvas id="raum" tabindex="0" role="img"></canvas>
-      <div class="blick"><button id="tNah" aria-label="Näher heran">+</button><button id="tFern" aria-label="Weiter weg">−</button><button id="tZurueck">Blick zurücksetzen</button>
-        <span class="maus">Ziehen dreht, Umschalt + Ziehen verschiebt, Mausrad zoomt</span><span class="finger">Ein Finger dreht, zwei verschieben und zoomen</span></div></div>
+      <div class="blick"><button id="tNah" aria-label="Näher heran">+</button><button id="tFern" aria-label="Weiter weg">−</button><button id="tZurueck">Blick
+        zurücksetzen</button>
+        <span class="maus">Ziehen dreht, Umschalt + Ziehen verschiebt, Mausrad zoomt</span><span class="finger">Ein Finger dreht, zwei verschieben und
+          zoomen</span></div></div>
     <aside id="daneben"><h2 id="tTitel"></h2><div id="tSchicht"></div><p id="tZahl"></p>
       <div class="nurForschung"><h2>Wie entwickeln sich die Zahlen?</h2><div id="tKurve"></div>
         <div class="legende"><label><input type="radio" name="tAusschnitt" value="ganz" checked> Ganzer Turm</label>
@@ -495,19 +600,24 @@ dialog::backdrop{background:#0008}
   <button id="hilfeZu">Schließen</button></div>
 <div id="anleitungText">
   <h2 id="regeln" tabindex="-1">Spielregeln</h2>
-  <p>»Life in silent areas«, kurz LISA, ist ein kleines mathematisches Spiel, das eigentlich nur Papier und Stift braucht. Du legst fest, wie breit das Spielfeld ist. Alles Weitere folgt aus wenigen festen Regeln. Dabei entsteht Zeile für Zeile ein Muster aus verbundenen Kreisen und leeren Flächen.</p>
+  <p>»Life in silent areas«, kurz LISA, ist ein kleines mathematisches Spiel, das eigentlich nur Papier und Stift braucht. Du legst fest, wie breit das
+    Spielfeld ist. Alles Weitere folgt aus wenigen festen Regeln. Dabei entsteht Zeile für Zeile ein Muster aus verbundenen Kreisen und leeren
+    Flächen.</p>
   <p>Die Kreise sind lebende Zellen, die sich mit anderen Zellen verbinden. Die »silent areas« sind das gesamte Spielfeld.</p>
 
   <h3>Spielfeld</h3>
-  <p>Die Anzahl der Spalten steht vor Beginn fest, die Anzahl der Zeilen ist offen. <b>Nachbarn</b> eines Kästchens sind alle Kästchen, die es an einer Seite oder an einer Ecke berühren. Das sind bis zu acht, am Rand entsprechend weniger.</p>
+  <p>Die Anzahl der Spalten steht vor Beginn fest, die Anzahl der Zeilen ist offen. <b>Nachbarn</b> eines Kästchens sind alle Kästchen, die es an einer
+    Seite oder an einer Ecke berühren. Das sind bis zu acht, am Rand entsprechend weniger.</p>
   <p>Jedes Kästchen ist entweder leer, ein <b>offener Kreis</b> mit höchstens 2 Verbindungen oder ein <b>ausgefüllter Kreis</b> mit 3 oder mehr Verbindungen.</p>
   <div class="bilder" id="bilderGrundlagen"></div>
 
   <h3>Ablauf</h3>
-  <p>Zu Beginn sind alle Kästchen leer. Sie kommen nacheinander an die Reihe wie beim Lesen: jede Zeile von links nach rechts, die Zeilen von oben nach unten. Bei jedem Kästchen gibt es nur eine Frage: <b>Ist einer der Nachbarn ein ausgefüllter Kreis?</b></p>
+  <p>Zu Beginn sind alle Kästchen leer. Sie kommen nacheinander an die Reihe wie beim Lesen: jede Zeile von links nach rechts, die Zeilen von oben nach
+    unten. Bei jedem Kästchen gibt es nur eine Frage: <b>Ist einer der Nachbarn ein ausgefüllter Kreis?</b></p>
   <ul>
     <li><b>Ja:</b> Das Kästchen bleibt leer, und zwar endgültig.</li>
-    <li><b>Nein:</b> Es bekommt einen Kreis, der mit jedem Kreis in der Nachbarschaft verbunden wird. Danach wird jeder Kreis ausgefüllt, der jetzt 3 oder mehr Verbindungen hat. Das kann den neuen Kreis und seine Nachbarn betreffen.</li>
+    <li><b>Nein:</b> Es bekommt einen Kreis, der mit jedem Kreis in der Nachbarschaft verbunden wird. Danach wird jeder Kreis ausgefüllt, der jetzt 3
+      oder mehr Verbindungen hat. Das kann den neuen Kreis und seine Nachbarn betreffen.</li>
   </ul>
   <p>So beginnt das Spiel mit 7 Spalten:</p>
   <div class="bilder" id="bilderSchritte"></div>
@@ -515,14 +625,17 @@ dialog::backdrop{background:#0008}
   <h3>Ende</h3>
   <p>Das Spiel endet, sobald eine Zeile vollständig leer bleibt oder das Muster sich wiederholt.</p>
   <div class="bilder" id="bilderEnde"></div>
-  <p>Eine einzelne Zeile, die einer früheren gleicht, reicht für eine Wiederholung nicht immer aus. Auch die offenen Kreise müssen gleich viele Verbindungen haben, und zwar jeweils direkt nach dem letzten Kästchen der Zeile. Das prüft die App für dich.</p>
+  <p>Eine einzelne Zeile, die einer früheren gleicht, reicht für eine Wiederholung nicht immer aus. Auch die offenen Kreise müssen gleich viele
+    Verbindungen haben, und zwar jeweils direkt nach dem letzten Kästchen der Zeile. Das prüft die App für dich.</p>
 
   <h2 id="arten" tabindex="-1">Spielarten</h2>
   <p>Beim ersten Besuch malt die App zum Einstieg ein Beispiel. Wechselst du währenddessen zu »Selbst malen«, bekommst du ein leeres Blatt.</p>
-  <p>Zwischen »Zuschauen« und »Selbst malen« kannst du mitten im Blatt wechseln. Für »Erforschen« und »Eintauchen« wird dein Blatt beiseitegelegt und liegt danach unverändert wieder da.</p>
+  <p>Zwischen »Zuschauen« und »Selbst malen« kannst du mitten im Blatt wechseln. Für »Erforschen« und »Eintauchen« wird dein Blatt beiseitegelegt und
+    liegt danach unverändert wieder da.</p>
 
   <h3>Zuschauen</h3>
-  <p>Die App malt nach den Regeln, das gelbe Kästchen ist als Nächstes dran. <b>Start</b> und <b>Pause</b> steuern den Ablauf, <b>Ein Kästchen</b> geht einen einzelnen Schritt weiter, <b>Bis zum Ende</b> zeigt sofort das fertige Muster.</p>
+  <p>Die App malt nach den Regeln, das gelbe Kästchen ist als Nächstes dran. <b>Start</b> und <b>Pause</b> steuern den Ablauf, <b>Ein Kästchen</b> geht
+    einen einzelnen Schritt weiter, <b>Bis zum Ende</b> zeigt sofort das fertige Muster.</p>
 
   <h3>Selbst malen</h3>
   <p>Du entscheidest bei jedem Kästchen, ob es einen Kreis bekommt. Verbinden und Ausfüllen übernimmt die App.</p>
@@ -536,52 +649,78 @@ dialog::backdrop{background:#0008}
   <h3>Erforschen</h3>
   <p>Hier siehst du sofort das ganze Muster bis zum Ende und kannst beobachten, was jede Änderung bewirkt.</p>
   <ul>
-    <li><b>Ein Kreis wird ausgefüllt ab …</b> ändert die Spielregel. Im Original sind es 3 Verbindungen. Daneben steht für jede Schwelle, in welcher Zeile Schluss ist und wie viele Zeilen der wiederkehrende Block hat. »leer« heißt, dass eine Zeile leer bleibt.</li>
-    <li><b>In welcher Zeile ist Schluss?</b> vergleicht alle Breiten von 1 bis 60 Spalten. Ein Klick auf einen Balken öffnet das Muster. Das Diagramm gibt es nur bei »Einfach beginnen«.</li>
-    <li><b>Wie entwickeln sich die Zahlen?</b> zeigt die Zahl jeder Zeile als Punkt. Der wiederkehrende Block ist gelb hinterlegt. Ein Klick springt im Muster zu dieser Zeile.</li>
+    <li><b>Ein Kreis wird ausgefüllt ab …</b> ändert die Spielregel. Im Original sind es 3 Verbindungen. Daneben steht für jede Schwelle, in welcher
+      Zeile Schluss ist und wie viele Zeilen der wiederkehrende Block hat. »leer« heißt, dass eine Zeile leer bleibt.</li>
+    <li><b>In welcher Zeile ist Schluss?</b> vergleicht alle Breiten von 1 bis 60 Spalten. Ein Klick auf einen Balken öffnet das Muster. Das Diagramm
+      gibt es nur bei »Einfach beginnen«.</li>
+    <li><b>Wie entwickeln sich die Zahlen?</b> zeigt die Zahl jeder Zeile als Punkt. Der wiederkehrende Block ist gelb hinterlegt. Ein Klick springt im
+      Muster zu dieser Zeile.</li>
   </ul>
+  <p>Auf kleinen Bildschirmen wechselst du oben zwischen »Muster«, »Spalten vergleichen« und »Zahlen«. Hast du bei »Zahlen« einen Punkt angetippt,
+    landest du danach im Muster bei dieser Zeile.</p>
   <h3>Mehrere Breiten übereinander</h3>
-  <p>Beim Erforschen legt <b>Vorherige Breiten dazu (3D)</b> bis zu elf schmalere Blätter zum Hauptblatt. Das Hauptblatt ist das mit der eingestellten Spaltenzahl. Jedes Blatt bleibt ein eigenes Spiel, zwischen den Blättern gibt es keine Verbindungen. Bei 0 siehst du wieder das einzelne Blatt.</p>
+  <p>Beim Erforschen legt <b>Vorherige Breiten dazu (3D)</b> bis zu elf schmalere Blätter zum Hauptblatt. Das Hauptblatt ist das mit der eingestellten
+    Spaltenzahl. Jedes Blatt bleibt ein eigenes Spiel, zwischen den Blättern gibt es keine Verbindungen. Bei 0 siehst du wieder das einzelne Blatt.</p>
   <dl>
     <dt>Welche Breiten</dt><dd>»Jede« nimmt die direkt vorangehenden Breiten, »Jede dritte« geht in Dreierschritten zurück, bei 15 Spalten also 12, 9, 6 und 3.</dd>
-    <dt>Blätter ausrichten</dt><dd>Links bündig siehst du, wie sich der rechte Rand auswirkt. Rechts bündig und mit jeder dritten Breite sind sich viele Blätter sehr ähnlich.</dd>
+    <dt>Blätter ausrichten</dt><dd>Links bündig siehst du, wie sich der rechte Rand auswirkt. Rechts bündig und mit jeder dritten Breite sind sich
+      viele Blätter sehr ähnlich.</dd>
     <dt>Obenauf liegt</dt><dd>Das Hauptblatt oder das schmalste Blatt. Das schmalste verdeckt am wenigsten.</dd>
-    <dt>Unterschiede anzeigen</dt><dd>Unterlegt ein Kästchen rot, wenn dort ein Kreis ist und im Blatt direkt darunter keiner, oder umgekehrt. Ist das untere Blatt schon zu Ende, wird mit seinem wiederkehrenden Block verglichen. Spalten, die das untere Blatt nicht hat, bleiben ohne Farbe.</dd>
-    <dt>Erste gezeigte Zeile, gezeigte Zeilen</dt><dd>Wählen den Ausschnitt, denn manche Blätter sind sehr lang. Ein Klick in die Kurve der Zahlen springt auch hier zur Zeile.</dd>
+    <dt>Unterschiede anzeigen</dt><dd>Unterlegt ein Kästchen rot, wenn dort ein Kreis ist und im Blatt direkt darunter keiner, oder umgekehrt. Ist das
+      untere Blatt schon zu Ende, wird mit seinem wiederkehrenden Block verglichen. Spalten, die das untere Blatt nicht hat, bleiben ohne Farbe.</dd>
+    <dt>Erste gezeigte Zeile, gezeigte Zeilen</dt><dd>Wählen den Ausschnitt, denn manche Blätter sind sehr lang. Ein Klick in die Kurve der Zahlen
+      springt auch hier zur Zeile.</dd>
   </dl>
-  <p>Drehen, verschieben und zoomen kannst du den Stapel wie den Turm. »Von oben« legt die Blätter genau übereinander. Eine vorgegebene erste Zeile änderst du im einzelnen Blatt oder mit »Zufällig«, die schmaleren Blätter übernehmen ihren Anfang von links.</p>
+  <p>Drehen, verschieben und zoomen kannst du den Stapel wie den Turm. »Von oben« legt die Blätter genau übereinander. Eine vorgegebene erste Zeile
+    änderst du im einzelnen Blatt oder mit »Zufällig«, die schmaleren Blätter übernehmen ihren Anfang von links.</p>
 
   <h3>Eintauchen</h3>
   <p>Hier kannst du zum Kern des Spiels vordringen, in drei Stationen. Zu jeder gehören eine Beobachtung, die sich nachrechnen lässt, und ein Gedanke dazu.</p>
   <dl>
-    <dt>Der Kern</dt><dd>Das Muster wächst ohne rechten Rand. Die App malt schräg: auf jeder Diagonale von oben immer 1 Kästchen runter und 2 nach links. So sind bei jedem Kästchen alle Nachbarn entschieden, auf die es ankommt, und es entsteht dasselbe wie Zeile für Zeile. Das geht auch auf Papier, und eine Spaltenzahl brauchst du dafür nicht. »Takt von 15 Zeilen« unterlegt die Abschnitte, die sich wiederholen.</dd>
-    <dt>Die Grenze</dt><dd>Verschiebe die Linie mit Maus oder Finger oder mit dem Regler »Grenze nach Spalte«. Links davon wird nach den gewöhnlichen Regeln gespielt. Rot ist alles, was vom Kern abweicht. Rechts und unterhalb siehst du blass, wie der Kern ohne Grenze weiterginge.</dd>
-    <dt>Der Weg zurück</dt><dd>Wähle links eine Zeile des Spiels. Daneben stehen alle Zeilen, auf die sie folgen könnte. Klickst du eine davon an, gehst du einen Schritt zurück und siehst wiederum deren Vorgänger. »Zufällig hinauf« wählt für dich. Mitgezählt werden alle Zeilen, die nach irgendeiner ersten Zeile vorkommen können.</dd>
+    <dt>Der Kern</dt><dd>Das Muster wächst ohne rechten Rand. Die App malt schräg: auf jeder Diagonale von oben immer 1 Kästchen runter und 2 nach
+      links. So sind bei jedem Kästchen alle Nachbarn entschieden, auf die es ankommt, und es entsteht dasselbe wie Zeile für Zeile. Das geht auch auf
+      Papier, und eine Spaltenzahl brauchst du dafür nicht. »Takt von 15 Zeilen« unterlegt die Abschnitte, die sich wiederholen.</dd>
+    <dt>Die Grenze</dt><dd>Verschiebe die Linie mit Maus oder Finger oder mit dem Regler »Grenze nach Spalte«. Links davon wird nach den gewöhnlichen
+      Regeln gespielt. Rot ist alles, was vom Kern abweicht. Rechts und unterhalb siehst du blass, wie der Kern ohne Grenze weiterginge.</dd>
+    <dt>Der Weg zurück</dt><dd>Wähle links eine Zeile des Spiels. Daneben stehen alle Zeilen, auf die sie folgen könnte. Klickst du eine davon an,
+      gehst du einen Schritt zurück und siehst wiederum deren Vorgänger. »Zufällig hinauf« wählt für dich. Mitgezählt werden alle Zeilen, die nach
+      irgendeiner ersten Zeile vorkommen können.</dd>
   </dl>
 
   <h2 id="drei" tabindex="-1">Der Turm: LISA in drei Dimensionen</h2>
-  <p>Unter »Spielfeld« wechselst du zwischen »Blatt« und »Turm«. Dein Blatt bleibt dabei liegen. Beim Turm liegt über jeder fertigen Schicht Karopapier die nächste. Spalten und Reihen einer Schicht stehen fest, die Anzahl der Schichten ist offen.</p>
+  <p>Unter »Spielfeld« wechselst du zwischen »Blatt« und »Turm«. Dein Blatt bleibt dabei liegen. Beim Turm liegt über jeder fertigen Schicht Karopapier
+    die nächste. Spalten und Reihen einer Schicht stehen fest, die Anzahl der Schichten ist offen.</p>
   <h3>Regeln im Turm</h3>
   <ul>
-    <li><b>Nachbarn</b> sind alle Kästchen, die sich an einer Fläche, einer Kante oder einer Ecke berühren. Das sind bis zu 26: 8 in derselben Schicht, 9 darunter und 9 darüber.</li>
+    <li><b>Nachbarn</b> sind alle Kästchen, die sich an einer Fläche, einer Kante oder einer Ecke berühren. Das sind bis zu 26: 8 in derselben Schicht,
+      9 darunter und 9 darüber.</li>
     <li>Ein Kreis wird <b>ab 9 Verbindungen</b> ausgefüllt. Beim Erforschen kannst du diese Schwelle ändern.</li>
-    <li>Jede Schicht wird wie eine Buchseite gelesen, die Schichten kommen von unten nach oben an die Reihe. Wie auf dem Blatt bleibt ein Kästchen leer, wenn ein Nachbar ausgefüllt ist. Sonst bekommt es einen Kreis.</li>
-    <li>Schluss ist, sobald eine Schicht vollständig leer bleibt oder das Muster sich wiederholt. Die Nummern der wiederkehrenden Schichten sind dann gelb hinterlegt.</li>
+    <li>Jede Schicht wird wie eine Buchseite gelesen, die Schichten kommen von unten nach oben an die Reihe. Wie auf dem Blatt bleibt ein Kästchen
+      leer, wenn ein Nachbar ausgefüllt ist. Sonst bekommt es einen Kreis.</li>
+    <li>Schluss ist, sobald eine Schicht vollständig leer bleibt oder das Muster sich wiederholt. Die Nummern der wiederkehrenden Schichten sind dann
+      gelb hinterlegt.</li>
   </ul>
   <p>Große Schichten können sehr hohe Türme ergeben. Nach 100 000 Schichten hört die App auf.</p>
   <h3>Zuschauen und Erforschen</h3>
-  <p>Beim <b>Zuschauen</b> wächst der Turm Kästchen für Kästchen, immer mit der Schwelle 9. Beim <b>Erforschen</b> steht er sofort fertig da, und du siehst zuerst seinen Anfang. Dein Turm vom Zuschauen wird so lange beiseitegelegt.</p>
+  <p>Beim <b>Zuschauen</b> wächst der Turm Kästchen für Kästchen, immer mit der Schwelle 9. Beim <b>Erforschen</b> steht er sofort fertig da, und du
+    siehst zuerst seinen Anfang. Dein Turm vom Zuschauen wird so lange beiseitegelegt.</p>
   <ul>
-    <li><b>Ein Kreis wird ausgefüllt ab …</b> ändert die Schwelle von 1 bis 26 Verbindungen. Daneben steht, in welcher Schicht Schluss ist und wie viele Schichten der wiederkehrende Block hat. »leer« heißt, dass eine Schicht leer bleibt, »offen«, dass nach 100 000 Schichten noch kein Ende gefunden ist.</li>
+    <li><b>Ein Kreis wird ausgefüllt ab …</b> ändert die Schwelle von 1 bis 26 Verbindungen. Daneben steht, in welcher Schicht Schluss ist und wie
+      viele Schichten der wiederkehrende Block hat. »leer« heißt, dass eine Schicht leer bleibt, »offen«, dass nach 100 000 Schichten noch kein Ende
+      gefunden ist.</li>
     <li><b>Von vorn wachsen lassen</b> zeigt mit der gewählten Schwelle, wie der Turm entsteht. »Bis zum Ende« springt wieder zum fertigen Turm.</li>
-    <li><b>Wie entwickeln sich die Zahlen?</b> zeigt die Zahl jeder Schicht als Punkt, unten die 0, oben die größte mögliche Zahl. Der wiederkehrende Block ist gelb. Ein Klick springt zu dieser Schicht. Bei sehr hohen Türmen ist nur ein Teil der Punkte eingezeichnet.</li>
-    <li><b>Welche Grundfläche wächst wie hoch?</b> vergleicht alle Grundflächen bis 10 × 10 für die gewählte Schwelle. Ein Klick auf ein Feld öffnet den Turm. Große Flächen brauchen etwas Rechenzeit und erscheinen nach und nach.</li>
+    <li><b>Wie entwickeln sich die Zahlen?</b> zeigt die Zahl jeder Schicht als Punkt, unten die 0, oben die größte mögliche Zahl. Der wiederkehrende
+      Block ist gelb. Ein Klick springt zu dieser Schicht. Bei sehr hohen Türmen ist nur ein Teil der Punkte eingezeichnet.</li>
+    <li><b>Welche Grundfläche wächst wie hoch?</b> vergleicht alle Grundflächen bis 10 × 10 für die gewählte Schwelle. Ein Klick auf ein Feld öffnet
+      den Turm. Große Flächen brauchen etwas Rechenzeit und erscheinen nach und nach.</li>
   </ul>
   <h3>Papier und Kugeln</h3>
   <p>Unter »Darstellung« wählst du, wie der Turm aussieht. Turm, Blickwinkel und Zoom bleiben beim Umschalten gleich.</p>
   <ul>
     <li><b>Papier</b> zeigt jede Schicht als Blatt Karopapier mit Tintenkreisen. So siehst du am besten, wie der Turm Schicht für Schicht entsteht.</li>
-    <li><b>Kugeln</b> zeigt den Turm als einen Körper, ähnlich einem Molekülmodell. Blaue Kugeln sind ausgefüllte Kreise, helle sind offene, die Stäbe sind die Verbindungen. Beide sind leicht ungleichmäßig, wie von Hand geformt. Hohlräume und Zusammenhänge über mehrere Schichten fallen hier eher auf.</li>
+    <li><b>Kugeln</b> zeigt den Turm als einen Körper, ähnlich einem Molekülmodell. Blaue Kugeln sind ausgefüllte Kreise, helle sind offene, die Stäbe
+      sind die Verbindungen. Beide sind leicht ungleichmäßig, wie von Hand geformt. Hohlräume und Zusammenhänge über mehrere Schichten fallen hier eher
+      auf.</li>
   </ul>
   <h3>Drehen, verschieben, zoomen</h3>
   <ul>
@@ -600,117 +739,115 @@ dialog::backdrop{background:#0008}
   </dl>
 
   <h2 id="einstellungen" tabindex="-1">Einstellungen</h2>
-  <p>Auf kleinen Bildschirmen öffnest du sie unten mit dem Knopf »Einstellungen«.</p>
+  <p>Die Einstellungen sind in Gruppen geordnet: »Spiel«, »Ansicht« sowie »Speichern und zurücksetzen«. Jede Gruppe lässt sich auf- und zuklappen,
+    und die App merkt sich das. Auf kleinen Bildschirmen öffnest du die Einstellungen unten mit dem Knopf »Einstellungen«.</p>
   <dl>
     <dt>Beginn</dt>
-    <dd>»Einfach beginnen« folgt von Anfang an den Regeln, die erste Zeile ist dann voller Kreise. Bei »Erste Zeile vorgeben« bestimmst du selbst, welche Kästchen der ersten Zeile einen Kreis haben: durch Anklicken oder mit »Zufällig«. »Zeile übernehmen« startet das Spiel, ab Zeile 2 gelten die Regeln. Beim Erforschen kannst du die erste Zeile jederzeit ändern.</dd>
+    <dd>»Einfach beginnen« folgt von Anfang an den Regeln, die erste Zeile ist dann voller Kreise. Bei »Erste Zeile vorgeben« bestimmst du selbst,
+      welche Kästchen der ersten Zeile einen Kreis haben: durch Anklicken oder mit »Zufällig«. »Zeile übernehmen« startet das Spiel, ab Zeile 2 gelten
+      die Regeln. Beim Erforschen kannst du die erste Zeile jederzeit ändern.</dd>
     <dt>Spalten</dt>
-    <dd>Die Breite des Spielfelds, auf dem Blatt von 1 bis 60, beim Turm von 1 bis 10. Auf kleinen Bildschirmen sind die Kästchen bei weniger Spalten größer und leichter zu treffen. Beim Turm kommen 1 bis 10 Reihen dazu, jede Änderung beginnt dort einen neuen Turm. Hast du auf dem Blatt schon selbst gemalt, gelten eine neue Breite und ein neuer Beginn erst ab dem nächsten neuen Blatt.</dd>
+    <dd>Die Breite des Spielfelds, auf dem Blatt von 1 bis 60, beim Turm von 1 bis 10. Auf kleinen Bildschirmen sind die Kästchen bei weniger Spalten
+      größer und leichter zu treffen. Beim Turm kommen 1 bis 10 Reihen dazu, jede Änderung beginnt dort einen neuen Turm. Hast du auf dem Blatt schon
+      selbst gemalt, gelten eine neue Breite und ein neuer Beginn erst ab dem nächsten neuen Blatt.</dd>
     <dt>Tempo</dt>
-    <dd>Wie viele Kästchen die App beim Zuschauen pro Sekunde bearbeitet. Du kannst es auch ändern, während sie malt.</dd>
+    <dd>Wie viele Kästchen die App beim Zuschauen pro Sekunde bearbeitet. Du kannst es auch ändern, während sie malt. Der Regler
+      steht unter den Spielknöpfen, auf kleinen Bildschirmen ganz oben in den Einstellungen.</dd>
     <dt>Farbschema</dt>
     <dd>Hell wie Papier oder dunkel wie eine Tafel. Die App merkt sich deine Wahl. Gespeicherte Bilder sind immer hell.</dd>
     <dt>Offene Kreise</dt>
-    <dd>Ohne Häkchen zeigt das Blatt beim Zuschauen und Erforschen nur die ausgefüllten Kreise und ihre Verbindungen untereinander. Am Spiel und an den Zahlen ändert sich nichts. Eine erste Zeile, die du gerade vorgibst, bleibt vollständig sichtbar. Beim Turm findest du das Häkchen unter »Blick ins Innere«.</dd>
+    <dd>Ohne Häkchen zeigt das Blatt beim Zuschauen und Erforschen nur die ausgefüllten Kreise und ihre Verbindungen untereinander. Am Spiel und an den
+      Zahlen ändert sich nichts. Eine erste Zeile, die du gerade vorgibst, bleibt vollständig sichtbar. Beim Turm findest du das Häkchen unter »Blick
+      ins Innere«.</dd>
     <dt>Fehler anmerken</dt>
-    <dd>Bei »Sofort« wird ein falscher Zug rot umkringelt und begründet, aber nicht übernommen. Bei »Erst, wenn ich prüfe« malst du ungestört weiter wie auf Papier. »Fehler prüfen« umkringelt dann alle Fehler, und »Zurück zum ersten Fehler« radiert bis dorthin.</dd>
+    <dd>Bei »Sofort« wird ein falscher Zug rot umkringelt und begründet, aber nicht übernommen. Bei »Erst, wenn ich prüfe« malst du ungestört weiter
+      wie auf Papier. »Fehler prüfen« umkringelt dann alle Fehler, und »Zurück zum ersten Fehler« radiert bis dorthin.</dd>
     <dt>Wiederholung weiterzeichnen</dt>
     <dd>Hängt den wiederkehrenden Block noch einmal an. Klammern am rechten Rand zeigen, wo ein Durchlauf beginnt und endet.</dd>
   </dl>
 
   <h2 id="zahlen" tabindex="-1">Die Zahlen neben den Zeilen</h2>
-  <p>Jede fertige Zeile lässt sich als Binärzahl lesen: Ein Kreis ist eine 1, egal ob offen oder ausgefüllt, ein leeres Kästchen ist eine 0. Gezählt wird wie gespielt, von links nach rechts: Das linke Kästchen zählt 1, das nächste 2, dann 4, 8, 16 und so weiter. Die dritte Zeile bei 7 Spalten lautet 1000010, das ergibt 1 + 32 = 33.</p>
+  <p>Jede fertige Zeile lässt sich als Binärzahl lesen: Ein Kreis ist eine 1, egal ob offen oder ausgefüllt, ein leeres Kästchen ist eine 0. Gezählt
+    wird wie gespielt, von links nach rechts: Das linke Kästchen zählt 1, das nächste 2, dann 4, 8, 16 und so weiter. Die dritte Zeile bei 7 Spalten
+    lautet 1000010, das ergibt 1 + 32 = 33.</p>
   <p>Gewöhnliche Binärzahlen liest man andersherum, dort steht die 1 ganz rechts. Hier behält dafür jede Spalte ihren Wert, egal wie breit das Blatt ist.</p>
   <p>Beim Turm gilt dasselbe für eine ganze Schicht, gezählt Reihe für Reihe von oben links nach unten rechts.</p>
   <h3>Zweierzahl und Dreierzahl</h3>
-  <p>Auf dem Blatt kannst du unter »Zahl neben jeder Zeile« auch die Dreierzahl wählen. Sie unterscheidet offene und ausgefüllte Kreise: Leer ist 0, offen ist 1, ausgefüllt ist 2. Das linke Kästchen zählt 1, jedes weitere das Dreifache, also 3, 9, 27 und so weiter. Die erste Zeile bei 5 Spalten ist am Ende offen, dreimal ausgefüllt, offen, das ergibt 1 + 2·3 + 2·9 + 2·27 + 81 = 160.</p>
-  <p>Ein offener Kreis kann noch durch die nächste Zeile ausgefüllt werden. Solange das möglich ist, steht die Dreierzahl blass da. Auch die Kurve beim Erforschen zeigt die gewählte Zahl.</p>
-  <p>Zwei Zeilen mit derselben Zahl können trotzdem verschieden weitergehen, und das gilt für beide Arten. Entscheidend ist, wie viele Verbindungen die Kreise direkt nach dem letzten Kästchen der Zeile haben. Bei 5 Spalten haben die Zeilen 1 und 4 beide die Dreierzahl 160, aber die Zeilen 2 und 5 sind verschieden.</p>
+  <p>Auf dem Blatt kannst du unter »Zahl neben jeder Zeile« auch die Dreierzahl wählen. Sie unterscheidet offene und ausgefüllte Kreise: Leer ist 0,
+    offen ist 1, ausgefüllt ist 2. Das linke Kästchen zählt 1, jedes weitere das Dreifache, also 3, 9, 27 und so weiter. Die erste Zeile bei 5 Spalten
+    ist am Ende offen, dreimal ausgefüllt, offen, das ergibt 1 + 2·3 + 2·9 + 2·27 + 81 = 160.</p>
+  <p>Ein offener Kreis kann noch durch die nächste Zeile ausgefüllt werden. Solange das möglich ist, steht die Dreierzahl blass da. Auch die Kurve beim
+    Erforschen zeigt die gewählte Zahl.</p>
+  <p>Zwei Zeilen mit derselben Zahl können trotzdem verschieden weitergehen, und das gilt für beide Arten. Entscheidend ist, wie viele Verbindungen die
+    Kreise direkt nach dem letzten Kästchen der Zeile haben. Bei 5 Spalten haben die Zeilen 1 und 4 beide die Dreierzahl 160, aber die Zeilen 2 und 5
+    sind verschieden.</p>
 
   <h2 id="aufbewahren" tabindex="-1">Aufbewahren</h2>
   <p>Die Knöpfe dafür findest du unter »Speichern und zurücksetzen«.</p>
-  <p>Die App merkt sich dein Blatt und deinen Turm automatisch in diesem Browser. Die Sicherung kann verloren gehen, wenn du die Websitedaten löschst oder die HTML-Datei verschiebst.</p>
+  <p>Die App merkt sich dein Blatt und deinen Turm automatisch in diesem Browser. Die Sicherung kann verloren gehen, wenn du die Websitedaten löschst
+    oder die HTML-Datei verschiebst.</p>
   <dl>
     <dt>Speichern und Öffnen</dt>
-    <dd>Sichert das Blatt oder den Turm als Datei, die du später wieder öffnen kannst, auch auf einem anderen Gerät. Beim Turm gehören auch Darstellung, Blickwinkel und Schwelle dazu. Beim Öffnen erkennt die App selbst, ob es ein Blatt oder ein Turm ist.</dd>
+    <dd>Sichert das Blatt oder den Turm als Datei, die du später wieder öffnen kannst, auch auf einem anderen Gerät. Beim Turm gehören auch
+      Darstellung, Blickwinkel und Schwelle dazu. Beim Öffnen erkennt die App selbst, ob es ein Blatt oder ein Turm ist.</dd>
     <dt>Als Bild speichern</dt>
-    <dd>Speichert das ganze Muster samt Karopapier als SVG-Datei, die in jeder Größe scharf bleibt. Ausgeblendete Kreise fehlen auch im Bild. Beim Turm und bei übereinanderliegenden Blättern zeigt es genau die Darstellung, den Ausschnitt und den Blickwinkel, den du gerade siehst.</dd>
+    <dd>Speichert das ganze Muster samt Karopapier als SVG-Datei, die in jeder Größe scharf bleibt. Ausgeblendete Kreise fehlen auch im Bild. Beim Turm
+      und bei übereinanderliegenden Blättern zeigt es genau die Darstellung, den Ausschnitt und den Blickwinkel, den du gerade siehst.</dd>
     <dt>Voriges Blatt oder vorigen Turm zurückholen</dt>
     <dd>Erscheint, nachdem ein neues Blatt oder ein neuer Turm das bisherige Spiel ersetzt hat, bis du dort weitermachst.</dd>
     <dt>Alles zurücksetzen</dt>
-    <dd>Stellt alle Einstellungen von Blatt und Turm auf den Anfang zurück und beginnt beide neu. Gespeicherte Dateien bleiben erhalten. Was du nicht gespeichert hast, ist danach weg.</dd>
+    <dd>Stellt alle Einstellungen von Blatt und Turm auf den Anfang zurück und beginnt beide neu. Gespeicherte Dateien bleiben erhalten. Was du nicht
+      gespeichert hast, ist danach weg.</dd>
   </dl>
-  <p class="rechte">© 2026–2027 <a href="https://andreas.apfelfreunde.de/" target="_blank" rel="author noopener">Andreas Harder-Matern</a>. Bestimmte Rechte vorbehalten.<br>Programmcode: <a href="https://opensource.org/license/mit" target="_blank" rel="license noopener">MIT-Lizenz</a>, alles andere: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a><span class="version"></span><span class="impressum"><a href="https://apfelfreunde.de/impressum/" target="_blank" rel="noopener">Impressum</a></span></p>
+  <p class="rechte">© 2026–2027 <a href="https://andreas.apfelfreunde.de/" target="_blank" rel="author noopener">Andreas Harder-Matern</a>. Bestimmte
+    Rechte vorbehalten.<br>Programmcode: <a href="https://opensource.org/license/mit" target="_blank" rel="license noopener">MIT-Lizenz</a>, alles
+    andere:
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a><span class="version"></span><span class="impressum"><a href="https://apfelfreunde.de/impressum/" target="_blank" rel="noopener">Impressum</a></span></p>
 </div>
 </dialog>
 
 <script>
-for (const e of document.querySelectorAll(".version"))
-  e.textContent = `Version ${VERSION} · ${new Date(STAND + "T12:00").toLocaleDateString("de-DE", {day: "numeric", month: "long", year: "numeric"})}`;
-
 "use strict";
-const ORIGINAL = 3;
-const SCHRIFT = "'skolar-sans-latin','Seravek','Gill Sans Nova',Ubuntu,Calibri,'DejaVu Sans','Source Sans Pro',sans-serif";
-let schwelle = ORIGINAL;     // ab so vielen Verbindungen wird ein Kreis ausgefüllt
-const MAX_ZEILEN = 20000;    // Notbremse für »Bis zum Ende«
+/* Aufbau dieser Datei
+   HTML und CSS: Farben und Bausteine oben im <style>, danach Seitenleiste (#rand), Spielfelder (main) und Anleitung (dialog).
+   Programm, in dieser Reihenfolge:
+     Grundlagen                 kleine Helfer, die überall gebraucht werden
+     Spielregel auf dem Blatt   die Regel, ein ganzes Spiel, Zahlen neben den Zeilen
+     Handschrift                leicht unregelmäßige Kreise und Linien
+     Dateien speichern          Herunterladen, Bilder immer hell
+     Blatt                      Zuschauen, Selbst malen und Erforschen
+     3D-Ansicht                 Drehen, Schieben, Zoomen und SVG-Ausgabe für Turm und Stapel
+     Turm, Stapel, Kern         die weiteren Spielfelder; »Kern« heißt in der App »Eintauchen«
+     Anleitung und Rahmen       Bilder der Anleitung, Wechsel des Spielfelds, Einstellungen, Hell und dunkel, Start */
+
+/* ---------- Grundlagen ---------- */
 const $ = id => document.getElementById(id);
+const gruppe = name => document.getElementsByName(name);             // alle Auswahlknöpfe einer Gruppe
 const wahl = name => document.querySelector(`input[name=${name}]:checked`).value;
+const waehle = (name, wert) => document.querySelector(`input[name=${name}][value="${wert}"]`).checked = true;
+const klemme = (x, von, bis) => Math.max(von, Math.min(bis, x));
+const kurz = x => Math.round(x * 10) / 10;
+const TEMPO = [1, 2, 4, 8, 15, 30, 60, 120, 250, 600, 1500];
+const anzahl = (z, eins, viele) => `${z} ${z === 1 ? eins : viele}`;
+const SCHRIFT = "'skolar-sans-latin','Seravek','Gill Sans Nova',Ubuntu,Calibri,'DejaVu Sans','Source Sans Pro',sans-serif";
+const farbe = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();      // zum Beispiel farbe("--tinte")
+const schmal = () => innerWidth <= 760;      // wie in der Media Query oben
+const gegliedert = zahl => String(zahl).replace(/\B(?=(\d{3})+$)/g, "\u202f");
+const NS = "http://www.w3.org/2000/svg";
+function el(name, attr, eltern) {
+  const e = document.createElementNS(NS, name);
+  for (const a in attr) e.setAttribute(a, attr[a]);
+  if (eltern) eltern.append(e);
+  return e;
+}
 
-/* ---------- Spiel ---------- */
-let n, feld, pos, fehler, muster, gesehen, ende, aktionen, vorgabe, setzen;
-let voriges = null;          // zuletzt ersetztes Blatt, bis auf dem neuen gemalt wird
-
-function neuesSpiel() {
-  n = +$("breite").value;
-  feld = [];                 // feld[z][s]: 1 = Kreis, 0 = leer, undefined = noch offen
-  pos = 0;                   // Nummer des nächsten Kästchens in Leserichtung
-  fehler = new Set();        // Kästchen, die gegen die Regel entschieden wurden
-  muster = [];               // Zustand jeder Zeile direkt nach ihrem letzten Kästchen
-  gesehen = new Map();
-  ende = null;
-  aktionen = [];             // Positionen vor jeder Aktion, fürs Radieren
-  vorgabe = wahl("beginn") === "vorgabe";
-  setzen = vorgabe;          // erste Zeile wird gerade vorgegeben
-  if (setzen) feld[0] = Array(n).fill(0);
-}
-const istKreis = (z, s) => !!(feld[z] && feld[z][s]);
-function nachbarn(z, s) {
-  const liste = [];
-  for (let dz = -1; dz <= 1; dz++) for (let ds = -1; ds <= 1; ds++)
-    if ((dz || ds) && istKreis(z + dz, s + ds)) liste.push([z + dz, s + ds]);
-  return liste;
-}
-const verbindungen = (z, s) => nachbarn(z, s).length;
-const istVoll = (z, s) => istKreis(z, s) && verbindungen(z, s) >= schwelle;
-const vollerNachbar = (z, s) => nachbarn(z, s).find(([a, b]) => istVoll(a, b));
-const regel = () => vollerNachbar(Math.floor(pos / n), pos % n) ? 0 : 1;
-
-function setze(wert) {
-  const z = Math.floor(pos / n), s = pos % n;
-  voriges = null;
-  if (wert !== regel()) fehler.add(pos);
-  (feld[z] ||= [])[s] = wert;
-  pos++;
-  if (s === n - 1) zeileFertig(z);
-}
-function zeileFertig(z) {
-  const m = feld[z].map((w, s) => w ? Math.min(verbindungen(z, s), schwelle) : "-").join("");
-  muster[z] = m;
-  if (ende) return;
-  if (!feld[z].includes(1)) ende = {art: "leer", zeile: z};
-  else if (gesehen.has(m)) ende = {art: "wiederholung", von: gesehen.get(m), zeile: z};
-  else gesehen.set(m, z);
-}
-function zurueckAuf(ziel) {
-  const z = Math.floor(ziel / n);
-  for (let i = z; i < muster.length; i++) if (gesehen.get(muster[i]) === i) gesehen.delete(muster[i]);
-  muster.length = Math.min(muster.length, z);
-  feld.length = Math.min(feld.length, z + 1);
-  if (feld[z]) feld[z].length = Math.min(feld[z].length, ziel % n);
-  for (const f of fehler) if (f >= ziel) fehler.delete(f);
-  if (ende && ende.zeile >= z) ende = null;
-  pos = ziel;
-}
+/* ---------- Spielregel auf dem Blatt ---------- */
+const ORIGINAL = 3;          // ab so vielen Verbindungen wird ein Kreis ausgefüllt, beim Erforschen änderbar
+const MAX_ZEILEN = 20000;    // Notbremse für »Bis zum Ende«
+const NACHBARN = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];      // Abstand in Zeilen und Spalten
+const FRUEHERE = [[0, -1], [-1, -1], [-1, 0], [-1, 1]];                                       // davon schon vorher an der Reihe
+// Verbindungen des Kreises in (z, s); kreis(z, s) sagt, ob dort ein Kreis ist
+const zaehleVerbindungen = (kreis, z, s) => NACHBARN.reduce((v, [dz, ds]) => v + (kreis(z + dz, s + ds) ? 1 : 0), 0);
 
 // Die Regel in schnell, ohne Einzelschritte. Eine Zeile ist ein Int8Array mit den Verbindungen je Kästchen, -1 = leer, links und rechts ein leeres Kästchen Rand.
 // Zählt auch die neuen Verbindungen in der Zeile davor mit.
@@ -740,30 +877,16 @@ function spiele(n, schwelle, erste) {      // ein ganzes Spiel bis zum Ende: fü
   }
   return {feld, ende: null};
 }
-
-/* ---------- Zeichnung ---------- */
-const LINKS = 2;
-const schmal = () => innerWidth <= 760;      // wie in der Media Query oben
-let rechts, zahlEnde;        // Platz rechts vom Spielfeld und rechte Kante der Zahlen, in Kästchen
+const block = e => !e || e.art === "leer" ? 0 : e.zeile - e.von;
+const schlussText = e => !e ? "kein Ende gefunden" : `Schluss in Zeile ${e.zeile + 1}, ` +
+  (e.art === "leer" ? "sie bleibt leer" : block(e) === 1 ? "eine Zeile wiederholt sich" : `${block(e)} Zeilen wiederholen sich`);
 // Zeile als Binärzahl: Kreis = 1, leer = 0. Das linke Kästchen zählt 1, jedes weitere nach rechts doppelt so viel,
 // damit jede Spalte bei jeder Breite denselben Wert behält. Auch für die Schichten des Turms.
 // BigInt, weil ab 54 Spalten gewöhnliche Zahlen nicht mehr genau sind.
 const zeilenzahl = zeile => BigInt("0b" + [...zeile].reverse().join(""));
-// Auf dem Blatt wahlweise als Dreierzahl: leer = 0, offen = 1, ausgefüllt = 2, jedes weitere Kästchen zählt das Dreifache.
-// Sie steht erst fest, wenn kein Kreis der Zeile mehr ausgefüllt werden kann.
-const basis = () => +wahl("zahl");
-const blattzahl = z => basis() === 2 ? zeilenzahl(feld[z]) : feld[z].reduceRight((summe, w, s) => summe * 3n + (w ? istVoll(z, s) ? 2n : 1n : 0n), 0n);
-const zahlSteht = z => basis() === 2 || feld[z + 1]?.length === n || feld[z].every((w, s) => !w || istVoll(z, s));
-const gegliedert = zahl => String(zahl).replace(/\B(?=(\d{3})+$)/g, "\u202f");
-let k, svg, gUnten, gZeilen, gOben, umriss, zeilen, zeigeFehler = false, abgelehnt = null;
-const NS = "http://www.w3.org/2000/svg";
-function el(name, attr, eltern) {
-  const e = document.createElementNS(NS, name);
-  for (const a in attr) e.setAttribute(a, attr[a]);
-  if (eltern) eltern.append(e);
-  return e;
-}
-/* Handschrift: Jeder Kreis, jede Kugel und jede Verbindung weicht immer gleich ein wenig ab.
+
+/* ---------- Handschrift ---------- */
+/* Jeder Kreis, jede Kugel und jede Verbindung weicht immer gleich ein wenig ab.
    Blatt, Papier-Turm und Kugeln benutzen dieselben Werte. Ein Kreis heißt hier (i, h): Kästchen i in Zeile oder Schicht h. */
 const HAND = {ort: .07, groesse: .09, form: .07, umriss: .07, bogen: .09, dicke: .4};      // Spannweiten, 0 = vollkommen gleichmäßig
 const LAUNE = Float32Array.from({length: 4096}, (_, i) => { const x = Math.sin(i * 127.1 + 2555.4) * 43758.5453; return x - Math.floor(x) - .5; });
@@ -804,484 +927,8 @@ function linieDazu(linien, z, s, z2, s2, nr = stabNr(s, (z - z2) * 3 + s2 - s + 
   linien[dickeNr(nr, h)] += `M${f(ax)} ${f(ay)}Q${f((ax + bx) / 2 + laune(nr, h, 4) * HAND.bogen)} ${f((ay + by) / 2 + laune(nr, h, 5) * HAND.bogen)} ${f(bx)} ${f(by)}`;
 }
 const linienKlasse = d => ("linie " + DICKEN[d]).trim();
-// Offene Kreise lassen sich ausblenden, aber nie beim Selbstmalen oder in einer Zeile, die man gerade vorgibt
-const zeigtKreis = (z, s) => istKreis(z, s) && ($("offeneKreise").checked || selbst() || setzen || (z === 0 && vorgabe && forscht()) || istVoll(z, s));
-function maleZeile(z) {
-  if (z < 0 || !feld[z]) return;
-  let e = zeilen[z];
-  if (!e) {
-    const g = el("g", {}, gZeilen);
-    e = zeilen[z] = {g, linien: DICKEN.map((_, d) => el("path", {class: linienKlasse(d)}, g)), offen: el("path", {class: "offen"}, g), voll: el("path", {class: "voll"}, g)};
-    if (z === 0 || (z + 1) % 5 === 0) {
-      const t = el("text", {class: "nr", x: -.35, y: z + .5 + 4.5 / k, "font-size": 13 / k}, g);
-      t.textContent = z + 1;
-    }
-    e.zahl = el("text", {class: "zahl", x: zahlEnde, y: z + .5 + 4.5 / k, "font-size": 13 / k}, g);
-  }
-  const linien = DICKEN.map(() => "");
-  let offen = "", voll = "";
-  for (let s = 0; s < n; s++) {
-    if (!zeigtKreis(z, s)) continue;
-    if (istVoll(z, s)) voll += kreisPfad(z, s); else offen += kreisPfad(z, s);
-    for (const [a, b] of [[z, s - 1], [z - 1, s - 1], [z - 1, s], [z - 1, s + 1]])
-      if (zeigtKreis(a, b)) linieDazu(linien, z, s, a, b);
-  }
-  e.linien.forEach((l, d) => l.setAttribute("d", linien[d])); e.offen.setAttribute("d", offen); e.voll.setAttribute("d", voll);
-  const ganz = feld[z].length === n;
-  e.zahl.textContent = ganz ? gegliedert(blattzahl(z)) : "";
-  e.zahl.classList.toggle("vorlaeufig", ganz && !zahlSteht(z));
-}
-function maleAb(z) {         // alles ab Zeile z neu zeichnen, Überzähliges entfernen
-  while (zeilen.length > feld.length) zeilen.pop()?.g.remove();
-  for (let i = Math.max(0, z); i < feld.length; i++) maleZeile(i);
-}
-function rotKringel(p) {
-  const x = p % n + .5, y = Math.floor(p / n) + .5;
-  el("path", {class: "fehler", d: `M${x - .4} ${y - .2}C${x - .1} ${y - .62} ${x + .5} ${y - .45} ${x + .46} ${y + .05}S${x - .1} ${y + .6} ${x - .4} ${y + .3}S${x - .45} ${y - .3} ${x + .1} ${y - .5}`}, gOben);
-}
-function maleRahmen() {
-  const letzte = Math.max(feld.length, Math.floor(pos / n) + (ende ? 0 : 1));
-  const hoehe = Math.max(letzte + 2, 8);
-  svg.setAttribute("viewBox", `${-LINKS} -1 ${n + LINKS + rechts} ${hoehe + 1}`);
-  svg.setAttribute("width", (n + LINKS + rechts) * k);
-  svg.setAttribute("height", (hoehe + 1) * k);
-  umriss.setAttribute("d", `M0 ${letzte + .6}V0H${n}V${letzte + .6}`);
-  gUnten.replaceChildren(); gOben.replaceChildren();
-  if (ende) {
-    const klammer = (a, b) => el("path", {class: "klammer", d: `M${zahlEnde + .3} ${a + .15}h.35V${b + .85}h-.35`}, gOben);
-    if (ende.art === "leer") {
-      el("rect", {class: "block", x: 0, y: ende.zeile, width: n, height: 1}, gUnten);
-      klammer(ende.zeile, ende.zeile);
-    } else {
-      const laenge = ende.zeile - ende.von;
-      el("rect", {class: "block", x: 0, y: ende.von, width: n, height: laenge}, gUnten);
-      for (let a = ende.von; a + laenge <= Math.floor(pos / n); a += laenge) klammer(a, a + laenge - 1);
-    }
-  } else if (!setzen) el("rect", {class: "jetzt", x: pos % n, y: Math.floor(pos / n), width: 1, height: 1}, gUnten);
-  if (zeigeFehler || sofort()) fehler.forEach(rotKringel);
-  if (abgelehnt !== null) rotKringel(abgelehnt);
-}
-function neueZeichnung() {
-  const platz = $("blatt").clientWidth;
-  const stellen = String(BigInt(basis()) ** BigInt(n) - 1n).length;
-  const zahlBreite = stellen * 7 + Math.floor((stellen - 1) / 3) * 4;   // in Pixeln bei Schriftgröße 13
-  if (schmal()) for (k = 28; k > 16 && (n + LINKS + Math.ceil(1.5 + zahlBreite / k)) * k > platz;) k--;
-  else k = Math.max(12, Math.min(28, Math.floor((platz - zahlBreite) / (n + LINKS + 4))));
-  zahlEnde = n + .5 + zahlBreite / k;
-  rechts = Math.ceil(zahlEnde - n + 1);
-  document.documentElement.style.setProperty("--k", k + "px");
-  svg = el("svg", {role: "img"});
-  gUnten = el("g", {}, svg); gZeilen = el("g", {}, svg); umriss = el("path", {class: "umriss"}, svg); gOben = el("g", {}, svg);
-  zeilen = [];
-  $("blatt").replaceChildren(svg);
-  svg.addEventListener("click", klick);
-  if (forscht()) { maleRahmen(); maleSichtbare(); } else { maleAb(0); maleRahmen(); }
-}
-function maleSichtbare() {   // beim Erforschen nur zeichnen, was gerade zu sehen ist
-  const oben = -svg.getBoundingClientRect().top / k - 1;
-  const bis = Math.min(feld.length, Math.ceil(oben + innerHeight / k) + 15);
-  for (let z = Math.max(0, Math.floor(oben) - 15); z < bis; z++) if (!zeilen[z]) maleZeile(z);
-}
-const unterkante = () => innerHeight - (schmal() ? $("tun").offsetHeight : 0);
-const stelle = () => svg.getBoundingClientRect().top + (Math.floor(pos / n) + 1) * k;
-const sichtbar = () => stelle() > 0 && stelle() < unterkante();
-function folge() {
-  if (imKern()) return;
-  const y = stelle();
-  if (y < k || y > unterkante() - 2 * k) scrollBy(0, y - unterkante() * .7);
-}
 
-/* ---------- Bedienung ---------- */
-let vorfuehrung = false;     // das Beispiel beim ersten Besuch läuft oder steht noch unberührt da
-let laeuft = false, hinweis = "", hinweisRot = false;
-const forscht = () => wahl("art") === "forschen";
-const imKern = () => wahl("art") === "kern";
-const selbst = () => wahl("art") === "selbst";
-const sofort = () => selbst() && wahl("fehler") === "sofort";
-const TEMPO = [1, 2, 4, 8, 15, 30, 60, 120, 250, 600, 1500];
-const anzahl = (z, eins, viele) => `${z} ${z === 1 ? eins : viele}`;
-
-function endeText() {
-  if (ende.art === "leer") return `Schluss: Zeile ${ende.zeile + 1} bleibt vollständig leer.`;
-  const a = ende.von + 1, b = ende.zeile;
-  return a === b ? `Schluss: Ab Zeile ${b + 1} wiederholt sich Zeile ${a} immer wieder.`
-    : `Schluss: Ab Zeile ${b + 1} wiederholen sich die Zeilen ${a} bis ${b} immer wieder.`;
-}
-function zeige() {
-  const s = selbst(), e = forscht(), spiel = !setzen && !ende && !e;
-  const an = {
-    uebernehmen: setzen && !e, zufall: setzen || (e && vorgabe), leeren: setzen || (e && vorgabe),
-    start: !s && spiel, schritt: !s && spiel, ende: spiel,
-    kreis: s && spiel, leer: s && spiel, radieren: s && !setzen,
-    pruefen: s && !setzen && !sofort(), zurueck: s && fehler.size > 0 && (zeigeFehler || sofort()),
-    weiter: ende?.art === "wiederholung" && !Stapel.an(), fehlerFeld: s,
-    offenFeld: !s, schwellenFeld: e, stapelFeld: e && !setzen, sWahl: Stapel.an(), stapel: Stapel.an(), blatt: !Stapel.an(), auswertung: e && !setzen, vergleich: !vorgabe, neu: !e, zurueckholen: !!voriges,
-    breiteFeld: true, beginnFeld: true, zahlFeld: true
-  };
-  for (const id in an) $(id).hidden = imKern() || !an[id];
-  $("tempoFeld").classList.toggle("nurTurm", s || e || imKern());
-  Kern.zeige();
-  $("start").textContent = laeuft ? "Pause" : pos > (vorgabe ? n : 0) ? "Weiter" : "Start";
-  $("schritt").disabled = laeuft;
-  $("ende").textContent = s ? "Zu Ende spielen" : "Bis zum Ende";
-  $("uebernehmen").disabled = setzen && !feld[0].includes(1);
-  $("radieren").disabled = pos <= (vorgabe ? n : 0);
-  $("breiteWert").textContent = $("breite").value;
-  $("tempoWert").textContent = anzahl(TEMPO[$("tempo").value], "Kästchen", "Kästchen") + " pro Sekunde";
-  svg.classList.toggle("klickbar", setzen || (s && spiel));
-  let t = hinweis;
-  if (!t) {
-    if (imKern()) t = Kern.text();
-    else if (setzen) t = "Klicke in die erste Zeile, um Kreise zu setzen oder zu entfernen.";
-    else if (ende) t = endeText() + (s && !sofort() && !zeigeFehler ? " Ob alles stimmt, zeigt »Fehler prüfen«." : "")
-      + (e && vorgabe && !Stapel.an() ? " Klicke in Zeile 1, um sie zu ändern." : "");
-    else t = `Zeile ${Math.floor(pos / n) + 1}, Spalte ${pos % n + 1}` + (s && pos <= (vorgabe ? n : 0) ? ". Klicke ein Kästchen an, um einen Kreis zu malen. Übersprungene Kästchen bleiben leer." : "");
-  }
-  if ($("meldung").textContent !== t && !laeuft) $("meldung").textContent = t;
-  if (laeuft) $("meldung").textContent = (vorfuehrung ? "Ein Beispiel zum Einstieg: " : "") + `Zeile ${Math.floor(pos / n) + 1}`;
-  $("meldung").classList.toggle("rot", hinweisRot);
-  svg.setAttribute("aria-label", ende ? endeText() : `Spielfeld mit ${n} Spalten, ${muster.length} fertige Zeilen`);
-  merke();
-}
-function sage(text = "", rot = false) { hinweis = text; hinweisRot = rot; }
-function aktualisiere(abZeile) { maleAb(abZeile); maleRahmen(); zeige(); }
-function blattNeu() { laeuft = false; zeigeFehler = false; abgelehnt = null; sage(); neuesSpiel(); neueZeichnung(); zeige(); }
-
-function rechne(fertig) {    // nach den Regeln weitermalen, bis fertig() gilt
-  const ab = Math.floor(pos / n) - 1;
-  while (!fertig() && pos < MAX_ZEILEN * n) setze(regel());
-  return ab;
-}
-function entscheide(ziel, wert) {   // Kästchen bis ziel leer lassen, ziel bekommt wert
-  if (setzen || ende || !selbst()) return;
-  const vorher = pos, folgen = sichtbar();
-  zeigeFehler = false; abgelehnt = null; sage();
-  while (pos <= ziel && !ende) {
-    const w = pos === ziel ? wert : 0;
-    if (sofort() && w !== regel()) {
-      abgelehnt = pos;
-      const ort = `Zeile ${Math.floor(pos / n) + 1}, Spalte ${pos % n + 1}: `;
-      sage(ort + (w ? "Hier bleibt es leer, denn ein Nachbar ist schon ein ausgefüllter Kreis."
-                    : "Hier gehört ein Kreis hin, denn kein Nachbar ist ausgefüllt."), true);
-      break;
-    }
-    setze(w);
-  }
-  if (pos > vorher) aktionen.push(vorher);
-  aktualisiere(Math.floor(vorher / n) - 1);
-  if (folgen) folge();
-}
-function klick(e) {
-  const r = svg.getBoundingClientRect();
-  const s = Math.floor((e.clientX - r.left) / k) - LINKS, z = Math.floor((e.clientY - r.top) / k) - 1;
-  if (s < 0 || s >= n || z < 0) return;
-  if (forscht()) { if (vorgabe && z === 0) { startzeile[s] = 1 - startzeile[s]; erforsche(); } return; }
-  if (setzen) { if (z === 0) { feld[0][s] = 1 - feld[0][s]; aktualisiere(0); } return; }
-  if (!selbst() || ende) return;
-  const ziel = z * n + s, zeile = Math.floor(pos / n);
-  if (ziel < pos) { sage("Dieses Kästchen ist schon entschieden. Mit »Radieren« nimmst du den letzten Schritt zurück."); zeige(); }
-  else if (z > zeile + 1) { sage("Das ist zu weit unten. Male zuerst die Zeile mit dem gelben Kästchen fertig."); zeige(); }
-  else entscheide(ziel, 1);
-}
-function radiere() {
-  const min = vorgabe ? n : 0;
-  if (!selbst() || setzen || pos <= min) return;
-  let ziel = pos - 1;
-  while (aktionen.length) { const a = aktionen.pop(); if (a < pos) { ziel = a; break; } }
-  geheZurueck(Math.max(min, ziel));
-}
-function geheZurueck(ziel) {
-  zurueckAuf(ziel); zeigeFehler = false; abgelehnt = null; sage();
-  while (aktionen.length && aktionen.at(-1) >= pos) aktionen.pop();
-  aktualisiere(Math.floor(pos / n) - 1); folge();
-}
-function bisEnde() {
-  laeuft = false; abgelehnt = null; zeigeFehler = false; sage();
-  if (selbst()) aktionen.push(pos);
-  const ab = rechne(() => ende);
-  if (!ende) sage(`Nach ${MAX_ZEILEN} Zeilen ist noch kein Ende in Sicht.`);
-  aktualisiere(ab); folge();
-}
-
-let zuletzt = 0, guthaben = 0;
-function takt(jetzt) {
-  if (!laeuft) return;
-  guthaben += Math.min(jetzt - zuletzt, 200) / 1000 * TEMPO[$("tempo").value];
-  zuletzt = jetzt;
-  if (guthaben >= 1) {
-    const folgen = sichtbar(), ziel = pos + Math.floor(guthaben);
-    guthaben %= 1;
-    const ab = rechne(() => ende || pos >= ziel);
-    if (ende) laeuft = false;
-    aktualisiere(ab);
-    if (folgen && !(vorfuehrung && schmal())) folge();     // beim Lesen der Einleitung nicht wegrollen
-  }
-  requestAnimationFrame(takt);
-}
-function starte() { sage(); laeuft = true; guthaben = 1; zuletzt = performance.now(); if (!sichtbar()) folge(); zeige(); requestAnimationFrame(takt); }
-
-$("start").onclick = () => { if (laeuft) { laeuft = false; zeige(); } else starte(); };
-$("schritt").onclick = () => { sage(); const ziel = pos + 1; aktualisiere(rechne(() => pos >= ziel)); folge(); };
-$("ende").onclick = bisEnde;
-$("kreis").onclick = () => entscheide(pos, 1);
-$("leer").onclick = () => entscheide(pos, 0);
-$("radieren").onclick = radiere;
-$("pruefen").onclick = () => {
-  zeigeFehler = true;
-  sage(fehler.size ? `${anzahl(fehler.size, "Fehler", "Fehler")} gefunden, rot umkringelt.` : "Alles richtig!", fehler.size > 0);
-  maleRahmen(); zeige();
-};
-$("zurueck").onclick = () => geheZurueck(Math.min(...fehler));
-$("weiter").onclick = () => {
-  const ziel = (Math.floor(pos / n) + ende.zeile - ende.von) * n;
-  if (selbst()) aktionen.push(pos);
-  sage(); aktualisiere(rechne(() => pos >= ziel)); folge();
-};
-$("uebernehmen").onclick = () => {
-  setzen = false; pos = n; sage(); zeileFertig(0); aktualisiere(0);
-  if (!selbst()) starte();
-};
-$("zufall").onclick = () => {
-  if (forscht()) { zufallszeile(); erforsche(); return; }
-  do feld[0] = feld[0].map(() => Math.random() < .5 ? 1 : 0); while (!feld[0].includes(1));
-  aktualisiere(0);
-};
-$("leeren").onclick = () => {
-  if (forscht()) { startzeile.fill(0); erforsche(); return; }
-  feld[0].fill(0); aktualisiere(0); };
-$("neuesBlatt").onclick = () => {
-  const alt = begonnen() ? zustand() : null;
-  blattNeu(); voriges = alt; zeige(); scrollTo(0, 0); };
-
-/* ---------- Erforschen ---------- */
-const MAX_BREITE = +$("breite").max;
-const startzeile = Array(MAX_BREITE).fill(0);
-let gewaehlt = ORIGINAL, abgelegt = null, breiten = [], breitenFuer = 0;
-function zufallszeile() {
-  do for (let i = 0; i < MAX_BREITE; i++) startzeile[i] = Math.random() < .5 ? 1 : 0;
-  while (!startzeile.slice(0, +$("breite").value).includes(1));
-}
-const block = e => !e || e.art === "leer" ? 0 : e.zeile - e.von;
-const schlussText = e => !e ? "kein Ende gefunden" : `Schluss in Zeile ${e.zeile + 1}, ` +
-  (e.art === "leer" ? "sie bleibt leer" : block(e) === 1 ? "eine Zeile wiederholt sich" : `${block(e)} Zeilen wiederholen sich`);
-
-function erforsche() {
-  schwelle = gewaehlt;
-  sage(); zeigeFehler = false; abgelehnt = null;
-  n = +$("breite").value; vorgabe = wahl("beginn") === "vorgabe";
-  fehler = new Set(); muster = []; gesehen = new Map(); aktionen = [];
-  const erste = vorgabe ? startzeile.slice(0, n) : null;
-  setzen = vorgabe && !erste.includes(1);
-  const spiele8 = setzen ? [] : [1, 2, 3, 4, 5, 6, 7, 8].map(w => spiele(n, w, erste));
-  if (setzen) { feld = [erste]; pos = 0; ende = null; }
-  else { ({feld, ende} = spiele8[schwelle - 1]); feld = feld.slice(); pos = feld.length * n; }
-  document.querySelectorAll("#schwellen tbody tr").forEach((tr, i) => {
-    const e = spiele8[i]?.ende;
-    tr.classList.toggle("gewaehlt", i + 1 === schwelle);
-    tr.cells[1].textContent = e ? e.zeile + 1 : "–";
-    tr.cells[2].textContent = e ? (block(e) || "leer") : "–";
-  });
-  zeige();                   // zuerst ein- und ausblenden, damit die Breite stimmt
-  if (!vorgabe) maleVergleich();
-  if (!setzen) maleVerlauf();
-  neueZeichnung(); zeige();
-  Stapel.rechne();
-}
-function maleVergleich() {
-  if (breitenFuer !== schwelle) {
-    breitenFuer = schwelle;
-    breiten = Array.from({length: MAX_BREITE}, (_, i) => spiele(i + 1, schwelle).ende);
-    $("breitenTabelle").innerHTML = "<thead><tr><th>Spalten</th><th>Ergebnis</th></tr></thead><tbody>" +
-      breiten.map((e, i) => `<tr><td>${i + 1}</td><td>${schlussText(e)}</td></tr>`).join("") + "</tbody>";
-  }
-  const B = $("diagramm").clientWidth, H = 150, L = 34, U = 20, O = 8, w = (B - L - 6) / MAX_BREITE;
-  const max = Math.max(4, ...breiten.map(e => e ? e.zeile + 1 : 0));
-  const zehner = 10 ** Math.floor(Math.log10(max / 3)), stufe = Math.max(1, [1, 2, 5, 10].map(x => x * zehner).find(x => max / x <= 4));
-  const y = v => O + (H - O - U) * (1 - v / max);
-  const d = el("svg", {width: B, height: H, role: "img", "aria-label": `Zeile, in der Schluss ist, für 1 bis ${MAX_BREITE} Spalten. Die Werte stehen in der Tabelle darunter.`});
-  for (let v = 0; v <= max; v += stufe) {
-    el("line", {class: "gitter", x1: L, x2: B, y1: y(v), y2: y(v)}, d);
-    el("text", {x: L - 6, y: y(v) + 4, "text-anchor": "end"}, d).textContent = v;
-  }
-  const lies = i => $("ablesen").textContent = `${anzahl(i + 1, "Spalte", "Spalten")}: ${schlussText(breiten[i])}.`;
-  breiten.forEach((e, i) => {
-    const x = L + i * w, dick = Math.min(9, w - 2);
-    const feld = el("rect", {class: "spalte" + (i + 1 === n ? " gewaehlt" : ""), x, y: O, width: w, height: H - O - U}, d);
-    if (e) el("rect", {class: "balken " + e.art, x: x + (w - dick) / 2, y: y(e.zeile + 1), width: dick, height: y(0) - y(e.zeile + 1), "pointer-events": "none"}, d);
-    if (i === 0 || (i + 1) % 10 === 0) el("text", {x: x + w / 2, y: H - 4, "text-anchor": "middle"}, d).textContent = i + 1;
-    feld.addEventListener("mouseenter", () => lies(i));
-    feld.addEventListener("click", () => { $("breite").value = i + 1; erforsche(); });
-  });
-  d.addEventListener("mouseleave", () => lies(n - 1));
-  $("diagramm").replaceChildren(d);
-  lies(n - 1);
-}
-function maleVerlauf() {
-  const L = ende?.art === "wiederholung" ? block(ende) : 0, von = L ? ende.von : 0;
-  // Nach dem Ende kehrt der Block unverändert wieder, die Zahlen lassen sich also fortsetzen.
-  const zahl = z => blattzahl(L && z >= von ? von + (z - von) % L : z), grund = basis();
-  const lang = L > 0 && von + 2 * L > 60;
-  $("ausschnitt").hidden = !lang; $("blockLegende").hidden = !L;
-  const nah = lang && wahl("ausschnitt") === "nah";
-  const ab = nah ? Math.max(0, von - Math.min(L, 20)) : 0;
-  const bis = !L ? (ende ? ende.zeile + 1 : feld.length) : von + L * (nah && L <= 40 ? 3 : 2);   // ausschließlich
-  const B = $("kurve").clientWidth, H = 190, l = 34, u = 20, o = 12, w = (B - l - 6) / (bis - ab);
-  const x = z => l + (z - ab + .5) * w, y = v => o + (H - o - u) * (1 - v);
-  const anteil = z => Number(zahl(z)) / grund ** n;
-  const d = el("svg", {width: B, height: H, role: "img", "aria-label": "Kurve der Zeilenzahlen. Die Zahlen stehen auch rechts neben jeder Zeile des Musters."});
-  for (let a = von, i = 0; L && a < bis; a += L, i++)
-    el("rect", {class: "wiederkehr" + (i % 2 ? " zweite" : ""), x: x(a) - w / 2, y: o, width: L * w, height: H - o - u}, d);
-  for (const [v, hoch] of [[0, null], [grund ** -2, n - 2], [1 / grund, n - 1], [1, n]]) {
-    if (hoch !== null && hoch < 0) continue;
-    el("line", {class: "gitter", x1: l, x2: B, y1: y(v), y2: y(v)}, d);
-    const t = el("text", {x: l - 6, y: y(v) + 4, "text-anchor": "end"}, d);
-    t.textContent = hoch === null ? "0" : grund;
-    if (hoch !== null) { const s = el("tspan", {dy: -5, style: "font-size:9px"}, t); s.textContent = hoch; }
-  }
-  const stufe = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find(s => (bis - ab) / s <= Math.min(10, B / 60)) || 10000;
-  for (let z = ab; z < bis; z++) if ((z + 1) % stufe === 0 || (z === 0 && w * (stufe - 1) > 20))
-    el("text", {x: x(z), y: H - 4, "text-anchor": "middle"}, d).textContent = z + 1;
-  let faden = "", punkte = "";
-  for (let z = ab; z < bis; z++) {
-    const p = `${x(z).toFixed(1)} ${y(anteil(z)).toFixed(1)}`;
-    faden += (z === ab ? "M" : "L") + p; punkte += `M${p}h.01`;
-  }
-  if (w >= 4) el("path", {class: "faden", d: faden}, d);     // dichter gedrängt verdeckt die Linie nur die Punkte
-  el("path", {class: "punkte", d: punkte, "stroke-width": Math.max(2.2, Math.min(7, w * .6))}, d);
-  const lot = el("line", {class: "lot", y1: o, y2: H - u, visibility: "hidden"}, d);
-  const treffer = el("circle", {class: "treffer", r: 4.5, visibility: "hidden"}, d);
-  const ruhe = () => {
-    lot.setAttribute("visibility", "hidden"); treffer.setAttribute("visibility", "hidden");
-    $("zahlAblesen").textContent = `Zeile ${ab + 1} bis ${bis}. Zeige auf einen Punkt, um seine Zahl zu lesen.`;
-  };
-  const stelle = e => Math.max(ab, Math.min(bis - 1, ab + Math.floor((e.clientX - d.getBoundingClientRect().left - l) / w)));
-  const lies = e => {
-    const z = stelle(e);
-    lot.setAttribute("x1", x(z)); lot.setAttribute("x2", x(z)); lot.setAttribute("visibility", "visible");
-    treffer.setAttribute("cx", x(z)); treffer.setAttribute("cy", y(anteil(z))); treffer.setAttribute("visibility", "visible");
-    $("zahlAblesen").textContent = `Zeile ${z + 1}: ${gegliedert(zahl(z))}`;
-  };
-  d.addEventListener("pointermove", lies);
-  d.addEventListener("pointerleave", ruhe);
-  d.addEventListener("click", e => {      // zur Zeile im Muster springen
-    lies(e);
-    const z = Math.min(stelle(e), feld.length - 1);
-    if (Stapel.an()) { Stapel.zuZeile(z); return; }
-    scrollTo({top: scrollY + svg.getBoundingClientRect().top + (z + 1) * k - innerHeight * .4});
-  });
-  $("kurve").replaceChildren(d);
-  ruhe();
-}
-document.getElementsByName("ausschnitt").forEach(e => e.onchange = maleVerlauf);
-for (let w = 1; w <= 8; w++) {
-  const tr = $("schwellen").tBodies[0].insertRow();
-  tr.innerHTML = `<td><label><input type="radio" name="schwelle" value="${w}"${w === ORIGINAL ? " checked" : ""}> ${w}${w === ORIGINAL ? " (Original)" : ""}</label></td><td></td><td></td>`;
-  tr.onclick = () => { if (gewaehlt === w) return; tr.querySelector("input").checked = true; gewaehlt = w; erforsche(); };
-}
-function wechsle() {         // das angefangene Blatt beim Erforschen beiseitelegen
-  if (vorfuehrung) { vorfuehrung = false; if (selbst()) { blattNeu(); return; } }     // das Beispiel nicht weitermalen lassen
-  laeuft = false; zeigeFehler = false; abgelehnt = null; sage(); Kern.halt();
-  if (forscht()) {
-    if (!abgelegt) abgelegt = {n, feld, pos, fehler, muster, gesehen, ende, aktionen, vorgabe, setzen, breite: $("breite").value, beginn: wahl("beginn")};
-    if (wahl("beginn") === "vorgabe" && !startzeile.includes(1)) zufallszeile();
-    erforsche();
-  } else {
-    if (abgelegt) {
-      const a = abgelegt; abgelegt = null; schwelle = ORIGINAL;
-      ({n, feld, pos, fehler, muster, gesehen, ende, aktionen, vorgabe, setzen} = a);
-      $("breite").value = a.breite;
-      document.querySelector(`input[name=beginn][value=${a.beginn}]`).checked = true;
-    }
-    if (imKern()) Kern.betritt(); else { zeige(); neueZeichnung(); zeige(); }
-  }
-}
-const maleNeu = () => zeilen.forEach((_, z) => maleZeile(z));      // nur schon gezeichnete Zeilen
-$("offeneKreise").onchange = () => { maleNeu(); Stapel.brauche(); merke(); };
-document.getElementsByName("zahl").forEach(e => e.onchange = () => { if (forscht() && !setzen) maleVerlauf(); neueZeichnung(); zeige(); });
-addEventListener("scroll", () => { if (forscht() && wahl("feld") === "blatt") maleSichtbare(); }, {passive: true});
-
-function einstellung() {     // Handgemaltes nicht durch eine Einstellung verlieren
-  if (forscht()) { if (wahl("beginn") === "vorgabe" && !vorgabe && !startzeile.includes(1)) zufallszeile(); erforsche(); return; }
-  if (selbst() && !setzen && pos > (vorgabe ? n : 0)) { sage("Die Änderung gilt ab dem nächsten neuen Blatt."); zeige(); }
-  else blattNeu();
-}
-$("breite").oninput = einstellung;
-$("tempo").oninput = () => { if (wahl("feld") === "turm") Turm.zeige(); else zeige(); };
-document.getElementsByName("beginn").forEach(e => e.onchange = einstellung);
-document.getElementsByName("art").forEach(e => e.onchange = wechsle);
-document.getElementsByName("fehler").forEach(e => e.onchange = () => { zeigeFehler = false; abgelehnt = null; sage(); maleRahmen(); zeige(); });
-document.addEventListener("keydown", e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || !selbst() || $("anleitung").open || wahl("feld") === "turm") return;
-  const t = e.key.toLowerCase();
-  if (t === "k") entscheide(pos, 1);
-  else if (t === "l") entscheide(pos, 0);
-  else if (t === "backspace") radiere();
-  else return;
-  e.preventDefault();
-});
-let alteBreite = innerWidth;
-addEventListener("resize", () => { if (innerWidth !== alteBreite && wahl("feld") === "blatt" && !imKern()) { alteBreite = innerWidth; if (forscht() && !vorgabe) maleVergleich(); if (forscht() && !setzen) maleVerlauf(); neueZeichnung(); zeige(); } });
-
-/* ---------- Aufbewahren ---------- */
-const SPEICHER = "lisa-blatt";
-const begonnen = () => { const b = abgelegt || {pos, vorgabe, n}; return b.pos > (b.vorgabe ? b.n : 0); };
-function zustand() {         // alles, was nötig ist, um hier weiterzumachen
-  const b = abgelegt || {n, feld, vorgabe, setzen, aktionen};
-  return {
-    format: "lisa", version: 1, art: wahl("art"), fehler: wahl("fehler"), tempo: +$("tempo").value, offeneKreise: $("offeneKreise").checked, zahl: basis(), kern: Kern.zustand(),
-    blatt: {spalten: b.n, ersteZeileVorgegeben: b.vorgabe, ersteZeileOffen: b.setzen,
-      zeilen: b.feld.map(z => z.join("")).filter(z => z), aktionen: b.aktionen},   // 1 = Kreis, 0 = leer
-    forschen: {spalten: +$("breite").value, ersteZeileVorgegeben: wahl("beginn") === "vorgabe",
-      schwelle: gewaehlt, startzeile: startzeile.join(""), stapel: Stapel.zustand()}
-  };
-}
-function istZustand(d) {
-  const breiteOk = b => Number.isInteger(b) && b >= 1 && b <= MAX_BREITE;
-  const b = d?.blatt, f = d?.forschen;
-  return d?.format === "lisa" && d.version === 1 && ["zu", "selbst", "forschen", "kern"].includes(d.art)
-    && ["sofort", "spaeter"].includes(d.fehler) && Number.isInteger(d.tempo) && d.tempo >= 0 && d.tempo < TEMPO.length
-    && breiteOk(b?.spalten) && breiteOk(f?.spalten) && Array.isArray(b.zeilen) && b.zeilen.length <= 2 * MAX_ZEILEN
-    && b.zeilen.every((z, i) => typeof z === "string" && /^[01]+$/.test(z)
-      && (z.length === b.spalten || (z.length < b.spalten && i === b.zeilen.length - 1 && !(b.ersteZeileVorgegeben && i === 0))))
-    && (!b.ersteZeileVorgegeben || b.zeilen.length > 0) && (!b.ersteZeileOffen || (b.ersteZeileVorgegeben && b.zeilen.length === 1))
-    && Array.isArray(b.aktionen) && b.aktionen.every(Number.isInteger)
-    && [1, 2, 3, 4, 5, 6, 7, 8].includes(f.schwelle) && typeof f.startzeile === "string"
-    && /^[01]+$/.test(f.startzeile) && f.startzeile.length === MAX_BREITE;
-}
-const waehle = (name, wert) => document.querySelector(`input[name=${name}][value="${wert}"]`).checked = true;
-function stelleHer(d) {
-  const b = d.blatt, f = d.forschen;
-  laeuft = false; zeigeFehler = false; abgelehnt = null; abgelegt = null; schwelle = ORIGINAL; sage();
-  waehle("art", d.art === "forschen" ? "zu" : d.art); waehle("fehler", d.fehler);
-  waehle("beginn", b.ersteZeileVorgegeben ? "vorgabe" : "einfach");
-  $("tempo").value = d.tempo; $("breite").value = b.spalten; $("offeneKreise").checked = d.offeneKreise !== false;
-  waehle("zahl", d.zahl === 3 ? 3 : 2); Kern.stelleHer(d.kern);
-  neuesSpiel();
-  const zeilen = b.zeilen.map(z => Array.from(z, Number));
-  if (vorgabe) {
-    feld[0] = zeilen.shift(); setzen = !!b.ersteZeileOffen;
-    if (!setzen) { pos = n; zeileFertig(0); }
-  }
-  zeilen.flat().forEach(setze);          // nachspielen: ergibt Fehler und Spielende von selbst
-  aktionen = b.aktionen.filter(a => a >= 0 && a < pos);
-  gewaehlt = f.schwelle; waehle("schwelle", gewaehlt);
-  Array.from(f.startzeile, Number).forEach((w, i) => startzeile[i] = w);
-  if (d.art === "forschen") {
-    waehle("art", "forschen"); wechsle();
-    $("breite").value = f.spalten; waehle("beginn", f.ersteZeileVorgegeben ? "vorgabe" : "einfach"); Stapel.stelleHer(f.stapel);
-    erforsche();
-  } else { Stapel.stelleHer(f.stapel); zeige(); neueZeichnung(); if (imKern()) Kern.betritt(); else zeige(); }
-}
-let merkUhr = 0;
-function merkeJetzt() {
-  clearTimeout(merkUhr); merkUhr = 0;
-  if (vorfuehrung) return;
-  try { localStorage.setItem(SPEICHER, JSON.stringify(zustand())); } catch { /* Browser erlaubt kein Speichern */ }
-}
-function merke() { if (!merkUhr) merkUhr = setTimeout(merkeJetzt, 400); }
-addEventListener("pagehide", merkeJetzt);
-document.addEventListener("visibilitychange", () => { if (document.hidden) merkeJetzt(); });
-
+/* ---------- Dateien speichern ---------- */
 function ladeHerunter(inhalt, typ, name) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([inhalt], {type: typ}));
@@ -1296,105 +943,620 @@ function imHellen(tu) {      // Bilder werden immer hell gespeichert, zum Drucke
   setzeThema("light"); Turm.farben();
   try { tu(); } finally { setzeThema(); Turm.farben(); }
 }
-const dateiname = () => `lisa-${n}-spalten${schwelle === ORIGINAL ? "" : `-ab-${schwelle}`}-${zeitstempel()}`;
-$("speichern").onclick = () => ladeHerunter(JSON.stringify(zustand(), null, 1), "application/json", dateiname() + ".json");
-$("oeffnen").onclick = () => $("datei").click();
-$("datei").onchange = async () => {
-  const datei = $("datei").files[0];
-  $("datei").value = "";
-  if (!datei) return;
-  let d = null;
-  try { d = JSON.parse(await datei.text()); } catch { /* wird unten gemeldet */ }
-  const imTurm = wahl("feld") === "turm";
-  if (d?.format === "lisa-turm" && Turm.istZustand(d)) {
-    if (!imTurm) { waehle("feld", "turm"); wechsleFeld(); }
-    Turm.oeffne(d); return;
-  }
-  if (!istZustand(d)) {
-    const text = `»${datei.name}« ist keine gespeicherte LISA-Datei. `;
-    if (imTurm) Turm.melde(text + "Dein Turm ist unverändert."); else { sage(text + "Dein Blatt ist unverändert.", true); zeige(); }
-    return;
-  }
-  if (imTurm) { waehle("feld", "blatt"); wechsleFeld(); }
-  const alt = begonnen() ? zustand() : null;
-  stelleHer(d); voriges = alt; zeige(); folge();
-};
-$("zurueckholen").onclick = () => { const d = voriges; voriges = null; stelleHer(d); folge(); };
-$("bild").onclick = () => imHellen(() => {
-  if (imKern()) { ladeHerunter(Kern.alsSvg(), "image/svg+xml", `${Kern.bildname()}-${zeitstempel()}.svg`); return; }
-  if (Stapel.an()) { ladeHerunter(Stapel.alsSvg(), "image/svg+xml", dateiname().replace("-spalten", "-spalten-stapel") + ".svg"); return; }
-  for (let z = 0; z < feld.length; z++) if (!zeilen[z]) maleZeile(z);
-  const b = svg.cloneNode(true), [x, y, w, h] = svg.getAttribute("viewBox").split(" ");
-  b.removeAttribute("class"); b.querySelector(".jetzt")?.remove();
-  const farbe = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-  const regeln = [...$("stil").sheet.cssRules].map(c => c.cssText)
-    .filter(c => /^\.(linie|offen|voll|nr|zahl|umriss|block|klammer|fehler)\b/.test(c)).join("\n")
-    .replace(/var\((--[a-z]+)\)/g, (_, v) => farbe(v));
-  const papier = el("g", {}), titel = el("title", {}), stil = el("style", {});
-  titel.textContent = `Life in silent areas, ${n} ${n === 1 ? "Spalte" : "Spalten"}`;
-  stil.textContent = regeln + "\ntext{font-family:" + SCHRIFT + "}";
-  const p = el("pattern", {id: "karo", width: 1, height: 1, patternUnits: "userSpaceOnUse"}, el("defs", {}, papier));
-  el("path", {d: "M1 0H0V1", fill: "none", stroke: farbe("--karo"), "stroke-width": .08}, p);
-  el("rect", {x, y, width: w, height: h, fill: farbe("--papier")}, papier);
-  el("rect", {x, y, width: w, height: h, fill: "url(#karo)"}, papier);
-  b.prepend(titel, stil, papier);
-  ladeHerunter(new XMLSerializer().serializeToString(b), "image/svg+xml", dateiname() + ".svg");
-});
 
-/* ---------- Anleitung ---------- */
-// Kleines Beispielbild: zeilen aus 1 und 0, gelb = hervorgehobene Kästchen [Zeile, Spalte]
-function beispiel(ziel, text, zeilen, gelb, hoehe = zeilen.length, kante = 24) {
-  const breite = zeilen[0].length, voll = (z, s) => +(zeilen[z]?.[s] ?? 0) === 1;
-  const paare = (z, s) => [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]
-    .map(([a, b]) => [z + a, s + b]).filter(([a, b]) => voll(a, b));
-  const f = document.createElement("figure");
-  const b = el("svg", {viewBox: `-.05 -.05 ${breite + .1} ${hoehe + .1}`, width: breite * kante, height: hoehe * kante, role: "img", "aria-label": text}, f);
-  for (const [z, s] of gelb) el("rect", {class: "jetzt", x: s, y: z, width: 1, height: 1}, b);
-  for (let i = 0; i <= breite; i++) el("line", {class: "karoLinie", x1: i, x2: i, y1: 0, y2: hoehe}, b);
-  for (let i = 0; i <= hoehe; i++) el("line", {class: "karoLinie", x1: 0, x2: breite, y1: i, y2: i}, b);
-  const linien = DICKEN.map(() => "");
-  for (let z = 0; z < zeilen.length; z++) for (let s = 0; s < breite; s++) {
-    if (!voll(z, s)) continue;
-    const p = paare(z, s);
-    el("path", {class: p.length >= ORIGINAL ? "voll" : "offen", d: kreisPfad(z, s)}, b);
-    for (const [a, c] of p) if (a < z || (a === z && c < s)) linieDazu(linien, z, s, a, c);
-  }
-  linien.forEach((d, i) => el("path", {class: linienKlasse(i), d}, b));
-  const u = document.createElement("figcaption"); u.textContent = text; f.append(u);
-  $(ziel).append(f);
-}
-function maleAnleitung() {
-  if ($("bilderEnde").childElementCount) return;
-  const zeile = (z, ab, bis) => Array.from({length: bis - ab}, (_, i) => [z, ab + i]);
-  beispiel("bilderGrundlagen", "Die acht Nachbarn eines Kästchens", ["00000", "00000", "00000", "00000", "00000"],
-    [[1, 1], [1, 2], [1, 3], [2, 1], [2, 3], [3, 1], [3, 2], [3, 3]]);
-  beispiel("bilderGrundlagen", "Offener Kreis mit 2 Verbindungen", ["111", "000"], [[0, 1]]);
-  beispiel("bilderGrundlagen", "Ausgefüllter Kreis mit 3 Verbindungen", ["111", "010"], [[0, 1]]);
-  const eins = "1111111";
-  beispiel("bilderSchritte", "1. In Zeile 1 gibt es noch keinen ausgefüllten Kreis. Jedes Kästchen bekommt einen Kreis.", [eins, "0000000"], zeile(0, 0, 7), 2, 28);
-  beispiel("bilderSchritte", "2. Der neue Kreis hat 2 Verbindungen. Der zweite Kreis darüber hat jetzt 3 und wird ausgefüllt.", [eins, "1000000"], [[1, 0]], 2, 28);
-  beispiel("bilderSchritte", "3. Die nächsten beiden Kästchen haben diesen ausgefüllten Kreis als Nachbarn und bleiben leer.", [eins, "1000000"], zeile(1, 1, 3), 2, 28);
-  beispiel("bilderSchritte", "4. Der vierte Kreis hat sofort 3 Verbindungen. Er und seine drei Nachbarn werden ausgefüllt.", [eins, "1001000"], [[1, 3]], 2, 28);
-  const a = spiele(7, ORIGINAL), b = spiele(5, ORIGINAL), l = block(b.ende);
-  beispiel("bilderEnde", `7 Spalten: Zeile ${a.ende.zeile + 1} bleibt vollständig leer.`, a.feld, zeile(a.ende.zeile, 0, 7), a.feld.length, 20);
-  const lang = Array.from({length: b.ende.von + 3 * l}, (_, z) => b.feld[z < b.ende.von ? z : b.ende.von + (z - b.ende.von) % l]);
-  beispiel("bilderEnde", `5 Spalten: Die Zeilen ${b.ende.von + 1} bis ${b.ende.zeile} kehren ab Zeile ${b.ende.zeile + 1} immer wieder.`, lang,
-    Array.from({length: l}, (_, i) => zeile(b.ende.von + i, 0, 5)).flat(), lang.length, 20);
-}
-$("hilfe").onclick = () => {
-  laeuft = false; Kern.halt(); if (wahl("feld") === "turm") Turm.halt(); else zeige(); maleAnleitung();
-  $("anleitung").showModal(); $("anleitung").scrollTop = 0;
-};
-$("hilfeZu").onclick = () => $("anleitung").close();
-$("anleitung").onclick = e => { if (e.target === $("anleitung")) $("anleitung").close(); };
-document.querySelectorAll("#anleitungKopf a").forEach(a => a.onclick = e => {
-  e.preventDefault();
-  const h = $(a.hash.slice(1)); h.scrollIntoView(); h.focus({preventScroll: true});
-});
+/* ---------- Blatt: Zuschauen, Selbst malen und Erforschen ---------- */
+const Blatt = (() => {
+  let schwelle = ORIGINAL;     // ab so vielen Verbindungen wird ein Kreis ausgefüllt
 
-/* ---------- Gemeinsames für Turm und Stapel ---------- */
+  /* Spiel */
+  let n, feld, pos, fehler, muster, gesehen, ende, aktionen, vorgabe, setzen;
+  let voriges = null;          // zuletzt ersetztes Blatt, bis auf dem neuen gemalt wird
+
+  function neuesSpiel() {
+    n = +$("breite").value;
+    feld = [];                 // feld[z][s]: 1 = Kreis, 0 = leer, undefined = noch offen
+    pos = 0;                   // Nummer des nächsten Kästchens in Leserichtung
+    fehler = new Set();        // Kästchen, die gegen die Regel entschieden wurden
+    muster = [];               // Zustand jeder Zeile direkt nach ihrem letzten Kästchen
+    gesehen = new Map();
+    ende = null;
+    aktionen = [];             // Positionen vor jeder Aktion, fürs Radieren
+    vorgabe = wahl("beginn") === "vorgabe";
+    setzen = vorgabe;          // erste Zeile wird gerade vorgegeben
+    if (setzen) feld[0] = Array(n).fill(0);
+  }
+  const istKreis = (z, s) => !!(feld[z] && feld[z][s]);
+  const verbindungen = (z, s) => zaehleVerbindungen(istKreis, z, s);
+  const istVoll = (z, s) => istKreis(z, s) && verbindungen(z, s) >= schwelle;
+  const regel = () => {        // 1 = Kreis, 0 = leer bleiben
+    const z = Math.floor(pos / n), s = pos % n;
+    return NACHBARN.some(([dz, ds]) => istVoll(z + dz, s + ds)) ? 0 : 1;
+  };
+
+  function setze(wert) {
+    const z = Math.floor(pos / n), s = pos % n;
+    voriges = null;
+    if (wert !== regel()) fehler.add(pos);
+    (feld[z] ||= [])[s] = wert;
+    pos++;
+    if (s === n - 1) zeileFertig(z);
+  }
+  function zeileFertig(z) {
+    const m = feld[z].map((w, s) => w ? Math.min(verbindungen(z, s), schwelle) : "-").join("");
+    muster[z] = m;
+    if (ende) return;
+    if (!feld[z].includes(1)) ende = {art: "leer", zeile: z};
+    else if (gesehen.has(m)) ende = {art: "wiederholung", von: gesehen.get(m), zeile: z};
+    else gesehen.set(m, z);
+  }
+  function zurueckAuf(ziel) {
+    const z = Math.floor(ziel / n);
+    for (let i = z; i < muster.length; i++) if (gesehen.get(muster[i]) === i) gesehen.delete(muster[i]);
+    muster.length = Math.min(muster.length, z);
+    feld.length = Math.min(feld.length, z + 1);
+    if (feld[z]) feld[z].length = Math.min(feld[z].length, ziel % n);
+    for (const f of fehler) if (f >= ziel) fehler.delete(f);
+    if (ende && ende.zeile >= z) ende = null;
+    pos = ziel;
+  }
+
+  /* Zeichnung */
+  const LINKS = 2;
+  let rechts, zahlEnde;        // Platz rechts vom Spielfeld und rechte Kante der Zahlen, in Kästchen
+  // Auf dem Blatt wahlweise als Dreierzahl: leer = 0, offen = 1, ausgefüllt = 2, jedes weitere Kästchen zählt das Dreifache.
+  // Sie steht erst fest, wenn kein Kreis der Zeile mehr ausgefüllt werden kann.
+  const basis = () => +wahl("zahl");
+  const blattzahl = z => basis() === 2 ? zeilenzahl(feld[z]) : feld[z].reduceRight((summe, w, s) => summe * 3n + (w ? istVoll(z, s) ? 2n : 1n : 0n), 0n);
+  const zahlSteht = z => basis() === 2 || feld[z + 1]?.length === n || feld[z].every((w, s) => !w || istVoll(z, s));
+  let k, svg, gUnten, gZeilen, gOben, umriss, zeilen, zeigeFehler = false, abgelehnt = null;
+  // Offene Kreise lassen sich ausblenden, aber nie beim Selbstmalen oder in einer Zeile, die man gerade vorgibt
+  const zeigtKreis = (z, s) => istKreis(z, s) && ($("offeneKreise").checked || selbst() || setzen || (z === 0 && vorgabe && forscht()) || istVoll(z, s));
+  function maleZeile(z) {
+    if (z < 0 || !feld[z]) return;
+    let e = zeilen[z];
+    if (!e) {
+      const g = el("g", {}, gZeilen);
+      e = zeilen[z] = {g, linien: DICKEN.map((_, d) => el("path", {class: linienKlasse(d)}, g)), offen: el("path", {class: "offen"}, g), voll: el("path", {class: "voll"}, g)};
+      if (z === 0 || (z + 1) % 5 === 0) {
+        const t = el("text", {class: "nr", x: -.35, y: z + .5 + 4.5 / k, "font-size": 13 / k}, g);
+        t.textContent = z + 1;
+      }
+      e.zahl = el("text", {class: "zahl", x: zahlEnde, y: z + .5 + 4.5 / k, "font-size": 13 / k}, g);
+    }
+    const linien = DICKEN.map(() => "");
+    let offen = "", voll = "";
+    for (let s = 0; s < n; s++) {
+      if (!zeigtKreis(z, s)) continue;
+      if (istVoll(z, s)) voll += kreisPfad(z, s); else offen += kreisPfad(z, s);
+      for (const [a, b] of FRUEHERE)
+        if (zeigtKreis(z + a, s + b)) linieDazu(linien, z, s, z + a, s + b);
+    }
+    e.linien.forEach((l, d) => l.setAttribute("d", linien[d])); e.offen.setAttribute("d", offen); e.voll.setAttribute("d", voll);
+    const ganz = feld[z].length === n;
+    e.zahl.textContent = ganz ? gegliedert(blattzahl(z)) : "";
+    e.zahl.classList.toggle("vorlaeufig", ganz && !zahlSteht(z));
+  }
+  function maleAb(z) {         // alles ab Zeile z neu zeichnen, Überzähliges entfernen
+    while (zeilen.length > feld.length) zeilen.pop()?.g.remove();
+    for (let i = Math.max(0, z); i < feld.length; i++) maleZeile(i);
+  }
+  function rotKringel(p) {
+    const x = p % n + .5, y = Math.floor(p / n) + .5;
+    el("path", {class: "fehler", d: `M${x - .4} ${y - .2}C${x - .1} ${y - .62} ${x + .5} ${y - .45} ${x + .46} ${y + .05}S${x - .1} ${y + .6} ${x - .4} ${y + .3}S${x - .45} ${y - .3} ${x + .1} ${y - .5}`}, gOben);
+  }
+  function maleRahmen() {
+    const letzte = Math.max(feld.length, Math.floor(pos / n) + (ende ? 0 : 1));
+    const hoehe = Math.max(letzte + 2, 8);
+    svg.setAttribute("viewBox", `${-LINKS} -1 ${n + LINKS + rechts} ${hoehe + 1}`);
+    svg.setAttribute("width", (n + LINKS + rechts) * k);
+    svg.setAttribute("height", (hoehe + 1) * k);
+    umriss.setAttribute("d", `M0 ${letzte + .6}V0H${n}V${letzte + .6}`);
+    gUnten.replaceChildren(); gOben.replaceChildren();
+    if (ende) {
+      const klammer = (a, b) => el("path", {class: "klammer", d: `M${zahlEnde + .3} ${a + .15}h.35V${b + .85}h-.35`}, gOben);
+      if (ende.art === "leer") {
+        el("rect", {class: "block", x: 0, y: ende.zeile, width: n, height: 1}, gUnten);
+        klammer(ende.zeile, ende.zeile);
+      } else {
+        const laenge = ende.zeile - ende.von;
+        el("rect", {class: "block", x: 0, y: ende.von, width: n, height: laenge}, gUnten);
+        for (let a = ende.von; a + laenge <= Math.floor(pos / n); a += laenge) klammer(a, a + laenge - 1);
+      }
+    } else if (!setzen) el("rect", {class: "jetzt", x: pos % n, y: Math.floor(pos / n), width: 1, height: 1}, gUnten);
+    if (zeigeFehler || sofort()) fehler.forEach(rotKringel);
+    if (abgelehnt !== null) rotKringel(abgelehnt);
+  }
+  function neueZeichnung() {
+    const platz = $("blatt").clientWidth || document.querySelector("main").clientWidth;      // 0, solange das Blatt nicht zu sehen ist
+    const stellen = String(BigInt(basis()) ** BigInt(n) - 1n).length;
+    const zahlBreite = stellen * 7 + Math.floor((stellen - 1) / 3) * 4;   // in Pixeln bei Schriftgröße 13
+    if (schmal()) for (k = 28; k > 16 && (n + LINKS + Math.ceil(1.5 + zahlBreite / k)) * k > platz;) k--;
+    else k = Math.max(12, Math.min(28, Math.floor((platz - zahlBreite) / (n + LINKS + 4))));
+    zahlEnde = n + .5 + zahlBreite / k;
+    rechts = Math.ceil(zahlEnde - n + 1);
+    document.documentElement.style.setProperty("--k", k + "px");
+    svg = el("svg", {role: "img"});
+    gUnten = el("g", {}, svg); gZeilen = el("g", {}, svg); umriss = el("path", {class: "umriss"}, svg); gOben = el("g", {}, svg);
+    zeilen = [];
+    $("blatt").replaceChildren(svg);
+    svg.addEventListener("click", klick);
+    if (forscht()) { maleRahmen(); maleSichtbare(); } else { maleAb(0); maleRahmen(); }
+  }
+  function maleSichtbare() {   // beim Erforschen nur zeichnen, was gerade zu sehen ist
+    const oben = -svg.getBoundingClientRect().top / k - 1;
+    const bis = Math.min(feld.length, Math.ceil(oben + innerHeight / k) + 15);
+    for (let z = Math.max(0, Math.floor(oben) - 15); z < bis; z++) if (!zeilen[z]) maleZeile(z);
+  }
+  const unterkante = () => innerHeight - (schmal() ? $("tun").offsetHeight : 0);
+  const stelle = () => svg.getBoundingClientRect().top + (Math.floor(pos / n) + 1) * k;
+  const sichtbar = () => stelle() > 0 && stelle() < unterkante();
+  function folge() {
+    if (imKern()) return;
+    const y = stelle();
+    if (y < k || y > unterkante() - 2 * k) scrollBy(0, y - unterkante() * .7);
+  }
+
+  /* Bedienung */
+  let vorfuehrung = false;     // das Beispiel beim ersten Besuch läuft oder steht noch unberührt da
+  let laeuft = false, hinweis = "", hinweisRot = false;
+  const forscht = () => wahl("art") === "forschen";
+  const imKern = () => wahl("art") === "kern";
+  const selbst = () => wahl("art") === "selbst";
+  const sofort = () => selbst() && wahl("fehler") === "sofort";
+
+  function endeText() {
+    if (ende.art === "leer") return `Schluss: Zeile ${ende.zeile + 1} bleibt vollständig leer.`;
+    const a = ende.von + 1, b = ende.zeile;
+    return a === b ? `Schluss: Ab Zeile ${b + 1} wiederholt sich Zeile ${a} immer wieder.`
+      : `Schluss: Ab Zeile ${b + 1} wiederholen sich die Zeilen ${a} bis ${b} immer wieder.`;
+  }
+  function zeige() {
+    const s = selbst(), e = forscht(), spiel = !setzen && !ende && !e;
+    const an = {
+      uebernehmen: setzen && !e, zufall: setzen || (e && vorgabe), leeren: setzen || (e && vorgabe),
+      start: !s && spiel, schritt: !s && spiel, ende: spiel,
+      kreis: s && spiel, leer: s && spiel, radieren: s && !setzen,
+      pruefen: s && !setzen && !sofort(), zurueck: s && fehler.size > 0 && (zeigeFehler || sofort()),
+      weiter: ende?.art === "wiederholung" && !Stapel.an(), fehlerFeld: s,
+      offenFeld: !s, schwellenFeld: e, stapelFeld: e && !setzen, sWahl: Stapel.an(), stapel: Stapel.an(), blatt: !Stapel.an(), auswertung: e && !setzen, vergleich: !vorgabe, teilFeld: e && !setzen, neuesBlatt: !e, zurueckholen: !e && !!voriges,
+      breiteFeld: true, beginnFeld: true, zahlFeld: true
+    };
+    for (const id in an) $(id).hidden = imKern() || !an[id];
+    $("tempoFeld").classList.toggle("nurTurm", s || e || imKern());
+    $("teilVergleich").hidden = vorgabe;
+    if (!e || setzen || (vorgabe && wahl("teil") === "vergleich")) waehle("teil", "muster");
+    document.querySelector("main").dataset.teil = wahl("teil");
+    Kern.zeige(); zeigeGruppen();
+    $("start").textContent = laeuft ? "Pause" : pos > (vorgabe ? n : 0) ? "Weiter" : "Start";
+    $("schritt").disabled = laeuft;
+    $("ende").textContent = s ? "Zu Ende spielen" : "Bis zum Ende";
+    $("uebernehmen").disabled = setzen && !feld[0].includes(1);
+    $("radieren").disabled = pos <= (vorgabe ? n : 0);
+    $("breiteWert").textContent = $("breite").value;
+    $("tempoWert").textContent = anzahl(TEMPO[$("tempo").value], "Kästchen", "Kästchen") + " pro Sekunde";
+    svg.classList.toggle("klickbar", setzen || (s && spiel));
+    let t = hinweis;
+    if (!t) {
+      if (imKern()) t = Kern.text();
+      else if (setzen) t = "Klicke in die erste Zeile, um Kreise zu setzen oder zu entfernen.";
+      else if (ende) t = endeText() + (s && !sofort() && !zeigeFehler ? " Ob alles stimmt, zeigt »Fehler prüfen«." : "")
+        + (e && vorgabe && !Stapel.an() ? " Klicke in Zeile 1, um sie zu ändern." : "");
+      else t = `Zeile ${Math.floor(pos / n) + 1}, Spalte ${pos % n + 1}` + (s && pos <= (vorgabe ? n : 0) ? ". Klicke ein Kästchen an, um einen Kreis zu malen. Übersprungene Kästchen bleiben leer." : "");
+    }
+    if ($("meldung").textContent !== t && !laeuft) $("meldung").textContent = t;
+    if (laeuft) $("meldung").textContent = (vorfuehrung ? "Ein Beispiel zum Einstieg: " : "") + `Zeile ${Math.floor(pos / n) + 1}`;
+    $("meldung").classList.toggle("rot", hinweisRot);
+    svg.setAttribute("aria-label", ende ? endeText() : `Spielfeld mit ${n} Spalten, ${muster.length} fertige Zeilen`);
+    merke();
+  }
+  function sage(text = "", rot = false) { hinweis = text; hinweisRot = rot; }
+  function aktualisiere(abZeile) { maleAb(abZeile); maleRahmen(); zeige(); }
+  function blattNeu() { laeuft = false; zeigeFehler = false; abgelehnt = null; sage(); neuesSpiel(); neueZeichnung(); zeige(); }
+
+  function rechne(fertig) {    // nach den Regeln weitermalen, bis fertig() gilt
+    const ab = Math.floor(pos / n) - 1;
+    while (!fertig() && pos < MAX_ZEILEN * n) setze(regel());
+    return ab;
+  }
+  function entscheide(ziel, wert) {   // Kästchen bis ziel leer lassen, ziel bekommt wert
+    if (setzen || ende || !selbst()) return;
+    const vorher = pos, folgen = sichtbar();
+    zeigeFehler = false; abgelehnt = null; sage();
+    while (pos <= ziel && !ende) {
+      const w = pos === ziel ? wert : 0;
+      if (sofort() && w !== regel()) {
+        abgelehnt = pos;
+        const ort = `Zeile ${Math.floor(pos / n) + 1}, Spalte ${pos % n + 1}: `;
+        sage(ort + (w ? "Hier bleibt es leer, denn ein Nachbar ist schon ein ausgefüllter Kreis."
+                      : "Hier gehört ein Kreis hin, denn kein Nachbar ist ausgefüllt."), true);
+        break;
+      }
+      setze(w);
+    }
+    if (pos > vorher) aktionen.push(vorher);
+    aktualisiere(Math.floor(vorher / n) - 1);
+    if (folgen) folge();
+  }
+  function klick(e) {
+    const r = svg.getBoundingClientRect();
+    const s = Math.floor((e.clientX - r.left) / k) - LINKS, z = Math.floor((e.clientY - r.top) / k) - 1;
+    if (s < 0 || s >= n || z < 0) return;
+    if (forscht()) { if (vorgabe && z === 0) { startzeile[s] = 1 - startzeile[s]; erforsche(); } return; }
+    if (setzen) { if (z === 0) { feld[0][s] = 1 - feld[0][s]; aktualisiere(0); } return; }
+    if (!selbst() || ende) return;
+    const ziel = z * n + s, zeile = Math.floor(pos / n);
+    if (ziel < pos) { sage("Dieses Kästchen ist schon entschieden. Mit »Radieren« nimmst du den letzten Schritt zurück."); zeige(); }
+    else if (z > zeile + 1) { sage("Das ist zu weit unten. Male zuerst die Zeile mit dem gelben Kästchen fertig."); zeige(); }
+    else entscheide(ziel, 1);
+  }
+  function radiere() {
+    const min = vorgabe ? n : 0;
+    if (!selbst() || setzen || pos <= min) return;
+    let ziel = pos - 1;
+    while (aktionen.length) { const a = aktionen.pop(); if (a < pos) { ziel = a; break; } }
+    geheZurueck(Math.max(min, ziel));
+  }
+  function geheZurueck(ziel) {
+    zurueckAuf(ziel); zeigeFehler = false; abgelehnt = null; sage();
+    while (aktionen.length && aktionen.at(-1) >= pos) aktionen.pop();
+    aktualisiere(Math.floor(pos / n) - 1); folge();
+  }
+  function bisEnde() {
+    laeuft = false; abgelehnt = null; zeigeFehler = false; sage();
+    if (selbst()) aktionen.push(pos);
+    const ab = rechne(() => ende);
+    if (!ende) sage(`Nach ${MAX_ZEILEN} Zeilen ist noch kein Ende in Sicht.`);
+    aktualisiere(ab); folge();
+  }
+
+  let zuletzt = 0, guthaben = 0;
+  function takt(jetzt) {
+    if (!laeuft) return;
+    guthaben += Math.min(jetzt - zuletzt, 200) / 1000 * TEMPO[$("tempo").value];
+    zuletzt = jetzt;
+    if (guthaben >= 1) {
+      const folgen = sichtbar(), ziel = pos + Math.floor(guthaben);
+      guthaben %= 1;
+      const ab = rechne(() => ende || pos >= ziel);
+      if (ende) laeuft = false;
+      aktualisiere(ab);
+      if (folgen && !(vorfuehrung && schmal())) folge();     // beim Lesen der Einleitung nicht wegrollen
+    }
+    requestAnimationFrame(takt);
+  }
+  function starte() { sage(); laeuft = true; guthaben = 1; zuletzt = performance.now(); if (!sichtbar()) folge(); zeige(); requestAnimationFrame(takt); }
+
+  $("start").onclick = () => { if (laeuft) { laeuft = false; zeige(); } else starte(); };
+  $("schritt").onclick = () => { sage(); const ziel = pos + 1; aktualisiere(rechne(() => pos >= ziel)); folge(); };
+  $("ende").onclick = bisEnde;
+  $("kreis").onclick = () => entscheide(pos, 1);
+  $("leer").onclick = () => entscheide(pos, 0);
+  $("radieren").onclick = radiere;
+  $("pruefen").onclick = () => {
+    zeigeFehler = true;
+    sage(fehler.size ? `${anzahl(fehler.size, "Fehler", "Fehler")} gefunden, rot umkringelt.` : "Alles richtig!", fehler.size > 0);
+    maleRahmen(); zeige();
+  };
+  $("zurueck").onclick = () => geheZurueck(Math.min(...fehler));
+  $("weiter").onclick = () => {
+    const ziel = (Math.floor(pos / n) + ende.zeile - ende.von) * n;
+    if (selbst()) aktionen.push(pos);
+    sage(); aktualisiere(rechne(() => pos >= ziel)); folge();
+  };
+  $("uebernehmen").onclick = () => {
+    setzen = false; pos = n; sage(); zeileFertig(0); aktualisiere(0);
+    if (!selbst()) starte();
+  };
+  $("zufall").onclick = () => {
+    if (forscht()) { zufallszeile(); erforsche(); return; }
+    do feld[0] = feld[0].map(() => Math.random() < .5 ? 1 : 0); while (!feld[0].includes(1));
+    aktualisiere(0);
+  };
+  $("leeren").onclick = () => {
+    if (forscht()) { startzeile.fill(0); erforsche(); return; }
+    feld[0].fill(0); aktualisiere(0); };
+  $("neuesBlatt").onclick = () => {
+    const alt = begonnen() ? zustand() : null;
+    blattNeu(); voriges = alt; zeige(); scrollTo(0, 0); };
+
+  /* Erforschen */
+  const MAX_BREITE = +$("breite").max;
+  const startzeile = Array(MAX_BREITE).fill(0);
+  let gewaehlt = ORIGINAL, abgelegt = null, breiten = [], breitenFuer = 0;
+  function zufallszeile() {
+    do for (let i = 0; i < MAX_BREITE; i++) startzeile[i] = Math.random() < .5 ? 1 : 0;
+    while (!startzeile.slice(0, +$("breite").value).includes(1));
+  }
+
+  function erforsche() {
+    schwelle = gewaehlt;
+    sage(); zeigeFehler = false; abgelehnt = null;
+    n = +$("breite").value; vorgabe = wahl("beginn") === "vorgabe";
+    fehler = new Set(); muster = []; gesehen = new Map(); aktionen = [];
+    const erste = vorgabe ? startzeile.slice(0, n) : null;
+    setzen = vorgabe && !erste.includes(1);
+    const spiele8 = setzen ? [] : [1, 2, 3, 4, 5, 6, 7, 8].map(w => spiele(n, w, erste));
+    if (setzen) { feld = [erste]; pos = 0; ende = null; }
+    else { ({feld, ende} = spiele8[schwelle - 1]); feld = feld.slice(); pos = feld.length * n; }
+    document.querySelectorAll("#schwellen tbody tr").forEach((tr, i) => {
+      const e = spiele8[i]?.ende;
+      tr.classList.toggle("gewaehlt", i + 1 === schwelle);
+      tr.cells[1].textContent = e ? e.zeile + 1 : "–";
+      tr.cells[2].textContent = e ? (block(e) || "leer") : "–";
+    });
+    zeige();                   // zuerst ein- und ausblenden, damit die Breite stimmt
+    if (!vorgabe) maleVergleich();
+    if (!setzen) maleVerlauf();
+    neueZeichnung(); zeige();
+    Stapel.rechne();
+  }
+  function maleVergleich() {
+    if (!$("diagramm").clientWidth) return;      // auf dem Handy gerade nicht zu sehen
+    if (breitenFuer !== schwelle) {
+      breitenFuer = schwelle;
+      breiten = Array.from({length: MAX_BREITE}, (_, i) => spiele(i + 1, schwelle).ende);
+      $("breitenTabelle").innerHTML = "<thead><tr><th>Spalten</th><th>Ergebnis</th></tr></thead><tbody>" +
+        breiten.map((e, i) => `<tr><td>${i + 1}</td><td>${schlussText(e)}</td></tr>`).join("") + "</tbody>";
+    }
+    const B = $("diagramm").clientWidth, H = 150, L = 34, U = 20, O = 8, w = (B - L - 6) / MAX_BREITE;
+    const max = Math.max(4, ...breiten.map(e => e ? e.zeile + 1 : 0));
+    const zehner = 10 ** Math.floor(Math.log10(max / 3)), stufe = Math.max(1, [1, 2, 5, 10].map(x => x * zehner).find(x => max / x <= 4));
+    const y = v => O + (H - O - U) * (1 - v / max);
+    const d = el("svg", {width: B, height: H, role: "img", "aria-label": `Zeile, in der Schluss ist, für 1 bis ${MAX_BREITE} Spalten. Die Werte stehen in der Tabelle darunter.`});
+    for (let v = 0; v <= max; v += stufe) {
+      el("line", {class: "gitter", x1: L, x2: B, y1: y(v), y2: y(v)}, d);
+      el("text", {x: L - 6, y: y(v) + 4, "text-anchor": "end"}, d).textContent = v;
+    }
+    const lies = i => $("ablesen").textContent = `${anzahl(i + 1, "Spalte", "Spalten")}: ${schlussText(breiten[i])}.`;
+    breiten.forEach((e, i) => {
+      const x = L + i * w, dick = Math.min(9, w - 2);
+      const feld = el("rect", {class: "spalte" + (i + 1 === n ? " gewaehlt" : ""), x, y: O, width: w, height: H - O - U}, d);
+      if (e) el("rect", {class: "balken " + e.art, x: x + (w - dick) / 2, y: y(e.zeile + 1), width: dick, height: y(0) - y(e.zeile + 1), "pointer-events": "none"}, d);
+      if (i === 0 || (i + 1) % 10 === 0) el("text", {x: x + w / 2, y: H - 4, "text-anchor": "middle"}, d).textContent = i + 1;
+      feld.addEventListener("mouseenter", () => lies(i));
+      feld.addEventListener("click", () => { $("breite").value = i + 1; erforsche(); });
+    });
+    d.addEventListener("mouseleave", () => lies(n - 1));
+    $("diagramm").replaceChildren(d);
+    lies(n - 1);
+  }
+  function maleVerlauf() {
+    if (!$("kurve").clientWidth) return;
+    const L = ende?.art === "wiederholung" ? block(ende) : 0, von = L ? ende.von : 0;
+    // Nach dem Ende kehrt der Block unverändert wieder, die Zahlen lassen sich also fortsetzen.
+    const zahl = z => blattzahl(L && z >= von ? von + (z - von) % L : z), grund = basis();
+    const lang = L > 0 && von + 2 * L > 60;
+    $("ausschnitt").hidden = !lang; $("blockLegende").hidden = !L;
+    const nah = lang && wahl("ausschnitt") === "nah";
+    const ab = nah ? Math.max(0, von - Math.min(L, 20)) : 0;
+    const bis = !L ? (ende ? ende.zeile + 1 : feld.length) : von + L * (nah && L <= 40 ? 3 : 2);   // ausschließlich
+    const B = $("kurve").clientWidth, H = 190, l = 34, u = 20, o = 12, w = (B - l - 6) / (bis - ab);
+    const x = z => l + (z - ab + .5) * w, y = v => o + (H - o - u) * (1 - v);
+    const anteil = z => Number(zahl(z)) / grund ** n;
+    const d = el("svg", {width: B, height: H, role: "img", "aria-label": "Kurve der Zeilenzahlen. Die Zahlen stehen auch rechts neben jeder Zeile des Musters."});
+    for (let a = von, i = 0; L && a < bis; a += L, i++)
+      el("rect", {class: "wiederkehr" + (i % 2 ? " zweite" : ""), x: x(a) - w / 2, y: o, width: L * w, height: H - o - u}, d);
+    for (const [v, hoch] of [[0, null], [grund ** -2, n - 2], [1 / grund, n - 1], [1, n]]) {
+      if (hoch !== null && hoch < 0) continue;
+      el("line", {class: "gitter", x1: l, x2: B, y1: y(v), y2: y(v)}, d);
+      const t = el("text", {x: l - 6, y: y(v) + 4, "text-anchor": "end"}, d);
+      t.textContent = hoch === null ? "0" : grund;
+      if (hoch !== null) { const s = el("tspan", {dy: -5, style: "font-size:9px"}, t); s.textContent = hoch; }
+    }
+    const stufe = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find(s => (bis - ab) / s <= Math.min(10, B / 60)) || 10000;
+    for (let z = ab; z < bis; z++) if ((z + 1) % stufe === 0 || (z === 0 && w * (stufe - 1) > 20))
+      el("text", {x: x(z), y: H - 4, "text-anchor": "middle"}, d).textContent = z + 1;
+    let faden = "", punkte = "";
+    for (let z = ab; z < bis; z++) {
+      const p = `${x(z).toFixed(1)} ${y(anteil(z)).toFixed(1)}`;
+      faden += (z === ab ? "M" : "L") + p; punkte += `M${p}h.01`;
+    }
+    if (w >= 4) el("path", {class: "faden", d: faden}, d);     // dichter gedrängt verdeckt die Linie nur die Punkte
+    el("path", {class: "punkte", d: punkte, "stroke-width": Math.max(2.2, Math.min(7, w * .6))}, d);
+    const lot = el("line", {class: "lot", y1: o, y2: H - u, visibility: "hidden"}, d);
+    const treffer = el("circle", {class: "treffer", r: 4.5, visibility: "hidden"}, d);
+    const ruhe = () => {
+      lot.setAttribute("visibility", "hidden"); treffer.setAttribute("visibility", "hidden");
+      $("zahlAblesen").textContent = `Zeile ${ab + 1} bis ${bis}. Zeige auf einen Punkt, um seine Zahl zu lesen.`;
+    };
+    const stelle = e => Math.max(ab, Math.min(bis - 1, ab + Math.floor((e.clientX - d.getBoundingClientRect().left - l) / w)));
+    const lies = e => {
+      const z = stelle(e);
+      lot.setAttribute("x1", x(z)); lot.setAttribute("x2", x(z)); lot.setAttribute("visibility", "visible");
+      treffer.setAttribute("cx", x(z)); treffer.setAttribute("cy", y(anteil(z))); treffer.setAttribute("visibility", "visible");
+      $("zahlAblesen").textContent = `Zeile ${z + 1}: ${gegliedert(zahl(z))}`;
+    };
+    d.addEventListener("pointermove", lies);
+    d.addEventListener("pointerleave", ruhe);
+    d.addEventListener("click", e => {      // zur Zeile im Muster springen
+      lies(e);
+      const z = Math.min(stelle(e), feld.length - 1);
+      if (schmal()) { springZu = z; return; }      // erst beim Wechsel zu »Muster«, sonst wäre die Zahl sofort wieder weg
+      springe(z);
+    });
+    $("kurve").replaceChildren(d);
+    ruhe();
+  }
+  let springZu = null;
+  function springe(z) {
+    if (Stapel.an()) { Stapel.zuZeile(z); return; }
+    scrollTo({top: scrollY + svg.getBoundingClientRect().top + (z + 1) * k - innerHeight * .4});
+  }
+  gruppe("teil").forEach(e => e.onchange = () => {      // nur auf dem Handy: Muster, Spalten vergleichen oder Zahlen
+    zeige(); maleVergleich(); maleVerlauf(); neueZeichnung(); Stapel.brauche();
+    scrollTo(0, 0);
+    if (wahl("teil") === "muster" && springZu !== null) springe(springZu);
+    springZu = null;
+  });
+  gruppe("ausschnitt").forEach(e => e.onchange = maleVerlauf);
+  for (let w = 1; w <= 8; w++) {
+    const tr = $("schwellen").tBodies[0].insertRow();
+    tr.innerHTML = `<td><label><input type="radio" name="schwelle" value="${w}"${w === ORIGINAL ? " checked" : ""}> ${w}${w === ORIGINAL ? " (Original)" : ""}</label></td><td></td><td></td>`;
+    tr.onclick = () => { if (gewaehlt === w) return; tr.querySelector("input").checked = true; gewaehlt = w; erforsche(); };
+  }
+  function wechsle() {         // das angefangene Blatt beim Erforschen beiseitelegen
+    if (vorfuehrung) { vorfuehrung = false; if (selbst()) { blattNeu(); return; } }     // das Beispiel nicht weitermalen lassen
+    laeuft = false; zeigeFehler = false; abgelehnt = null; sage(); Kern.halt();
+    if (forscht()) {
+      if (!abgelegt) abgelegt = {n, feld, pos, fehler, muster, gesehen, ende, aktionen, vorgabe, setzen, breite: $("breite").value, beginn: wahl("beginn")};
+      if (wahl("beginn") === "vorgabe" && !startzeile.includes(1)) zufallszeile();
+      erforsche();
+    } else {
+      if (abgelegt) {
+        const a = abgelegt; abgelegt = null; schwelle = ORIGINAL;
+        ({n, feld, pos, fehler, muster, gesehen, ende, aktionen, vorgabe, setzen} = a);
+        $("breite").value = a.breite;
+        document.querySelector(`input[name=beginn][value=${a.beginn}]`).checked = true;
+      }
+      if (imKern()) Kern.betritt(); else { zeige(); neueZeichnung(); zeige(); }
+    }
+  }
+  const maleNeu = () => zeilen.forEach((_, z) => maleZeile(z));      // nur schon gezeichnete Zeilen
+  $("offeneKreise").onchange = () => { maleNeu(); Stapel.brauche(); merke(); };
+  gruppe("zahl").forEach(e => e.onchange = () => { if (forscht() && !setzen) maleVerlauf(); neueZeichnung(); zeige(); });
+  addEventListener("scroll", () => { if (forscht() && wahl("feld") === "blatt") maleSichtbare(); }, {passive: true});
+
+  function einstellung() {     // Handgemaltes nicht durch eine Einstellung verlieren
+    if (forscht()) { if (wahl("beginn") === "vorgabe" && !vorgabe && !startzeile.includes(1)) zufallszeile(); erforsche(); return; }
+    if (selbst() && !setzen && pos > (vorgabe ? n : 0)) { sage("Die Änderung gilt ab dem nächsten neuen Blatt."); zeige(); }
+    else blattNeu();
+  }
+  $("breite").oninput = einstellung;
+  $("tempo").oninput = () => { if (wahl("feld") === "turm") Turm.zeige(); else zeige(); };
+  gruppe("beginn").forEach(e => e.onchange = einstellung);
+  gruppe("art").forEach(e => e.onchange = wechsle);
+  gruppe("fehler").forEach(e => e.onchange = () => { zeigeFehler = false; abgelehnt = null; sage(); maleRahmen(); zeige(); });
+  document.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || !selbst() || $("anleitung").open || wahl("feld") === "turm") return;
+    const t = e.key.toLowerCase();
+    if (t === "k") entscheide(pos, 1);
+    else if (t === "l") entscheide(pos, 0);
+    else if (t === "backspace") radiere();
+    else return;
+    e.preventDefault();
+  });
+  let alteBreite = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== alteBreite && wahl("feld") === "blatt" && !imKern()) { alteBreite = innerWidth; if (forscht() && !vorgabe) maleVergleich(); if (forscht() && !setzen) maleVerlauf(); neueZeichnung(); zeige(); } });
+
+  /* Aufbewahren */
+  const SPEICHER = "lisa-blatt";
+  const begonnen = () => { const b = abgelegt || {pos, vorgabe, n}; return b.pos > (b.vorgabe ? b.n : 0); };
+  function zustand() {         // alles, was nötig ist, um hier weiterzumachen
+    const b = abgelegt || {n, feld, vorgabe, setzen, aktionen};
+    return {
+      format: "lisa", version: 1, art: wahl("art"), fehler: wahl("fehler"), tempo: +$("tempo").value, offeneKreise: $("offeneKreise").checked, zahl: basis(), kern: Kern.zustand(),
+      blatt: {spalten: b.n, ersteZeileVorgegeben: b.vorgabe, ersteZeileOffen: b.setzen,
+        zeilen: b.feld.map(z => z.join("")).filter(z => z), aktionen: b.aktionen},   // 1 = Kreis, 0 = leer
+      forschen: {spalten: +$("breite").value, ersteZeileVorgegeben: wahl("beginn") === "vorgabe",
+        schwelle: gewaehlt, startzeile: startzeile.join(""), stapel: Stapel.zustand()}
+    };
+  }
+  function istZustand(d) {
+    const breiteOk = b => Number.isInteger(b) && b >= 1 && b <= MAX_BREITE;
+    const b = d?.blatt, f = d?.forschen;
+    return d?.format === "lisa" && d.version === 1 && ["zu", "selbst", "forschen", "kern"].includes(d.art)
+      && ["sofort", "spaeter"].includes(d.fehler) && Number.isInteger(d.tempo) && d.tempo >= 0 && d.tempo < TEMPO.length
+      && breiteOk(b?.spalten) && breiteOk(f?.spalten) && Array.isArray(b.zeilen) && b.zeilen.length <= 2 * MAX_ZEILEN
+      && b.zeilen.every((z, i) => typeof z === "string" && /^[01]+$/.test(z)
+        && (z.length === b.spalten || (z.length < b.spalten && i === b.zeilen.length - 1 && !(b.ersteZeileVorgegeben && i === 0))))
+      && (!b.ersteZeileVorgegeben || b.zeilen.length > 0) && (!b.ersteZeileOffen || (b.ersteZeileVorgegeben && b.zeilen.length === 1))
+      && Array.isArray(b.aktionen) && b.aktionen.every(Number.isInteger)
+      && [1, 2, 3, 4, 5, 6, 7, 8].includes(f.schwelle) && typeof f.startzeile === "string"
+      && /^[01]+$/.test(f.startzeile) && f.startzeile.length === MAX_BREITE;
+  }
+  function stelleHer(d) {
+    const b = d.blatt, f = d.forschen;
+    laeuft = false; zeigeFehler = false; abgelehnt = null; abgelegt = null; schwelle = ORIGINAL; sage();
+    waehle("art", d.art === "forschen" ? "zu" : d.art); waehle("fehler", d.fehler);
+    waehle("beginn", b.ersteZeileVorgegeben ? "vorgabe" : "einfach");
+    $("tempo").value = d.tempo; $("breite").value = b.spalten; $("offeneKreise").checked = d.offeneKreise !== false;
+    waehle("zahl", d.zahl === 3 ? 3 : 2); Kern.stelleHer(d.kern);
+    neuesSpiel();
+    const zeilen = b.zeilen.map(z => Array.from(z, Number));
+    if (vorgabe) {
+      feld[0] = zeilen.shift(); setzen = !!b.ersteZeileOffen;
+      if (!setzen) { pos = n; zeileFertig(0); }
+    }
+    zeilen.flat().forEach(setze);          // nachspielen: ergibt Fehler und Spielende von selbst
+    aktionen = b.aktionen.filter(a => a >= 0 && a < pos);
+    gewaehlt = f.schwelle; waehle("schwelle", gewaehlt);
+    Array.from(f.startzeile, Number).forEach((w, i) => startzeile[i] = w);
+    if (d.art === "forschen") {
+      waehle("art", "forschen"); wechsle();
+      $("breite").value = f.spalten; waehle("beginn", f.ersteZeileVorgegeben ? "vorgabe" : "einfach"); Stapel.stelleHer(f.stapel);
+      erforsche();
+    } else { Stapel.stelleHer(f.stapel); zeige(); neueZeichnung(); if (imKern()) Kern.betritt(); else zeige(); }
+  }
+  let merkUhr = 0;
+  function merkeJetzt() {
+    clearTimeout(merkUhr); merkUhr = 0;
+    if (vorfuehrung) return;
+    try { localStorage.setItem(SPEICHER, JSON.stringify(zustand())); } catch { /* Browser erlaubt kein Speichern */ }
+  }
+  function merke() { if (!merkUhr) merkUhr = setTimeout(merkeJetzt, 400); }
+  addEventListener("pagehide", merkeJetzt);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) merkeJetzt(); });
+
+  const dateiname = () => `lisa-${n}-spalten${schwelle === ORIGINAL ? "" : `-ab-${schwelle}`}-${zeitstempel()}`;
+  $("speichern").onclick = () => ladeHerunter(JSON.stringify(zustand(), null, 1), "application/json", dateiname() + ".json");
+  $("oeffnen").onclick = () => $("datei").click();
+  $("zurueckholen").onclick = () => { const d = voriges; voriges = null; stelleHer(d); folge(); };
+  $("bild").onclick = () => imHellen(() => {
+    if (imKern()) { ladeHerunter(Kern.alsSvg(), "image/svg+xml", `${Kern.bildname()}-${zeitstempel()}.svg`); return; }
+    if (Stapel.an()) { ladeHerunter(Stapel.alsSvg(), "image/svg+xml", dateiname().replace("-spalten", "-spalten-stapel") + ".svg"); return; }
+    for (let z = 0; z < feld.length; z++) if (!zeilen[z]) maleZeile(z);
+    const b = svg.cloneNode(true), [x, y, w, h] = svg.getAttribute("viewBox").split(" ");
+    b.removeAttribute("class"); b.querySelector(".jetzt")?.remove();
+    const regeln = [...$("stil").sheet.cssRules].map(c => c.cssText)
+      .filter(c => /^\.(linie|offen|voll|nr|zahl|umriss|block|klammer|fehler)\b/.test(c)).join("\n")
+      .replace(/var\((--[a-z]+)\)/g, (_, v) => farbe(v));
+    const papier = el("g", {}), titel = el("title", {}), stil = el("style", {});
+    titel.textContent = `Life in silent areas, ${n} ${n === 1 ? "Spalte" : "Spalten"}`;
+    stil.textContent = regeln + "\ntext{font-family:" + SCHRIFT + "}";
+    const p = el("pattern", {id: "karo", width: 1, height: 1, patternUnits: "userSpaceOnUse"}, el("defs", {}, papier));
+    el("path", {d: "M1 0H0V1", fill: "none", stroke: farbe("--karo"), "stroke-width": .08}, p);
+    el("rect", {x, y, width: w, height: h, fill: farbe("--papier")}, papier);
+    el("rect", {x, y, width: w, height: h, fill: "url(#karo)"}, papier);
+    b.prepend(titel, stil, papier);
+    ladeHerunter(new XMLSerializer().serializeToString(b), "image/svg+xml", dateiname() + ".svg");
+  });
+
+  /* Beispiel beim ersten Besuch */
+  function fuehreVor() {
+    vorfuehrung = true;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) aktualisiere(rechne(() => ende));
+    else starte();
+  }
+  // Sobald jemand selbst etwas tut, ist es ein gewöhnliches Blatt. Den Wechsel der Spielart behandelt wechsle().
+  document.addEventListener("click", e => { if (e.target.closest("#tun button:not(#optionenKnopf),#optionen button:not([data-farbschema])")) vorfuehrung = false; }, true);
+  document.addEventListener("input", e => { if (e.target.name !== "art") vorfuehrung = false; }, true);
+
+  /* Anfang */
+  function beginne() {         // beim Öffnen der App; liefert, ob ein früheres Blatt gemerkt war
+    let gemerkt = null;
+    try { gemerkt = JSON.parse(localStorage.getItem(SPEICHER)); } catch { /* nichts Brauchbares gemerkt */ }
+    blattNeu();
+    if (!istZustand(gemerkt)) return false;
+    stelleHer(gemerkt);
+    if (begonnen() && !ende && !forscht() && !imKern()) { sage(`Dein letztes Blatt ist wieder da. Weiter geht es in Zeile ${Math.floor(pos / n) + 1}, Spalte ${pos % n + 1}.`); zeige(); }
+    if (!ende) folge();      // bei einem fertigen Blatt bleiben Titel und Link sichtbar
+    return true;
+  }
+  function aufAnfang() {       // die Eingabefelder hat setzeAllesZurueck() schon zurückgestellt
+    abgelegt = null; schwelle = gewaehlt = ORIGINAL; startzeile.fill(0); voriges = null;
+    blattNeu();
+  }
+  return {
+    beginne, aufAnfang, fuehreVor, zeige, sage, merke, istZustand, forscht, imKern, zeichne: neueZeichnung,
+    spiel: () => ({n, feld, ende, schwelle, vorgabe, setzen, startzeile}),      // das Spiel, das gerade zu sehen ist
+    halt() { laeuft = false; },
+    melde(text) { sage(text, true); zeige(); },
+    oeffne(d) { const alt = begonnen() ? zustand() : null; stelleHer(d); voriges = alt; zeige(); folge(); }
+  };
+})();
+
+/* ---------- 3D-Ansicht für Turm und Stapel ---------- */
 /* 3D-Ansichten als Bild: ein kleiner Ersatz für die Leinwand, der SVG schreibt */
-const kurz = x => Math.round(x * 10) / 10;
 class SvgPfad {
   d = "";
   moveTo(x, y) { this.d += `M${kurz(x)} ${kurz(y)}`; }
@@ -1413,7 +1575,6 @@ function svgLeinwand(svg, vorbild) {
   };
   return c;
 }
-const klemme = (x, von, bis) => Math.max(von, Math.min(bis, x));
 // Drehen, verschieben, zoomen mit Maus, Fingern und Tastatur; klick(x, y) meldet einen Klick ohne Ziehen
 function steuere(flaeche, {drehe, schiebe, zoome, bewegt, zurueck, klick}) {
   const finger = new Map(); let weg = 0;
@@ -1455,6 +1616,31 @@ function steuere(flaeche, {drehe, schiebe, zoome, bewegt, zurueck, klick}) {
     if (t) { e.preventDefault(); t(); bewegt(); }
   });
 }
+// Blickwinkel, Zoom und Verschiebung einer 3D-Ansicht. a hält die Werte, groesse() liefert Breite und Höhe der Fläche, mitte() ihren Drehpunkt.
+const BLICK = ["dreh", "neig", "zoom", "vx", "vy"];
+function begrenzeBlick(a) {
+  a.neig = klemme(a.neig, .12, Math.PI / 2); a.zoom = klemme(a.zoom, .3, 12); a.vx = klemme(a.vx, -3, 3); a.vy = klemme(a.vy, -3, 3);
+}
+function blicke(flaeche, a, {start, groesse, mitte, bewegt, klick, naeher, weiter, zurueck: knopf}) {
+  const drehe = (dx, dy) => { a.dreh = (a.dreh - dx) % (2 * Math.PI); a.neig += dy; begrenzeBlick(a); };
+  const schiebe = (dx, dy) => { const [B, H] = groesse(); a.vx += dx / B; a.vy += dy / H; begrenzeBlick(a); };
+  function zoome(f, x = mitte()[0], y = mitte()[1]) {      // der Punkt unter dem Zeiger bleibt, wo er ist
+    const alt = a.zoom, [B, H] = groesse(), [mx, my] = mitte();
+    a.zoom = klemme(a.zoom * f, .3, 12); f = a.zoom / alt;
+    schiebe((1 - f) * (x - mx - a.vx * B), (1 - f) * (y - my - a.vy * H));
+  }
+  const zurueck = () => { for (const x of BLICK) a[x] = start[x]; bewegt(); };
+  steuere(flaeche, {drehe, schiebe, zoome, bewegt, zurueck, klick});
+  naeher.onclick = () => { zoome(1.25); bewegt(); };
+  weiter.onclick = () => { zoome(.8); bewegt(); };
+  knopf.onclick = zurueck;
+}
+// Leinwand scharf auf die Auflösung des Bildschirms einstellen und leeren
+function bereite(flaeche, ctx, B, H) {
+  const f = devicePixelRatio || 1;
+  if (flaeche.width !== Math.round(B * f) || flaeche.height !== Math.round(H * f)) { flaeche.width = Math.round(B * f); flaeche.height = Math.round(H * f); }
+  ctx.setTransform(f, 0, 0, f, 0, 0); ctx.clearRect(0, 0, B, H);
+}
 
 /* ---------- Turm: das Spiel in drei Dimensionen ---------- */
 const Turm = (() => {
@@ -1465,7 +1651,6 @@ const Turm = (() => {
   const START = {darstellung: "papier", sichtbar: 10, abstand: 8, schnitt: 0, offen: true, imBlatt: true, dazwischen: true, dreh: -.5, neig: .5, zoom: 1, vx: 0, vy: 0};
   const flaeche = $("raum"), leinwand = flaeche.getContext("2d");
   let ctx = leinwand, Pfad = Path2D, furBild = false;     // fürs Speichern als Bild zeichnet dieselbe Funktion in ein SVG
-  const farbe = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   let TINTE, PAPIER, KARO, KANTE, MARKER, BLASS, TEXT, TOENE, FEIN, STAB, VERLAUF;      // setzt farben() passend zu hell oder dunkel
 
   /* Spiel: Eine Schicht ist ein Int8Array mit den Verbindungen je Kästchen, -1 = leer oder noch offen */
@@ -1715,9 +1900,7 @@ const Turm = (() => {
   function male() {
     malt = false;
     if (!aktiv() || !B || !H) return;   // Größe noch unbekannt, der ResizeObserver meldet sich gleich
-    const f = devicePixelRatio || 1;
-    if (flaeche.width !== Math.round(B * f) || flaeche.height !== Math.round(H * f)) { flaeche.width = Math.round(B * f); flaeche.height = Math.round(H * f); }
-    ctx.setTransform(f, 0, 0, f, 0, 0); ctx.clearRect(0, 0, B, H);
+    bereite(flaeche, leinwand, B, H);
     zeichne();
   }
   function zeichne() {
@@ -1826,7 +2009,7 @@ const Turm = (() => {
       : `Schicht ${zahl(neueste() + 1)}, Reihe ${Math.floor(pos % N / S) + 1}, Spalte ${pos % S + 1}`);
     flaeche.setAttribute("aria-label", `Turm mit ${S} mal ${Z} Kästchen je Schicht, ${zahl(Math.floor(pos / N))} fertige Schichten`);
     $("tempoWert").textContent = TEMPO[$("tempo").value] + " Kästchen pro Sekunde";
-    document.body.classList.toggle("turmForscht", f);
+    document.body.classList.toggle("turmForscht", f); zeigeGruppen();
     if (f) zeigeForschung();
     maleSchicht(); brauche(); merke();
   }
@@ -1872,7 +2055,7 @@ const Turm = (() => {
   for (const [id, was] of [["tOffen", "offen"], ["tImBlatt", "imBlatt"], ["tDazwischen", "dazwischen"]])
     $(id).onchange = () => { a[was] = $(id).checked; zeige(); };
 
-  document.getElementsByName("tDarstellung").forEach(e => e.onchange = () => { a.darstellung = wahl("tDarstellung"); zeige(); });
+  gruppe("tDarstellung").forEach(e => e.onchange = () => { a.darstellung = wahl("tDarstellung"); zeige(); });
 
   /* Erforschen: Schwelle ändern, Grundflächen vergleichen, Zahlen verfolgen */
   let gewaehlteSchwelle = VORGABE, zuschau = null;    // zuschau: beiseitegelegter Turm vom Zuschauen
@@ -2013,8 +2196,8 @@ const Turm = (() => {
     } else if (!laeuft) { maleTabelle(); maleFlaechen(); }
     maleKurve();
   }
-  document.getElementsByName("tAusschnitt").forEach(e => e.onchange = maleKurve);
-  document.getElementsByName("tArt").forEach(e => e.onchange = () => {
+  gruppe("tAusschnitt").forEach(e => e.onchange = maleKurve);
+  gruppe("tArt").forEach(e => e.onchange = () => {
     if (forscht()) {
       zuschau ||= stand(); erforsche();
     } else {
@@ -2025,22 +2208,13 @@ const Turm = (() => {
   });
 
   /* Drehen, verschieben, zoomen */
-  function drehe(dx, dy) { a.dreh = (a.dreh - dx) % (2 * Math.PI); a.neig = klemme(a.neig + dy, .12, Math.PI / 2); }
-  function schiebe(dx, dy) { a.vx = klemme(a.vx + dx / B, -3, 3); a.vy = klemme(a.vy + dy / H, -3, 3); }
-  function zoome(f, x = B / 2, y = H / 2) {        // der Punkt unter dem Zeiger bleibt, wo er ist
-    const alt = a.zoom; a.zoom = klemme(a.zoom * f, .3, 12); f = a.zoom / alt;
-    schiebe((1 - f) * (x - B / 2 - a.vx * B), (1 - f) * (y - H / 2 - a.vy * H));
-  }
-  const bewegt = () => { unruhig(); brauche(); merke(); };
-  function zurueck() { for (const x of ["dreh", "neig", "zoom", "vx", "vy"]) a[x] = START[x]; bewegt(); }
-  steuere(flaeche, {drehe, schiebe, zoome, bewegt, zurueck, klick(x, y) {      // diese Schicht daneben legen
-    const f = devicePixelRatio || 1;
-    const t = lagen.findLast(l => l.blatt ? leinwand.isPointInPath(l.blatt, x * f, y * f) : Math.hypot(x - l.x, y - l.y) <= Math.max(l.r, 6));
-    if (t) { gewaehlt = t.h; zeige(); }
-  }});
-  $("tNah").onclick = () => { zoome(1.25); bewegt(); };
-  $("tFern").onclick = () => { zoome(.8); bewegt(); };
-  $("tZurueck").onclick = zurueck;
+  blicke(flaeche, a, {start: START, groesse: () => [B, H], mitte: () => [B / 2, H / 2], naeher: $("tNah"), weiter: $("tFern"), zurueck: $("tZurueck"),
+    bewegt() { unruhig(); brauche(); merke(); },
+    klick(x, y) {                    // diese Schicht daneben legen
+      const f = devicePixelRatio || 1;
+      const t = lagen.findLast(l => l.blatt ? leinwand.isPointInPath(l.blatt, x * f, y * f) : Math.hypot(x - l.x, y - l.y) <= Math.max(l.r, 6));
+      if (t) { gewaehlt = t.h; zeige(); }
+    }});
   new ResizeObserver(() => { B = flaeche.clientWidth; H = flaeche.clientHeight; brauche(); }).observe(flaeche);
 
   /* Aufbewahren: Der Turm folgt allein aus den Regeln, es genügt also, wie weit er ist. */
@@ -2060,7 +2234,7 @@ const Turm = (() => {
     for (const x in START) a[x] = typeof d.ansicht?.[x] === typeof START[x] ? d.ansicht[x] : START[x];
     if (a.darstellung !== "kugeln") a.darstellung = "papier";
     a.sichtbar = klemme(Math.round(a.sichtbar), 1, 60); a.abstand = klemme(Math.round(a.abstand), 4, 50);
-    a.neig = klemme(a.neig, .12, Math.PI / 2); a.zoom = klemme(a.zoom, .3, 12); a.vx = klemme(a.vx, -3, 3); a.vy = klemme(a.vy, -3, 3);
+    begrenzeBlick(a);
     if (ganz(d.tempo, 0, TEMPO.length - 1)) $("tempo").value = d.tempo;
     gewaehlteSchwelle = f.schwelle; waehle("tSchwelle", f.schwelle); waehle("tArt", f.an ? "forschen" : "zu");
     const flaeche = f.an ? f : d;
@@ -2124,7 +2298,7 @@ const Stapel = (() => {
   let ctx = leinwand, Pfad = Path2D, furBild = false;
   let B = 0, H = 0, malt = false, unruhig = false, ruheUhr = 0;
   let blaetter = [], bekannt = new Map();        // blaetter[0] liegt unten; bekannt: schon durchgerechnete Spiele
-  const an = () => forscht() && !setzen && +$("sDazu").value > 0;
+  const an = () => Blatt.forscht() && !Blatt.spiel().setzen && +$("sDazu").value > 0;
   const aktiv = () => an() && wahl("feld") === "blatt";
   const brauche = () => { if (!malt && aktiv()) { malt = true; requestAnimationFrame(male); } };
 
@@ -2132,7 +2306,7 @@ const Stapel = (() => {
     $("sWahl").hidden = !an();
     $("sDazuWert").textContent = $("sDazu").value;
     if (!an()) { blaetter = []; bekannt.clear(); return; }
-    const schritt = +wahl("sBreiten"), neu = new Map();
+    const {n, feld, ende, schwelle, vorgabe, startzeile} = Blatt.spiel(), schritt = +wahl("sBreiten"), neu = new Map();
     blaetter = [];
     for (let b = n; b > 0 && blaetter.length <= +$("sDazu").value; b -= schritt) {
       const erste = vorgabe ? startzeile.slice(0, b) : null, name = [b, schwelle, erste ? erste.join("") : ""].join(":");
@@ -2152,10 +2326,10 @@ const Stapel = (() => {
   // Nach dem Ende kehrt der Block unverändert wieder, deshalb lässt sich auch ein längeres Blatt mit einem kürzeren vergleichen
   const zeile = ({feld, ende}, z) => feld[z] || (ende?.art === "wiederholung" ? feld[ende.von + (z - ende.von) % block(ende)] : undefined);
 
-  const linkerRand = b => wahl("sKante") === "rechts" ? n - b.breite : 0;
+  const linkerRand = b => wahl("sKante") === "rechts" ? Blatt.spiel().n - b.breite : 0;
   const RAND = () => B < 700 ? 115 : 240, mitteX = () => (B - RAND() + 30) / 2, mitteY = () => (H - 30) / 2;
   function kamera(ab, bis) {
-    const Z = bis - ab, h = blaetter.length - 1, abstand = $("sAbstand").value / 10, hoehe = h * abstand, D = 1.6 * Math.hypot(n, Z, hoehe) + 6;
+    const {n} = Blatt.spiel(), Z = bis - ab, h = blaetter.length - 1, abstand = $("sAbstand").value / 10, hoehe = h * abstand, D = 1.6 * Math.hypot(n, Z, hoehe) + 6;
     const ca = Math.cos(a.dreh), sa = Math.sin(a.dreh), cn = Math.cos(a.neig), sn = Math.sin(a.neig);
     const roh = (s, z, h) => {
       const x = s - n / 2, y = z - Z / 2, hh = h * abstand - hoehe / 2, y1 = x * sa + y * ca, k = D / (D - y1 * cn - hh * sn);
@@ -2175,14 +2349,12 @@ const Stapel = (() => {
   function male() {
     malt = false;
     if (!aktiv() || !B || !H) return;
-    const f = devicePixelRatio || 1;
-    if (flaeche.width !== Math.round(B * f) || flaeche.height !== Math.round(H * f)) { flaeche.width = Math.round(B * f); flaeche.height = Math.round(H * f); }
-    ctx.setTransform(f, 0, 0, f, 0, 0); ctx.clearRect(0, 0, B, H);
+    bereite(flaeche, leinwand, B, H);
     zeichne();
   }
   function zeichne() {
-    const [TINTE, PAPIER, KARO, KANTE, MARKER, BLASS, ROT] = ["--tinte", "--papier", "--karo", "--kante", "--marker", "--blass", "--rotstift"]
-      .map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+    const {n} = Blatt.spiel();
+    const [TINTE, PAPIER, KARO, KANTE, MARKER, BLASS, ROT] = ["--tinte", "--papier", "--karo", "--kante", "--marker", "--blass", "--rotstift"].map(farbe);
     const ab = $("sAb").value - 1, bis = Math.min(ab + +$("sZeilen").value, Math.max(...blaetter.map(b => b.feld.length)));
     const p = kamera(ab, bis), rechtsbuendig = wahl("sKante") === "rechts", offene = $("offeneKreise").checked, schilder = [], nummern = [];
     const grob = unruhig && !furBild && blaetter.reduce((summe, b) => summe + b.breite * Math.max(0, Math.min(bis, b.feld.length) - ab), 0) > 5000;
@@ -2240,11 +2412,7 @@ const Stapel = (() => {
   }
   function maleKreise({feld}, q, ab, schluss, offene, grob, tinte, papier) {
     const kreis = (z, s) => feld[z]?.[s] === 1;
-    const istVoll = (z, s) => {
-      let v = 0;
-      for (let dz = -1; dz <= 1; dz++) for (let ds = -1; ds <= 1; ds++) if ((dz || ds) && kreis(z + dz, s + ds)) v++;
-      return v >= schwelle;
-    };
+    const {schwelle} = Blatt.spiel(), istVoll = (z, s) => zaehleVerbindungen(kreis, z, s) >= schwelle;
     const arten = [];                // je Zeile: 0 = nichts zu zeichnen, 1 = offen, 2 = ausgefüllt
     for (let z = ab; z < schluss; z++) arten[z] = feld[z].map((w, s) => !w ? 0 : istVoll(z, s) ? 2 : offene ? 1 : 0);
     const linien = DICKEN.map(() => new Pfad()), offen = new Pfad(), voll = new Pfad(), flach = Math.sin(a.neig), mass = q(0, ab)[2], fein = furBild || mass > 7;
@@ -2252,7 +2420,8 @@ const Stapel = (() => {
       if (!arten[z][s]) continue;
       const pfad = arten[z][s] === 2 ? voll : offen, [x, y] = mitte(s, z, s, z);
       if (grob) { const m = q(x, y), r = m[2] * RADIUS; pfad.rect(m[0] - r, m[1] - r * flach, 2 * r, 2 * r * flach); continue; }
-      if ($("sVerbindungen").checked) for (const [z2, s2] of [[z, s - 1], [z - 1, s - 1], [z - 1, s], [z - 1, s + 1]]) {
+      if ($("sVerbindungen").checked) for (const [dz, ds] of FRUEHERE) {
+        const z2 = z + dz, s2 = s + ds;
         if (!arten[z2]?.[s2]) continue;
         const [x2, y2] = mitte(s2, z2, s2, z2), l = Math.hypot(x2 - x, y2 - y) / RADIUS, r1 = groesse(s, z) / l, r2 = groesse(s2, z2) / l;
         const nr = stabNr(s, (z - z2) * 3 + s2 - s + 1), linie = linien[dickeNr(nr, z)];
@@ -2274,36 +2443,26 @@ const Stapel = (() => {
   function alsSvg() {
     const svg = el("svg", {width: B, height: H, viewBox: `0 0 ${B} ${H}`});
     el("title", {}, svg).textContent = `Life in silent areas, Blätter mit ${blaetter.map(b => b.breite).sort((x, y) => x - y).join(", ")} Spalten übereinander`;
-    el("rect", {width: B, height: H, fill: getComputedStyle(document.documentElement).getPropertyValue("--papier").trim()}, svg);
+    el("rect", {width: B, height: H, fill: farbe("--papier")}, svg);
     ctx = svgLeinwand(svg, leinwand); Pfad = SvgPfad; furBild = true;
     try { zeichne(); } finally { ctx = leinwand; Pfad = Path2D; furBild = false; }
     return new XMLSerializer().serializeToString(svg);
   }
 
   /* Bedienung */
-  const drehe = (dx, dy) => { a.dreh = (a.dreh - dx) % (2 * Math.PI); a.neig = klemme(a.neig + dy, .12, Math.PI / 2); };
-  const schiebe = (dx, dy) => { a.vx = klemme(a.vx + dx / B, -3, 3); a.vy = klemme(a.vy + dy / H, -3, 3); };
-  function zoome(f, x = mitteX(), y = mitteY()) {
-    const alt = a.zoom; a.zoom = klemme(a.zoom * f, .3, 12); f = a.zoom / alt;
-    schiebe((1 - f) * (x - mitteX() - a.vx * B), (1 - f) * (y - mitteY() - a.vy * H));
-  }
-  function bewegt() { unruhig = true; clearTimeout(ruheUhr); ruheUhr = setTimeout(() => { unruhig = false; brauche(); }, 180); brauche(); merke(); }
-  const zurueck = () => { Object.assign(a, START); bewegt(); };
-  steuere(flaeche, {drehe, schiebe, zoome, bewegt, zurueck});
-  $("sNah").onclick = () => { zoome(1.25); bewegt(); };
-  $("sFern").onclick = () => { zoome(.8); bewegt(); };
-  $("sZurueck").onclick = zurueck;
+  function bewegt() { unruhig = true; clearTimeout(ruheUhr); ruheUhr = setTimeout(() => { unruhig = false; brauche(); }, 180); brauche(); Blatt.merke(); }
+  blicke(flaeche, a, {start: START, groesse: () => [B, H], mitte: () => [mitteX(), mitteY()], bewegt, naeher: $("sNah"), weiter: $("sFern"), zurueck: $("sZurueck")});
   $("sVonOben").onclick = () => { Object.assign(a, START, {dreh: 0, neig: Math.PI / 2}); bewegt(); };
   new ResizeObserver(() => { B = flaeche.clientWidth; H = flaeche.clientHeight; brauche(); }).observe(flaeche);
   $("sDazu").oninput = () => {
     const vorher = blaetter.length > 0;
     rechne();
-    if (vorher !== an()) { zeige(); neueZeichnung(); }      // zwischen flachem Blatt und Stapel wechseln
-    merke();
+    if (vorher !== an()) { Blatt.zeige(); Blatt.zeichne(); }      // zwischen flachem Blatt und Stapel wechseln
+    Blatt.merke();
   };
-  const neuRechnen = () => { rechne(); merke(); };
+  const neuRechnen = () => { rechne(); Blatt.merke(); };
   for (const id of ["sAb", "sZeilen", "sAbstand", "sUnterschiede", "sVerbindungen"]) $(id).oninput = neuRechnen;
-  for (const name of Object.values(WAHLEN)) document.getElementsByName(name).forEach(e => e.onchange = neuRechnen);
+  for (const name of Object.values(WAHLEN)) gruppe(name).forEach(e => e.onchange = neuRechnen);
 
   function zustand() {
     const z = {ansicht: {...a}};
@@ -2316,10 +2475,10 @@ const Stapel = (() => {
     $("sAb").max = MAX_ZEILEN;       // die wirkliche Grenze setzt rechne()
     for (const x in REGLER) $(REGLER[x]).value = Number.isFinite(z?.[x]) ? z[x] : $(REGLER[x]).defaultValue;
     for (const x in HAKEN) $(HAKEN[x]).checked = typeof z?.[x] === "boolean" ? z[x] : $(HAKEN[x]).defaultChecked;
-    for (const x in WAHLEN) document.getElementsByName(WAHLEN[x]).forEach((e, _, alle) =>
+    for (const x in WAHLEN) gruppe(WAHLEN[x]).forEach((e, _, alle) =>
       e.checked = [...alle].some(w => w.value === z?.[x]) ? e.value === z[x] : e.defaultChecked);
     for (const x in START) a[x] = Number.isFinite(z?.ansicht?.[x]) ? z.ansicht[x] : START[x];
-    a.neig = klemme(a.neig, .12, Math.PI / 2); a.zoom = klemme(a.zoom, .3, 12); a.vx = klemme(a.vx, -3, 3); a.vy = klemme(a.vy, -3, 3);
+    begrenzeBlick(a);
   }
   return {
     an, rechne, brauche, alsSvg, zustand, stelleHer,
@@ -2334,7 +2493,7 @@ const Kern = (() => {
   const MAX_DIAGONALEN = 180, MAX_K = 26, OBEN = 1;
   const flaeche = $("kRaum"), leinwand = flaeche.getContext("2d");
   const ruhig = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const an = () => wahl("art") === "kern";
+  const an = () => Blatt.imKern();
   const aktiv = () => an() && wahl("feld") === "blatt";
   const station = () => +wahl("kStation");
   let B = 0, laeuft = false, zuletzt = 0, guthaben = 0, malt = false;
@@ -2347,18 +2506,14 @@ const Kern = (() => {
     const a = art(z, s);
     if (!a) return;
     t[a === 2 ? "voll" : "offen"] += merkPfad(`${z},${s}`, () => kreisPfad(z, s));
-    [[z, s - 1], [z - 1, s - 1], [z - 1, s], [z - 1, s + 1]].forEach(([z2, s2], i) => {
+    FRUEHERE.forEach(([dz, ds], i) => {
+      const z2 = z + dz, s2 = s + ds;
       if (!art(z2, s2)) return;
       const [nr, d] = merkPfad(`${z},${s},${i}`, () => { const l = DICKEN.map(() => ""); linieDazu(l, z, s, z2, s2); const nr = l.findIndex(x => x); return [nr, l[nr]]; });
       t.linien[nr] += d;
     });
   }
-  const verbunden = (kreis, z, s) => {
-    let v = 0;
-    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if ((a || b) && kreis(z + a, s + b)) v++;
-    return v;
-  };
-  const artVon = kreis => (z, s) => !kreis(z, s) ? 0 : verbunden(kreis, z, s) >= ORIGINAL ? 2 : 1;
+  const artVon = kreis => (z, s) => !kreis(z, s) ? 0 : zaehleVerbindungen(kreis, z, s) >= ORIGINAL ? 2 : 1;
   function rechneZeilen(breite, hoehe) {      // ohne auf das Ende zu achten
     let vor = new Int8Array(breite + 2).fill(-1);
     return Array.from({length: hoehe}, () => { vor = naechsteZeile(vor, breite, ORIGINAL); return Array.from(vor.subarray(1, breite + 1), v => v >= 0); });
@@ -2405,7 +2560,8 @@ const Kern = (() => {
   function zieheGrenze() {
     const w = grenze(), ganz = zeilen > 0 && fertig2();
     zeilen = Math.max(30, Math.ceil(w * 5 / 3) + 15);
-    if (!zieht || !spalten) spalten = Math.max(klemme(w + 8, 26, 68), Math.floor(B / MAX_K - 2.7));      // auf breiten Bildschirmen bis zum Rand else spalten = Math.max(spalten, w + 2);
+    if (!zieht || !spalten) spalten = Math.max(klemme(w + 8, 26, 68), Math.floor(B / MAX_K - 2.7));      // auf breiten Bildschirmen bis zum Rand
+    else spalten = Math.max(spalten, w + 2);       // beim Ziehen nach rechts wächst der Platz mit
     blatt = rechneZeilen(w, zeilen + 2); ergebnis = spiele(w, ORIGINAL).ende;
     brauchtKern(spalten, zeilen);
     const a = artVon((z, s) => blatt[z]?.[s] === true), b = artVon(imKern);
@@ -2432,7 +2588,6 @@ const Kern = (() => {
     const weit = Math.max(30, Math.min(diagonalen(), d + (d % 2 ? 2 * i / (d + 1) : 2 * i / (d + 2))) + 1);
     return {...passe(weit + 1, MAX_K * 1.5), h: B / 2 + 40};
   };
-  const farbe = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   function bild() {                  // was zu sehen ist, für Leinwand und SVG gleich
     const {k, h, links} = masse(), f = [], eins = station() === 1;
     const kasten = (x, y, b, h) => `M${f3(x)} ${f3(y)}h${f3(b)}v${f3(h)}h${f3(-b)}Z`;
@@ -2614,7 +2769,7 @@ const Kern = (() => {
     $("kTempoWert").textContent = TEMPO[$("kTempo").value] + " Kästchen pro Sekunde";
     flaeche.setAttribute("aria-label", (nr === 1 ? "Der Kern ohne rechten Rand. " : "Der Kern mit einem rechten Rand, Abweichungen sind rot hinterlegt. ") + text());
     if (nr === 3) zeigeWeg(); else brauche();
-    merke();
+    Blatt.merke();
   }
   function vonVorn() {
     laeuft = false;
@@ -2634,19 +2789,19 @@ const Kern = (() => {
     }
     requestAnimationFrame(takt);
   }
-  const zeigeAlles = () => globalThis.zeige();      // Meldung und Knöpfe gemeinsam mit dem Blatt
+  const zeigeAlles = () => Blatt.zeige();      // Meldung und Knöpfe gemeinsam mit dem Blatt
   function starte() {
     if (fertig()) vonVorn();
-    laeuft = true; guthaben = 1; zuletzt = performance.now(); sage(); zeigeAlles(); requestAnimationFrame(takt);
+    laeuft = true; guthaben = 1; zuletzt = performance.now(); Blatt.sage(); zeigeAlles(); requestAnimationFrame(takt);
   }
   function betritt() {               // beim ersten Betreten läuft die Station von selbst los
-    laeuft = false; sage(); zeigeAlles();
+    laeuft = false; Blatt.sage(); zeigeAlles();
     const nr = station();
     if (nr === 3 || (nr === 1 ? d + i : reihe) > 0) return;
     if (ruhig()) ganz(); else starte();
   }
   function ganz() { laeuft = false; if (station() === 1) while (!fertig1()) weiter1(); else reihe = zeilen; zeigeAlles(); }
-  const tue = f => () => { laeuft = false; sage(); f(); zeigeAlles(); };
+  const tue = f => () => { laeuft = false; Blatt.sage(); f(); zeigeAlles(); };
   $("kStart").onclick = () => { if (laeuft) { laeuft = false; zeigeAlles(); } else starte(); };
   $("kSchritt").onclick = tue(() => { if (station() === 2) { reihe++; return; } const e = d; while (d === e && !fertig1()) weiter1(); });
   $("kEnde").onclick = ganz;
@@ -2655,18 +2810,24 @@ const Kern = (() => {
   $("kHinunter").onclick = tue(() => { if (weg.length > 1) weg.pop(); mehr = 24; });
   $("kMehr").onclick = () => { mehr += 48; zeigeWeg(); };
   $("kTakt").onchange = $("kTempo").oninput = () => zeigeAlles();
-  $("kGrenze").oninput = () => { zieheGrenze(); sage(); zeigeAlles(); };
-  $("kSpalten").oninput = () => { beginne3(); sage(); zeigeAlles(); };
-  document.getElementsByName("kStation").forEach(e => e.onchange = betritt);
+  $("kGrenze").oninput = () => { zieheGrenze(); Blatt.sage(); zeigeAlles(); };
+  $("kSpalten").oninput = () => { beginne3(); Blatt.sage(); zeigeAlles(); };
+  gruppe("kStation").forEach(e => e.onchange = betritt);
 
   // Die Grenze lässt sich auch direkt auf dem Papier verschieben
   const amStrich = e => station() === 2 && Math.abs(e.clientX - flaeche.getBoundingClientRect().left - (masse().links + grenze()) * masse().k) < (e.pointerType === "mouse" ? 10 : 22);
   flaeche.addEventListener("pointerdown", e => { if (e.button === 0 && amStrich(e)) { zieht = true; flaeche.setPointerCapture(e.pointerId); e.preventDefault(); } });
+  let zeigerX = 0;
+  function folgeZeiger() {
+    if (!zieht) return;
+    const w = klemme(Math.round((zeigerX - flaeche.getBoundingClientRect().left) / masse().k - masse().links), 3, 60);
+    if (w === grenze()) return;
+    $("kGrenze").value = w; zieheGrenze(); Blatt.sage(); zeigeAlles();
+    requestAnimationFrame(folgeZeiger);      // am Bildrand werden die Kästchen kleiner, dann rückt die Grenze unter dem Zeiger weiter
+  }
   flaeche.addEventListener("pointermove", e => {
     flaeche.style.cursor = zieht || amStrich(e) ? "ew-resize" : "";
-    if (!zieht) return;
-    const w = klemme(Math.round((e.clientX - flaeche.getBoundingClientRect().left) / masse().k - masse().links), 3, 60);
-    if (w !== grenze()) { $("kGrenze").value = w; zieheGrenze(); sage(); zeigeAlles(); }
+    zeigerX = e.clientX; folgeZeiger();
   });
   const losgelassen = () => { if (zieht) { zieht = false; zieheGrenze(); zeigeAlles(); } };
   flaeche.addEventListener("pointerup", losgelassen); flaeche.addEventListener("pointercancel", losgelassen);
@@ -2684,13 +2845,84 @@ const Kern = (() => {
     bildname: () => station() === 1 ? "lisa-kern" : `lisa-kern-${grenze()}-spalten`};
 })();
 
+/* ---------- Anleitung ---------- */
+// Kleines Beispielbild: zeilen aus 1 und 0, gelb = hervorgehobene Kästchen [Zeile, Spalte]
+function beispiel(ziel, text, zeilen, gelb, hoehe = zeilen.length, kante = 24) {
+  const breite = zeilen[0].length, kreis = (z, s) => +(zeilen[z]?.[s] ?? 0) === 1;
+  const f = document.createElement("figure");
+  const b = el("svg", {viewBox: `-.05 -.05 ${breite + .1} ${hoehe + .1}`, width: breite * kante, height: hoehe * kante, role: "img", "aria-label": text}, f);
+  for (const [z, s] of gelb) el("rect", {class: "jetzt", x: s, y: z, width: 1, height: 1}, b);
+  for (let i = 0; i <= breite; i++) el("line", {class: "karoLinie", x1: i, x2: i, y1: 0, y2: hoehe}, b);
+  for (let i = 0; i <= hoehe; i++) el("line", {class: "karoLinie", x1: 0, x2: breite, y1: i, y2: i}, b);
+  const linien = DICKEN.map(() => "");
+  for (let z = 0; z < zeilen.length; z++) for (let s = 0; s < breite; s++) {
+    if (!kreis(z, s)) continue;
+    el("path", {class: zaehleVerbindungen(kreis, z, s) >= ORIGINAL ? "voll" : "offen", d: kreisPfad(z, s)}, b);
+    for (const [dz, ds] of FRUEHERE) if (kreis(z + dz, s + ds)) linieDazu(linien, z, s, z + dz, s + ds);
+  }
+  linien.forEach((d, i) => el("path", {class: linienKlasse(i), d}, b));
+  const u = document.createElement("figcaption"); u.textContent = text; f.append(u);
+  $(ziel).append(f);
+}
+function maleAnleitung() {
+  if ($("bilderEnde").childElementCount) return;
+  const zeile = (z, ab, bis) => Array.from({length: bis - ab}, (_, i) => [z, ab + i]);
+  beispiel("bilderGrundlagen", "Die acht Nachbarn eines Kästchens", ["00000", "00000", "00000", "00000", "00000"],
+    [[1, 1], [1, 2], [1, 3], [2, 1], [2, 3], [3, 1], [3, 2], [3, 3]]);
+  beispiel("bilderGrundlagen", "Offener Kreis mit 2 Verbindungen", ["111", "000"], [[0, 1]]);
+  beispiel("bilderGrundlagen", "Ausgefüllter Kreis mit 3 Verbindungen", ["111", "010"], [[0, 1]]);
+  const eins = "1111111";
+  beispiel("bilderSchritte", "1. In Zeile 1 gibt es noch keinen ausgefüllten Kreis. Jedes Kästchen bekommt einen Kreis.", [eins, "0000000"], zeile(0, 0, 7), 2, 28);
+  beispiel("bilderSchritte", "2. Der neue Kreis hat 2 Verbindungen. Der zweite Kreis darüber hat jetzt 3 und wird ausgefüllt.", [eins, "1000000"], [[1, 0]], 2, 28);
+  beispiel("bilderSchritte", "3. Die nächsten beiden Kästchen haben diesen ausgefüllten Kreis als Nachbarn und bleiben leer.", [eins, "1000000"], zeile(1, 1, 3), 2, 28);
+  beispiel("bilderSchritte", "4. Der vierte Kreis hat sofort 3 Verbindungen. Er und seine drei Nachbarn werden ausgefüllt.", [eins, "1001000"], [[1, 3]], 2, 28);
+  const a = spiele(7, ORIGINAL), b = spiele(5, ORIGINAL), l = block(b.ende);
+  beispiel("bilderEnde", `7 Spalten: Zeile ${a.ende.zeile + 1} bleibt vollständig leer.`, a.feld, zeile(a.ende.zeile, 0, 7), a.feld.length, 20);
+  const lang = Array.from({length: b.ende.von + 3 * l}, (_, z) => b.feld[z < b.ende.von ? z : b.ende.von + (z - b.ende.von) % l]);
+  beispiel("bilderEnde", `5 Spalten: Die Zeilen ${b.ende.von + 1} bis ${b.ende.zeile} kehren ab Zeile ${b.ende.zeile + 1} immer wieder.`, lang,
+    Array.from({length: l}, (_, i) => zeile(b.ende.von + i, 0, 5)).flat(), lang.length, 20);
+}
+$("hilfe").onclick = () => {
+  Blatt.halt(); Kern.halt();
+  if (wahl("feld") === "turm") Turm.halt(); else Blatt.zeige();
+  maleAnleitung();
+  $("anleitung").showModal(); $("anleitung").scrollTop = 0;
+};
+$("hilfeZu").onclick = () => $("anleitung").close();
+$("anleitung").onclick = e => { if (e.target === $("anleitung")) $("anleitung").close(); };
+document.querySelectorAll("#anleitungKopf a").forEach(a => a.onclick = e => {
+  e.preventDefault();
+  const h = $(a.hash.slice(1)); h.scrollIntoView(); h.focus({preventScroll: true});
+});
+
+/* ---------- Zwischen Blatt und Turm wechseln, Dateien öffnen ---------- */
 function wechsleFeld() {
   const an = wahl("feld") === "turm";
-  laeuft = false; Kern.halt();
+  Blatt.halt(); Kern.halt();
   Turm.schalte(an);
-  if (!an) { if (imKern()) Kern.betritt(); else { neueZeichnung(); zeige(); Stapel.brauche(); } }
+  if (!an) { if (Blatt.imKern()) Kern.betritt(); else { Blatt.zeichne(); Blatt.zeige(); Stapel.brauche(); } }
 }
-document.getElementsByName("feld").forEach(e => e.onchange = wechsleFeld);
+gruppe("feld").forEach(e => e.onchange = wechsleFeld);
+
+$("datei").onchange = async () => {
+  const datei = $("datei").files[0];
+  $("datei").value = "";
+  if (!datei) return;
+  let d = null;
+  try { d = JSON.parse(await datei.text()); } catch { /* wird unten gemeldet */ }
+  const imTurm = wahl("feld") === "turm";
+  if (d?.format === "lisa-turm" && Turm.istZustand(d)) {
+    if (!imTurm) { waehle("feld", "turm"); wechsleFeld(); }
+    Turm.oeffne(d); return;
+  }
+  if (!Blatt.istZustand(d)) {
+    const text = `»${datei.name}« ist keine gespeicherte LISA-Datei. `;
+    if (imTurm) Turm.melde(text + "Dein Turm ist unverändert."); else Blatt.melde(text + "Dein Blatt ist unverändert.");
+    return;
+  }
+  if (imTurm) { waehle("feld", "blatt"); wechsleFeld(); }
+  Blatt.oeffne(d);
+};
 
 /* ---------- Einstellungen auf kleinen Bildschirmen ---------- */
 function klappe(auf) {
@@ -2703,6 +2935,16 @@ $("optionenKnopf").onclick = () => klappe(!klappeOffen());
 document.addEventListener("keydown", e => { if (e.key === "Escape" && klappeOffen() && !$("anleitung").open) { klappe(false); $("optionenKnopf").focus(); } });
 document.querySelector("main").addEventListener("click", () => klappe(false));
 new ResizeObserver(() => document.documentElement.style.setProperty("--tunHoehe", $("tun").offsetHeight + "px")).observe($("tun"));
+
+/* ---------- Gruppen der Einstellungen ---------- */
+const GRUPPEN = ["spielKlappe", "ansichtKlappe", "ablageKlappe"], GRUPPEN_SPEICHER = "lisa-gruppen";
+function zeigeGruppen() {    // eine Gruppe, in der gerade nichts einzustellen ist, verschwindet
+  for (const id of GRUPPEN) $(id).hidden = ![...$(id).children].some(e => e.tagName !== "SUMMARY" && getComputedStyle(e).display !== "none");
+}
+try { JSON.parse(localStorage.getItem(GRUPPEN_SPEICHER))?.forEach((offen, i) => $(GRUPPEN[i]).open = offen); } catch { /* nichts Brauchbares gemerkt */ }
+for (const id of GRUPPEN) $(id).addEventListener("toggle", () => {
+  try { localStorage.setItem(GRUPPEN_SPEICHER, JSON.stringify(GRUPPEN.map(id => $(id).open))); } catch { /* Browser erlaubt kein Speichern */ }
+});
 
 /* ---------- Hell und dunkel ---------- */
 function zeigeThema() {
@@ -2718,43 +2960,32 @@ $("farbschema").onclick = e => {
 };
 addEventListener("storage", e => { if (e.key === THEMA) zeigeThema(); });      // in einem anderen Tab umgeschaltet
 document.fonts?.ready.then(() => { Turm.farbwechsel(); Stapel.brauche(); Kern.brauche(); });
-const ordneSchema = () => { if (schmal()) $("optionen").prepend($("farbschema")); else $("kopf").append($("farbschema")); };
-addEventListener("resize", ordneSchema);
-ordneSchema(); zeigeThema();
-
-/* ---------- Beispiel beim ersten Besuch ---------- */
-function fuehreVor() {
-  vorfuehrung = true;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) aktualisiere(rechne(() => ende));
-  else starte();
+function ordne() {           // auf dem Handy stehen Tempo und Farbschema in den Einstellungen, damit das Spielfeld mehr Platz hat
+  if (schmal()) { $("optionen").prepend($("tempi")); $("ansichtKlappe").append($("farbschema")); }
+  else { $("tun").append($("tempi")); $("kopf").append($("farbschema")); }
+  zeigeGruppen();
 }
-// Sobald jemand selbst etwas tut, ist es ein gewöhnliches Blatt. Den Wechsel der Spielart behandelt wechsle().
-document.addEventListener("click", e => { if (e.target.closest("#tun button:not(#optionenKnopf),#optionen button:not([data-farbschema])")) vorfuehrung = false; }, true);
-document.addEventListener("input", e => { if (e.target.name !== "art") vorfuehrung = false; }, true);
+addEventListener("resize", ordne);
 
 /* ---------- Alles zurücksetzen ---------- */
-function aufAnfang() {       // alle Einstellungen, das Blatt und den Turm wie beim allerersten Öffnen
+function setzeAllesZurueck() {      // alle Einstellungen, das Blatt und den Turm wie beim allerersten Öffnen
   document.querySelectorAll("input:not([type=file])").forEach(e => { if (e.type === "range") e.value = e.defaultValue; else e.checked = e.defaultChecked; });
   Turm.schalte(false); Turm.aufAnfang();
-  abgelegt = null; schwelle = gewaehlt = ORIGINAL; startzeile.fill(0); voriges = null; Stapel.stelleHer(); Kern.stelleHer();
-  blattNeu();
+  Stapel.stelleHer(); Kern.stelleHer(); Blatt.aufAnfang();
+  GRUPPEN.forEach((id, i) => $(id).open = i < 2);
 }
 $("allesZurueck").onclick = () => {
-  aufAnfang(); klappe(false);
-  sage("Alles steht wieder auf Anfang."); zeige(); scrollTo(0, 0); $("innen").scrollTop = 0;
+  setzeAllesZurueck(); klappe(false);
+  Blatt.sage("Alles steht wieder auf Anfang."); Blatt.zeige(); scrollTo(0, 0); $("innen").scrollTop = 0;
 };
 
-let gemerkt = null;
-try { gemerkt = JSON.parse(localStorage.getItem(SPEICHER)); } catch { /* nichts Brauchbares gemerkt */ }
-blattNeu();
-const bekannt = istZustand(gemerkt);
-if (bekannt) {
-  stelleHer(gemerkt);
-  if (begonnen() && !ende && !forscht() && !imKern()) { sage(`Dein letztes Blatt ist wieder da. Weiter geht es in Zeile ${Math.floor(pos / n) + 1}, Spalte ${pos % n + 1}.`); zeige(); }
-  folge();
-}
+/* ---------- Start ---------- */
+for (const e of document.querySelectorAll(".version"))
+  e.textContent = `Version ${VERSION} · ${new Date(STAND + "T12:00").toLocaleDateString("de-DE", {day: "numeric", month: "long", year: "numeric"})}`;
+ordne(); zeigeThema();
+const bekannt = Blatt.beginne();
 if (Turm.beginne()) { waehle("feld", "turm"); wechsleFeld(); }
-else if (!bekannt) fuehreVor();
+else if (!bekannt) { $("vorspann").hidden = false; Blatt.fuehreVor(); }
 </script>
 </body>
 </html>

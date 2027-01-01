@@ -6,6 +6,25 @@ Hier stehen alle wichtigen Änderungen an der LISA-App. Der Aufbau folgt [Keep a
 - **Zweite Stelle:** neue Funktionen
 - **Dritte Stelle:** Korrekturen und Feinschliff
 
+## [1.3.0] – 2027-01-01
+
+### Neu
+
+- Auf dem Handy wechselt beim »Erforschen« ein Umschalter zwischen »Muster«, »Spalten vergleichen« und »Zahlen«.
+- Die Einstellungen sind in die Gruppen »Spiel«, »Ansicht« sowie »Speichern und zurücksetzen« geordnet. Die App merkt sich, welche davon aufgeklappt sind.
+
+### Geändert
+
+- Das Tempo steht direkt unter den Spielknöpfen, auf dem Handy ganz oben in den Einstellungen.
+- Der Einleitungstext erscheint nur noch beim ersten Besuch.
+- Auf dem Handy stehen die Spielarten in einer Reihe, und das Spielfeld ist höher. Hell und Dunkel stehen dort unter »Ansicht«.
+- Ist das gemerkte Blatt schon fertig, öffnet die App es von oben.
+- Die HTML-Datei ist innen neu geordnet. An den Mustern ändert sich dadurch nichts.
+
+### Behoben
+
+- »Die Grenze« lässt sich auf dem Papier wieder bis Spalte 60 ziehen, auch wenn der Bildschirm dafür zuerst zu schmal ist. Die Kästchen werden dabei kleiner.
+
 ## [1.2.1] – 2027-01-01
 
 ### Geändert
@@ -67,6 +86,7 @@ Erste veröffentlichte Fassung, erschienen zum [Blogbeitrag](https://apfelfreund
 - Blätter und Türme als Datei speichern und wieder öffnen oder als Bild sichern
 - Anleitung in der App, helle und dunkle Oberfläche
 
+[1.3.0]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/compare/v1.1.0...v1.1.1
