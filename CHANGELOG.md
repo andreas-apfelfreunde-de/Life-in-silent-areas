@@ -6,6 +6,20 @@ Hier stehen alle wichtigen Änderungen an der LISA-App. Der Aufbau folgt [Keep a
 - **Zweite Stelle:** neue Funktionen
 - **Dritte Stelle:** Korrekturen und Feinschliff
 
+## [1.2.0] – 2027-01-01
+
+### Neu
+
+- Spielart »Eintauchen« auf dem Blatt: In drei Stationen geht es zum Kern des Spiels.
+  - **Der Kern:** Das Muster wächst schräg und ohne rechten Rand.
+  - **Die Grenze:** Ein verschiebbarer rechter Rand zeigt, wie die Unruhe ins Muster wandert.
+  - **Der Weg zurück:** Zu jeder Zeile erscheinen ihre möglichen Vorgänger.
+- Neben den Zeilen kann statt der Zweierzahl eine Dreierzahl stehen, die auch offene und ausgefüllte Kreise unterscheidet. Die Kurve beim Erforschen richtet sich danach.
+
+### Geändert
+
+- Die Spielarten für das Blatt stehen in zwei Reihen.
+
 ## [1.1.1] – 2027-01-01
 
 ### Neu
@@ -42,6 +56,7 @@ Erste veröffentlichte Fassung, erschienen zum [Blogbeitrag](https://apfelfreund
 - Blätter und Türme als Datei speichern und wieder öffnen oder als Bild sichern
 - Anleitung in der App, helle und dunkle Oberfläche
 
+[1.2.0]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/andreas-apfelfreunde-de/Life-in-silent-areas/tree/v1.0.0

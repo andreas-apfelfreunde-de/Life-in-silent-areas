@@ -87,14 +87,19 @@ Unter »Spielfeld« wählst du zwischen »Blatt« und »Turm (3D)«:
 | **Zuschauen:** Die App malt nach den Regeln. | ja | ja |
 | **Selbst malen:** Du entscheidest bei jedem Kästchen, und die App prüft auf Wunsch mit. | ja | nein |
 | **Erforschen:** Du änderst, ab wie vielen Verbindungen ein Kreis ausgefüllt wird, und vergleichst die Ergebnisse. | ja | ja |
+| **Eintauchen:** Du siehst das Muster ohne rechten Rand, ziehst eine Grenze ein und gehst den Weg zurück. | ja | nein |
 
 Beim Erforschen auf dem Blatt lassen sich bis zu elf schmalere Spielfelder in 3D dazulegen. So siehst du, wie sich verschiedene Spaltenbreiten verhalten und wo sich die Blätter unterscheiden. Jedes Blatt bleibt dabei ein eigenes Spiel.
+
+Mit »Eintauchen« dringst du zum Kern des Spiels vor. Dort wächst das Muster schräg und ohne rechten Rand, immer 1 Kästchen runter und 2 nach links. Genau so beginnt auch jedes breite Blatt oben links. Unruhig wird es erst, wenn du einen rechten Rand einziehst. Und auf dem Weg zurück zeigt sich, dass eine Zeile zwar ihre Nachfolgerin kennt, aber nicht sicher ihren Vorgänger.
+
+Neben jeder Zeile steht auf dem Blatt eine Zahl. Die Zweierzahl unterscheidet nur Kreis und leer, die Dreierzahl auch offene und ausgefüllte Kreise.
 
 Den Turm kannst du drehen, verschieben, zoomen und aufschneiden. Er lässt sich auf zwei Arten darstellen: als Stapel aus Karopapier oder aus Kugeln und Stäben wie ein Molekülmodell. Auf dem Blatt und beim Turm kannst du die offenen Kreise ausblenden, dann bleibt das Gerüst der ausgefüllten übrig. Die Oberfläche gibt es hell und dunkel. Blätter und Türme lassen sich als Datei speichern und wieder öffnen oder als Bild sichern. Alles Weitere steht in der Anleitung in der App.
 
 ## Lizenz
 
-Copyright © 2026 [Andreas Harder-Matern](https://andreas.apfelfreunde.de/). Bestimmte Rechte vorbehalten:
+Copyright © 2026–2027 [Andreas Harder-Matern](https://andreas.apfelfreunde.de/). Bestimmte Rechte vorbehalten:
 
 - **Programmcode:** [MIT-Lizenz](LICENSE)
 - **Alles andere,** also Spielidee, Texte und Bilder: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de). Das gilt auch für die Texte und Bilder in der App.
